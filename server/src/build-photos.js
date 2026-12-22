@@ -98,7 +98,7 @@ async function worker() {
         input = Buffer.from(await (await get(meta.url)).arrayBuffer());
         credit = { author: meta.author, license: meta.license, page: meta.page };
       }
-      await sharp(input).rotate().resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(join(OUT, `${item.id}.webp`));
+      await sharp(input).rotate().flatten({ background: '#ffffff' }).resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(join(OUT, `${item.id}.webp`));
       photos.push({ id: item.id, topicId: item.topicId, difficulty: item.difficulty, answer: item.answer, accepts: item.accepts, ...credit });
     } catch (e) {
       missing.push(`${item.topicId}: ${item.answer} (${item.wiki ?? item.path}): ${e.message}`);

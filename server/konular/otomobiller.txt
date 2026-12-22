@@ -44,7 +44,6 @@
 2 Ford Focus | focus | ford = Ford Focus
 2 Opel Corsa | opel | corsa = Opel Corsa
 2 Ford T Modeli | ford | ford model t | model t = Ford Model T
-2 Anadol | anadol a1 = Anadol
 3 DeLorean | dmc delorean | dmc = DMC DeLorean
 3 Aston Martin DB5 | aston martin | db5 = Aston Martin DB5
 3 Jaguar E-Type | jaguar | e type = Jaguar E-Type
@@ -57,6 +56,6 @@
 3 Bentley Continental GT | bentley | continental = Bentley Continental GT
 3 Lada Niva | lada | niva = Lada Niva
 3 Trabant = Trabant 601
-3 Devrim | devrim arabası = Devrim
+3 Devrim | devrim arabası = File:Devrim_-_20.10.23.jpg
 3 Lancia Stratos | lancia | stratos = Lancia Stratos
 3 Mazda RX-7 | mazda | rx7 | rx 7 = Mazda RX-7

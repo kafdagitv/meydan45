@@ -54,7 +54,7 @@
 2 Papağan | makaw | ara = Scarlet macaw
 2 Tukan = Toucan
 2 Kobra | yılan = Indian cobra
-2 İguana = Green iguana
+2 İguana = File:Iguana_iguana_Portoviejo_04.jpg
 2 Fok = Harbor seal
 2 Mors | deniz aygırı = Walrus
 2 Katil balina | orka = Orca

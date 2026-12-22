@@ -7,7 +7,7 @@
 1 Simit = Simit
 1 Döner | döner kebap = Doner kebab
 1 İskender | iskender kebap = İskender kebap
-1 Makarna | spagetti = Spaghetti
+1 Makarna | spagetti = File:Spaghetti2.jpg
 1 Patates kızartması | kızarmış patates = French fries
 1 Suşi = Sushi
 1 Mantı = Manti (food)
@@ -16,8 +16,7 @@
 1 Dondurma = Ice cream
 1 Lokum = Turkish delight
 1 Sarma | yaprak sarma | dolma = Dolma
-1 Pide = Pide
-1 Köfte = Meatball
+1 Köfte = File:Sultanahmet_Köftesi.jpg
 2 Kruvasan = Croissant
 2 Waffle | gofre = Waffle
 2 Taco | tako = Taco
@@ -47,7 +46,7 @@
 2 Pankek | krep = Pancake
 2 Brownie = Chocolate brownie
 2 Pastırma = Pastirma
-2 Makaron = Macaron
+2 Makaron = File:Macarons,_French_made_mini_cakes.JPG
 3 Ratatouille | ratatuy = Ratatouille
 3 Guacamole | guakamole = Guacamole
 3 Kimchi = Kimchi

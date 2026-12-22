@@ -34,7 +34,7 @@
 2 El Hamra Sarayı | elhamra | alhambra = Alhambra
 2 Versay Sarayı | versailles | versay = Palace of Versailles
 2 Buckingham Sarayı | buckingham = Buckingham Palace
-2 Petronas Kuleleri | petronas | ikiz kuleler = Petronas Towers
+2 Petronas Kuleleri | petronas | ikiz kuleler = File:The_Twins_SE_Asia_2019_(49171985716)_(4to3-1).jpg
 2 Atomium = Atomium
 2 Aşk Çeşmesi | trevi çeşmesi | trevi = Trevi Fountain
 2 Milano Katedrali | duomo | milano duomosu = Milan Cathedral
@@ -46,11 +46,11 @@
 3 Chichen Itza | çiçen itza | kukulkan piramidi = El Castillo, Chichen Itza
 3 Marina Bay Sands = Marina Bay Sands
 3 Space Needle = Space Needle
-3 CN Kulesi | cn tower = CN Tower
+3 CN Kulesi | cn tower = File:Toronto_-_ON_-_CN_Tower_(Bremner_Blvd).jpg
 3 Mont Saint Michel | mont saint-michel = Mont-Saint-Michel
 3 Rialto Köprüsü | rialto = Rialto Bridge
 3 Charles Köprüsü | karl köprüsü = Charles Bridge
-3 Taipei 101 = Taipei 101
+3 Taipei 101 = File:Taipei_101_in_2019.jpg
 3 Küçük Deniz Kızı | küçük denizkızı heykeli = The Little Mermaid (statue)
 3 Potala Sarayı | potala = Potala Palace
 3 Pantheon | panteon = Pantheon, Rome

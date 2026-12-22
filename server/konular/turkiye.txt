@@ -23,8 +23,8 @@
 2 Mevlana Müzesi | mevlana | mevlana türbesi = Mevlana Museum
 2 Rumeli Hisarı = Rumelihisarı
 2 İzmir Saat Kulesi | saat kulesi = İzmir Clock Tower
-2 Uzungöl = Uzungöl
-2 Aspendos | aspendos tiyatrosu = Aspendos
+2 Uzungöl = File:Uzungöl_lake_and_town.jpg
+2 Aspendos | aspendos tiyatrosu = File:Aspendos_Amphitheatre.jpg
 2 Bodrum Kalesi | bodrum = Bodrum Castle
 2 Çanakkale Şehitler Abidesi | şehitler abidesi | çanakkale anıtı = Çanakkale Martyrs' Memorial
 2 Akdamar Kilisesi | akdamar | akdamar adası = Cathedral of the Holy Cross, Aghtamar
@@ -37,9 +37,9 @@
 2 Safranbolu | safranbolu evleri = Safranbolu
 2 Erciyes Dağı | erciyes = Mount Erciyes
 2 Van Gölü = Lake Van
-2 Kızkalesi | kız kalesi = Kızkalesi
+2 Kızkalesi | kız kalesi = File:Kizkalesi,_Erdemli.IMG_3490.jpg
 3 Divriği Ulu Camii | divriği = Divriği Great Mosque and Hospital
-3 Balıklıgöl | halilürrahman gölü = Pool of Abraham
+3 Balıklıgöl | halilürrahman gölü = File:Balıklıgöl_Urfa2.jpg
 3 Ani Harabeleri | ani = Ani
 3 Dikilitaş | sultanahmet dikilitaşı = Obelisk of Theodosius
 3 Malabadi Köprüsü | malabadi = Malabadi Bridge

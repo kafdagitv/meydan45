@@ -20,10 +20,10 @@
 1 Çaydanlık | demlik = Teapot
 1 Terazi = Weighing scale
 2 Mikroskop = Microscope
-2 Teleskop = Telescope
-2 Pense | kerpeten = Pliers
-2 Matkap = Drill
-2 Dikiş makinesi = Sewing machine
+2 Teleskop = File:100inchHooker.jpg
+2 Pense | kerpeten = File:Tool-pliers.jpg
+2 Matkap = File:Bohrmaschine.png
+2 Dikiş makinesi = File:Vesta_sewing_machine_IMGP0718.jpg
 2 Büyüteç = Magnifying glass
 2 Megafon = Megaphone
 2 Paraşüt = Parachute
@@ -33,11 +33,11 @@
 2 Ataş | ataç = Paper clip
 2 Zımba = Stapler
 2 Hesap makinesi = Calculator
-2 Gramofon = Phonograph
+2 Gramofon = File:VictorVPhonograph.jpg
 2 Abaküs = Abacus
 2 Termos = Vacuum flask
 2 Rende = Grater
-2 Oklava | merdane = Rolling pin
+2 Oklava | merdane = File:Nudelholz_Porzellan.jpg
 2 Tirbuşon | şarap açacağı = Corkscrew
 2 Fener | gemici feneri | gaz lambası = Kerosene lamp
 2 Semaver = Samovar
@@ -50,7 +50,7 @@
 2 Bavul | valiz = Suitcase
 2 Balta = Axe
 2 Orak = Sickle
-2 Tırpan = Scythe
+2 Tırpan = File:Sense_(Werkzeug).jpg
 2 Kürek = Shovel
 2 Tırmık = Rake (tool)
 2 El arabası = Wheelbarrow
@@ -60,7 +60,6 @@
 3 Sekstant = Sextant
 3 Diyapazon | diyapozon = Tuning fork
 3 Örs = Anvil
-3 Periskop = Periscope
-3 Mengene = Vise
+3 Mengene = File:An_engineer's_vise.jpg
 3 Kaleydoskop | çiçek dürbünü = Kaleidoscope
 3 Nazar boncuğu = Nazar (amulet)
