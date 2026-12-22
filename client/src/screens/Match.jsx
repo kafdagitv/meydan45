@@ -115,7 +115,7 @@ function Board({ game, times, phaseLeft }) {
                 ) : notice ? <span className="rounded-md bg-stage/90 px-4 py-1.5 text-lg">{notice}</span> : null}
               </div>
             </div>
-            {!compact && <p className="h-6 max-w-full shrink-0 truncate pt-1 text-xs text-mute">{state.question.author && `Foto: ${state.question.author}, ${state.question.license}`}</p>}
+            {!compact && <p className="h-6 max-w-full shrink-0 truncate pt-1 text-xs text-mute">{state.question.credit && `Foto: ${state.question.credit}`}</p>}
           </>
         )}
       </section>

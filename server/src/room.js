@@ -289,7 +289,11 @@ export class Room {
         rematch: p.rematch,
         left: p.left,
       })),
-      question: showQuestion ? { id: this.question.id, author: this.question.author ?? null, license: this.question.license ?? null } : null,
+      question: showQuestion ? {
+        id: this.question.id,
+        // Fotoğrafçı/ressam adı cevabı ele verebilir; yalnızca cevap açıklanınca gönderilir.
+        credit: this.phase === 'reveal' && this.question.author ? `${this.question.author}, ${this.question.license}` : null,
+      } : null,
       answer: this.phase === 'reveal' ? this.question.answer : null,
       result: this.phase === 'over' ? this.result : null,
     };

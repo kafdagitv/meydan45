@@ -76,6 +76,7 @@ test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
   const q1 = cur.state.question.id;
   assert.equal((await other.do('game:answer', { questionId: q1, text: key.get(q1) })).ok, false, 'sırası olmayan cevaplayamaz');
   assert.equal(JSON.stringify(other.state).includes('"answer":null'), true, 'cevap istemciye sızmaz');
+  assert.equal(other.state.question.credit, null, 'fotoğrafçı adı ipucu vermez');
   assert.equal((await cur.do('game:answer', { questionId: q1, text: 'kesinlikle yanlış' })).correct, false);
   assert.equal(cur.state.question.id, q1, 'yanlışta soru değişmez');
   assert.ok((await cur.do('game:pass', { questionId: q1 })).ok);
