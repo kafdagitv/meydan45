@@ -69,6 +69,23 @@ async function fileInfo(names) {
   return (name) => info.get(norm(name));
 }
 
+/** Ülke haritalarında yeşil boyalı ülkeyi ortalayıp yakınlaştırır; telefonda küçük ülkeler de seçilir. */
+async function zoomToGreen(input) {
+  const img = sharp(input).flatten({ background: '#ffffff' }).toColourspace('srgb').removeAlpha();
+  const { data, info: { width, height, channels } } = await img.raw().toBuffer({ resolveWithObject: true });
+  let [x0, y0, x1, y1] = [width, height, -1, -1];
+  for (let y = 0, i = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, i += channels) {
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+      if (r < 110 && g < 150 && g > r + 25 && g > b + 25) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+  }
+  if (x1 < 0) return input;
+  const side = Math.round(Math.min(width, height, Math.max((x1 - x0) * 2.4, (y1 - y0) * 2.4, width * 0.36)));
+  const place = (mid, max) => Math.round(Math.min(Math.max(mid - side / 2, 0), max - side));
+  return sharp(data, { raw: { width, height, channels } }).extract({ left: place((x0 + x1) / 2, width), top: place((y0 + y1) / 2, height), width: side, height: side }).resize(800, 800).png().toBuffer();
+}
+
 const { topics, items, errors } = readTopics();
 if (errors.length) {
   console.error(errors.join('\n'));
@@ -96,6 +113,7 @@ async function worker() {
         const meta = files.has(item.wiki) && info(files.get(item.wiki));
         if (!meta) throw new Error('serbest lisanslı fotoğraf bulunamadı');
         input = Buffer.from(await (await get(meta.url)).arrayBuffer());
+        if (item.topicId === 'haritalar') input = await zoomToGreen(input);
         credit = { author: meta.author, license: meta.license, page: meta.page };
       }
       await sharp(input).rotate().flatten({ background: '#ffffff' }).resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(join(OUT, `${item.id}.webp`));
