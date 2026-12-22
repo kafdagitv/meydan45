@@ -7,7 +7,6 @@
 - `server/konular/`: konu listeleri, bkz. [OKU.md](server/konular/OKU.md)
 - `server/fotograflar/`: elle eklenen fotoğraflar (klasör adı konu, dosya adı cevap)
 - `render.yaml`: iki servis ve PostgreSQL için Render tanımı
-- `client/scripts/topics.mjs`: derlemede konu listesini ve kapak fotoğraflarını hazırlar
 
 ## Yerelde çalıştırma
 

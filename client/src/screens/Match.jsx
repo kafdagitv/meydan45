@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { photoUrl, useClock } from '../connection.js';
 import { play } from '../sound.js';
-import { Cover, ErrorLine, MuteButton, Ticks } from '../ui.jsx';
+import { ErrorLine, Lamps, MuteButton } from '../ui.jsx';
 import { useViewport } from '../viewport.js';
 
 export default function Match({ game }) {
@@ -23,21 +23,17 @@ function Versus({ state, left }) {
   const sec = useSecondSound(left, 'count', left <= 3000);
   const me = state.players[state.you];
   const rival = state.players[1 - state.you];
-  const name = 'wide flex min-h-0 flex-1 items-center justify-center px-6 text-center text-[clamp(2.2rem,9vw,5.5rem)] text-deep [overflow-wrap:anywhere]';
+  const name = 'flex flex-1 items-center justify-center px-6 text-center font-display text-5xl font-black text-stage break-all md:text-7xl';
   return (
-    <main className="fit flex flex-col overflow-hidden">
-      <p className={`${name} from-left bg-me pb-6`}>{me.name}</p>
-      <section className="slant relative z-10 shrink-0 bg-deep px-4 py-14">
-        <div className="mx-auto flex max-w-3xl items-center justify-center gap-4 sm:gap-8">
-          {state.topic && <span className="tile block size-20 shrink-0 rounded-md sm:size-44 [@media(max-height:430px)]:size-20"><Cover topic={state.topic} /></span>}
-          <div className="min-w-0">
-            <h1 className="wide text-[clamp(1.2rem,5.6vw,3.75rem)] text-balance">{state.topic?.name}</h1>
-            <p className="mt-2 font-medium text-mute sm:mt-3 sm:text-lg">{state.turn === state.you ? 'İlk fotoğraf sana' : 'İlk fotoğraf rakibe'}</p>
-          </div>
-          <p className="clock w-[0.7em] shrink-0 text-center text-7xl sm:text-9xl" aria-live="polite">{sec || 1}</p>
-        </div>
+    <main className="fit flex flex-col">
+      <p className={`${name} bg-me`}>{me.name}</p>
+      <section className="bg-stage px-6 py-8 text-center">
+        <p className="text-lg text-mute">Konu</p>
+        <h1 className="font-display text-6xl font-black leading-[0.95] text-balance md:text-8xl">{state.topic?.name}</h1>
+        <p className="mt-5 text-lg text-mute">{state.turn === state.you ? 'İlk fotoğraf sana' : 'İlk fotoğraf rakibe'}</p>
+        <p className="font-display text-6xl font-black tabular-nums" aria-live="polite">{sec || 1}</p>
       </section>
-      <p className={`${name} from-right bg-rival pt-6`}>{rival.name}</p>
+      <p className={`${name} bg-rival`}>{rival.name}</p>
     </main>
   );
 }
@@ -87,36 +83,36 @@ function Board({ game, times, phaseLeft }) {
   const wrongNow = fx?.type === 'wrong' && misses.length > 0;
 
   return (
-    <main className="fit flex flex-col overflow-hidden bg-deep pt-[env(safe-area-inset-top)]">
-      <div className="grid shrink-0 grid-cols-2">
+    <main className="fit flex flex-col overflow-hidden pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-2 p-2 sm:gap-4 sm:p-4">
         {[you, 1 - you].map((i) => (
           <Player key={i} player={state.players[i]} mine={i === you} ms={times[i]} active={i === turn && phase !== 'paused'} running={i === turn && phase === 'playing'} compact={compact} />
         ))}
       </div>
 
-      <section className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 pt-2 text-center sm:px-4 sm:pt-4">
+      <section className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center px-2 text-center sm:px-4">
         {phase === 'paused' && <Paused state={state} left={phaseLeft} />}
         {phase === 'countdown' && (
           <>
             <p className="text-lg text-mute">Oyun devam ediyor</p>
-            <p className="clock text-9xl">{Math.ceil(phaseLeft / 1000) || 1}</p>
+            <p className="font-display text-8xl font-black">{Math.ceil(phaseLeft / 1000) || 1}</p>
           </>
         )}
         {state.question && (
           <>
-            <h1 className={`shrink-0 font-extrabold ${compact ? 'pb-1 text-base' : 'pb-2 text-xl sm:pb-3 sm:text-3xl'} ${turn === you ? 'text-me' : 'text-rival'}`}>
+            <h1 className={`shrink-0 font-semibold ${compact ? 'pb-1 text-base' : 'pb-2 text-lg sm:text-2xl'} ${turn === you ? 'text-me' : 'text-rival'}`}>
               {turn === you ? state.topic.prompt : `${active.name} cevaplıyor`}
             </h1>
             <div className="relative min-h-0 w-full flex-1">
-              <Photo key={state.question.id} id={state.question.id} right={right} mine={turn === you} />
-              <div className="absolute inset-x-0 bottom-3 flex justify-center px-2 text-xl font-extrabold sm:text-3xl" aria-live="polite">
+              <Photo key={state.question.id} id={state.question.id} right={right} />
+              <div className="absolute inset-x-0 bottom-2 flex justify-center px-2 text-xl font-semibold sm:text-2xl" aria-live="polite">
                 {right ? (
-                  <span className="stamp bg-ok px-4 py-2 text-deep" data-testid="correct">{state.answer}</span>
+                  <span className="rise rounded-md bg-ok px-4 py-1.5 text-stage" data-testid="correct">Doğru: {state.answer}</span>
                 ) : wrongNow ? (
-                  <span key={fx.key} className="shake flex flex-wrap justify-center gap-x-3 bg-deep px-4 py-2 text-bad" data-testid="wrong">
+                  <span key={fx.key} className="shake flex flex-wrap justify-center gap-x-3 rounded-md bg-stage/90 px-4 py-1.5 text-bad" data-testid="wrong">
                     {misses.map((m, i) => <s key={i} className={i < misses.length - 1 ? 'opacity-60' : ''}>{m}</s>)}
                   </span>
-                ) : notice ? <span className="bg-ink px-4 py-2 text-lg text-deep">{notice}</span> : null}
+                ) : notice ? <span className="rounded-md bg-stage/90 px-4 py-1.5 text-lg">{notice}</span> : null}
               </div>
             </div>
             {!compact && <p className="h-6 max-w-full shrink-0 truncate pt-1 text-xs text-mute">{state.question.credit && `Foto: ${state.question.credit}`}</p>}
@@ -124,23 +120,23 @@ function Board({ game, times, phaseLeft }) {
         )}
       </section>
 
-      <form onSubmit={submit} className={`transition-colors ${right ? 'bg-[#0f6f6b]' : wrongNow && turn === you ? 'bg-[#7a1d4a]' : 'bg-stage'}`}>
-        <div className="mx-auto max-w-3xl p-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <form onSubmit={submit} className={`transition-colors ${right ? 'bg-ok/25' : wrongNow && turn === you ? 'bg-bad/20' : 'bg-panel'}`}>
+        <div className="mx-auto max-w-3xl p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <ErrorLine>{game.error}</ErrorLine>
           <div className="flex gap-2">
             {compact && (
-              <button type="button" className="btn btn-line shrink-0 !px-3" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
+              <button type="button" className="btn btn-line shrink-0 !border-mute/60 !px-3" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
                 Pas ({state.players[you].passes})
               </button>
             )}
             <input ref={input} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} aria-label="Cevabın"
-              data-idle={!myTurn} className="field min-w-0 flex-1" placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' ? 'Rakip cevaplıyor' : ''}
+              className={`field min-w-0 flex-1 ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' ? 'Rakip cevaplıyor' : ''}
               autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" enterKeyHint="send" />
             <button className={`btn btn-me shrink-0 ${compact ? '!px-4' : ''}`} disabled={!myTurn || !text.trim()} onPointerDown={keepKeyboard}>Cevapla</button>
           </div>
-          {!compact && <div className="mt-3.5 flex items-center justify-between gap-2">
-            <button type="button" className="btn btn-line flex-1 whitespace-nowrap" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
-              Pas geç ({state.players[you].passes})
+          {!compact && <div className="mt-2 flex items-center justify-between gap-2">
+            <button type="button" className="btn btn-line flex-1 !border-mute/60" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
+              Pas geç ({state.players[you].passes} hak)
             </button>
             <MuteButton />
             {confirmLeave
@@ -153,13 +149,13 @@ function Board({ game, times, phaseLeft }) {
   );
 }
 
-function Photo({ id, right, mine }) {
+function Photo({ id, right }) {
   const [status, setStatus] = useState('loading');
   return (
     <>
       <img src={photoUrl(id)} alt="Bilmen gereken fotoğraf" data-testid="photo" data-id={id} draggable="false"
         onLoad={() => setStatus('ok')} onError={() => setStatus('error')}
-        className={`absolute inset-0 m-auto max-h-full max-w-full border-4 select-none ${status === 'ok' ? '' : 'opacity-0'} ${right ? 'border-ok' : mine ? 'border-me' : 'border-rival'}`} />
+        className={`absolute inset-0 m-auto max-h-full max-w-full rounded-lg select-none ${status === 'ok' ? '' : 'opacity-0'} ${right ? 'ring-4 ring-ok' : ''}`} />
       {status === 'loading' && <p className="absolute inset-0 flex items-center justify-center text-mute">Fotoğraf yükleniyor…</p>}
       {status === 'error' && <p className="absolute inset-0 flex items-center justify-center text-mute">Fotoğraf yüklenemedi. Pas geçebilirsin.</p>}
     </>
@@ -169,18 +165,18 @@ function Photo({ id, right, mine }) {
 function Player({ player, mine, ms, active, running, compact }) {
   const low = ms <= 10_000;
   const secs = low ? (Math.floor(ms / 100) / 10).toFixed(1).replace('.', ',') : String(Math.ceil(ms / 1000));
-  const skin = active ? (low && running ? 'bg-bad text-deep alarm' : mine ? 'bg-me text-deep' : 'bg-rival text-deep') : `bg-panel ${mine ? 'text-me' : 'text-rival'}`;
+  const skin = active ? (low && running ? 'bg-bad text-stage alarm' : mine ? 'bg-me text-stage' : 'bg-rival text-stage') : `bg-panel ${low ? 'text-bad' : mine ? 'text-me' : 'text-rival'}`;
   return (
-    <article className={`flex min-w-0 flex-col transition-colors ${compact ? 'px-3 py-1.5' : 'gap-2 p-3 sm:gap-3 sm:px-5 sm:py-4'} ${skin}`} data-testid={mine ? 'me' : 'rival'} data-active={active}>
-      <div className="flex items-baseline justify-between gap-2 font-bold sm:text-xl">
+    <article className={`min-w-0 rounded-lg transition-colors ${compact ? 'px-3 py-2' : 'p-3 sm:px-5 sm:py-4'} ${skin}`} data-testid={mine ? 'me' : 'rival'} data-active={active}>
+      <div className="flex items-baseline justify-between gap-2 font-semibold">
         <span className="truncate">{player.name}</span>
-        <span className="shrink-0 text-sm sm:text-base">{player.connected ? `${player.passes} pas` : 'Koptu'}</span>
+        <span className="shrink-0 text-sm">{player.connected ? `${player.passes} pas` : 'Koptu'}</span>
       </div>
       <div className="flex items-end justify-between gap-2">
-        <p className={`clock ${compact ? 'text-4xl' : 'text-6xl sm:text-8xl'}`} data-testid="clock">{secs}</p>
-        <p className={`whitespace-nowrap leading-none font-bold ${compact ? 'text-sm' : 'sm:text-xl'}`}>{player.correct} doğru</p>
+        <p className={`font-display font-black leading-none tabular-nums ${compact ? 'text-4xl' : 'text-6xl sm:text-7xl'}`} data-testid="clock">{secs}</p>
+        <p className={`font-medium leading-tight ${compact ? 'pb-1 text-sm' : 'pb-1 sm:text-lg'}`}>{player.correct} doğru</p>
       </div>
-      {!compact && <Ticks lit={Math.ceil(ms / 1000)} className="h-2.5 sm:h-3.5" />}
+      {!compact && <Lamps lit={Math.ceil(ms / 1000)} className="mt-2 max-w-72" />}
     </article>
   );
 }
@@ -189,7 +185,7 @@ function Paused({ state, left }) {
   const away = state.players[1 - state.you];
   return (
     <div role="status">
-      <p className="wide text-4xl sm:text-6xl">Oyun durdu</p>
+      <p className="font-display text-5xl font-black">Oyun durdu</p>
       <p className="mt-2 text-lg text-mute">
         {away.connected ? 'Bağlantın yenileniyor.' : `${away.name} bağlantısını kaybetti. ${Math.ceil(left / 1000)} saniye içinde dönmezse sen kazanırsın.`}
       </p>
