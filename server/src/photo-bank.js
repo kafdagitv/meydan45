@@ -22,7 +22,13 @@ export class PhotoBank {
       if (!this.known.has(p.topicId)) this.known.set(p.topicId, new Set());
       for (const k of item.keys) this.known.get(p.topicId).add(k);
     }
-    this.topics = new Map(topics.filter((t) => this.count(t.id) >= MIN_PHOTOS).map((t) => [t.id, t]));
+    this.topics = new Map(topics.filter((t) => this.count(t.id) >= MIN_PHOTOS).map((t) => [t.id, this.withCover(t)]));
+  }
+
+  /** Konunun menüde görünen fotoğrafı: @kapak satırındaki cevap, yoksa ilk fotoğraf. */
+  withCover(t) {
+    const list = this.byTopic.get(t.id);
+    return { ...t, coverId: (list.find((p) => p.answer === t.cover) ?? list[0]).id };
   }
 
   count(topicId) {

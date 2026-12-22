@@ -1,0 +1,53 @@
+@ad Semboller ve İşaretler
+@soru Bu sembol neyi anlatıyor?
+@grup Dünya
+@kapak Radyoaktif
+1 Barış | barış işareti = File:Peace sign.svg
+1 Geri dönüşüm = Recycling symbol
+1 Radyoaktif | radyasyon | nükleer | radyoaktivite = File:Radiation warning symbol.svg
+1 Yin yang = File:Yin yang.svg
+1 Kalp | sevgi | aşk = Heart symbol
+1 Dur | stop | dur levhası = Stop sign
+1 Bluetooth = File:Bluetooth.svg
+1 Wi-Fi | kablosuz | kablosuz ağ | internet = File:Wi-Fi Logo.svg
+1 Kızılay | hilal = File:Flag of the Red Crescent.svg
+1 Kızılhaç = File:Flag of the Red Cross.svg
+1 Olimpiyat halkaları | olimpiyat | olimpiyatlar = Olympic symbols
+1 Engelli | engelli işareti | tekerlekli sandalye | engelli erişimi = International Symbol of Access
+1 Biyolojik tehlike | biyotehlike | biohazard | biyolojik = File:Biohazard symbol.svg
+1 Sonsuzluk | sonsuz = File:Infinity symbol.svg
+1 Pi | pi sayısı = File:Pi-CM.svg
+1 Davut yıldızı | yahudilik | altı köşeli yıldız | musevilik = Star of David
+1 Haç | hristiyanlık = Christian cross
+1 Ay yıldız | hilal ve yıldız | yıldız ve hilal = Star and crescent
+1 Kadın | dişi | venüs = File:Venus symbol.svg
+1 Erkek | mars = File:Mars symbol.svg
+2 Türk lirası | lira | tl = Turkish lira sign
+2 Euro | avro = File:Euro symbol black.svg
+2 Dolar = Dollar sign
+2 Sterlin | pound | paund = Pound sign
+2 Sol anahtarı = File:GClef.svg
+2 Fa anahtarı = File:FClef.svg
+2 Açma kapama | güç düğmesi | güç | on off = File:IEC5009 Standby Symbol.svg
+2 Orak çekiç | komünizm = Hammer and sickle
+2 Anarşi | anarşizm = File:Anarchy-symbol.svg
+2 Asa ve yılan | tıp | sağlık | asklepios | yılanlı asa = Rod of Asclepius
+2 Kopya hakkı | telif hakkı | copyright | telif = File:Copyright.svg
+2 Tescilli marka | tescil | registered = File:RegisteredTM.svg
+2 Zehirli | kuru kafa | zehir | ölüm tehlikesi = Skull and crossbones
+2 Yüksek gerilim | elektrik tehlikesi | yüksek voltaj | elektrik = File:High voltage warning.svg
+2 Dört yapraklı yonca | şans | yonca = Four-leaf clover
+2 Ankh | hayat anahtarı | mısır haçı = Ankh
+2 Om | hinduizm | aum = Om
+2 Dharma tekerleği | budizm | darma çarkı = Dharmachakra
+2 Birleşmiş Milletler | bm = File:Emblem of the United Nations.svg
+2 Girilmez | girmek yasaktır | giriş yok = File:Vienna Convention road sign C1-V1.svg
+2 Yol ver = File:Vienna Convention road sign B1-V1.svg
+3 Horus'un gözü | horusun gözü | horus = Eye of Horus
+3 Anonymous maskesi | v for vendetta maskesi | guy fawkes | guy fawkes maskesi = Guy Fawkes mask
+3 Omega = File:Greek lc omega.svg
+3 Triskelion | triskele = Triskelion
+3 Pentagram | beş köşeli yıldız = Pentagram
+2 Maça = File:SuitSpades.svg
+2 Sinek = File:SuitClubs.svg
+2 Karo = File:SuitDiamonds.svg

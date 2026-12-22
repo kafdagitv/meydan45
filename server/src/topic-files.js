@@ -16,7 +16,7 @@ export function readTopics(root = ROOT) {
   const errors = [];
 
   for (const file of readdirSync(join(root, 'konular')).filter((f) => f.endsWith('.txt')).sort()) {
-    const topic = { id: file.slice(0, -4), name: '', prompt: 'Bu ne?' };
+    const topic = { id: file.slice(0, -4), name: '', prompt: 'Bu ne?', group: 'Diğer', cover: '' };
     topics.push(topic);
     const seen = new Set();
     readFileSync(join(root, 'konular', file), 'utf8').split(/\r?\n/).forEach((raw, i) => {
@@ -24,6 +24,8 @@ export function readTopics(root = ROOT) {
       if (!line || line.startsWith('#')) return;
       if (line.startsWith('@ad ')) return void (topic.name = line.slice(4).trim());
       if (line.startsWith('@soru ')) return void (topic.prompt = line.slice(6).trim());
+      if (line.startsWith('@grup ')) return void (topic.group = line.slice(6).trim());
+      if (line.startsWith('@kapak ')) return void (topic.cover = line.slice(7).trim());
       const m = line.match(/^([123]) (.+?) = (.+)$/);
       if (!m) return errors.push(`${file}:${i + 1}: satır anlaşılamadı: ${line}`);
       const [answer, ...accepts] = split(m[2], '|');
@@ -37,7 +39,7 @@ export function readTopics(root = ROOT) {
   for (const dir of readdirSync(own, { withFileTypes: true }).filter((d) => d.isDirectory())) {
     const name = dir.name.normalize('NFC');
     let topic = topics.find((t) => slug(t.name) === slug(name));
-    if (!topic) topics.push((topic = { id: slug(name), name, prompt: 'Bu ne?' }));
+    if (!topic) topics.push((topic = { id: slug(name), name, prompt: 'Bu ne?', group: 'Özel', cover: '' }));
     for (const f of readdirSync(join(own, dir.name))) {
       const m = f.normalize('NFC').match(/^(.+?)(?:\s*\(\d+\))?\.(jpe?g|png|webp|avif|gif)$/i);
       if (!m) continue;

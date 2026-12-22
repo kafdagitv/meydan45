@@ -1,5 +1,7 @@
 @ad Dünyaca Ünlü Yapılar
 @soru Burası neresi?
+@grup Dünya
+@kapak Eyfel Kulesi
 1 Eyfel Kulesi | eyfel | eiffel = Eiffel Tower
 1 Tac Mahal | taç mahal | taj mahal = Taj Mahal
 1 Özgürlük Heykeli | özgürlük anıtı = Statue of Liberty

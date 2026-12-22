@@ -1,0 +1,51 @@
+@ad Stadyumlar
+@soru Stadın adı veya takımı?
+@grup Dünya
+@kapak Allianz Arena
+1 Şükrü Saracoğlu Stadyumu | fenerbahçe | şükrü saracoğlu | kadıköy | saracoğlu | ülker stadyumu = Şükrü Saracoğlu Stadium
+1 RAMS Park | galatasaray | ali sami yen | türk telekom | nef stadyumu | aslantepe | tt arena | türk telekom arena = Rams Park
+1 Beşiktaş Park | beşiktaş | vodafone park | inönü | tüpraş stadyumu | vodafone arena = Beşiktaş Stadium
+1 Camp Nou | barcelona | nou camp = Camp Nou
+1 Santiago Bernabéu | real madrid | bernabeu = Santiago Bernabéu Stadium
+1 Old Trafford | manchester united | manchester = Old Trafford
+1 Allianz Arena | bayern münih | bayern = Allianz Arena
+1 Anfield | liverpool = Anfield
+1 Wembley | ingiltere milli takımı = Wembley Stadium
+1 San Siro | milan | inter | giuseppe meazza = San Siro
+1 Maracanã | flamengo | fluminense | rio = Maracanã Stadium
+2 Papara Park | trabzonspor | şenol güneş | medical park | akyazı = Şenol Güneş Sports Complex
+2 Atatürk Olimpiyat Stadı | olimpiyat stadı | olimpiyat stadyumu | atatürk olimpiyat stadyumu = Atatürk Olympic Stadium
+2 Timsah Arena | bursaspor | bursa büyükşehir | yüzüncü yıl atatürk = Bursa Metropolitan Municipality Stadium
+2 Konya Büyükşehir Stadyumu | konyaspor | konya = Konya Metropolitan Municipality Stadium
+2 Emirates Stadyumu | arsenal | emirates = Emirates Stadium
+2 Stamford Bridge | chelsea = Stamford Bridge (stadium)
+2 Etihad Stadyumu | manchester city | etihad = City of Manchester Stadium
+2 Tottenham Hotspur Stadyumu | tottenham | tottenham hotspur = Tottenham Hotspur Stadium
+2 Signal Iduna Park | borussia dortmund | dortmund | westfalenstadion = Westfalenstadion
+2 Parc des Princes | psg | paris saint germain | paris = Parc des Princes
+2 Juventus Stadyumu | juventus | allianz stadyumu = Juventus Stadium
+2 Stadio Olimpico | roma | lazio | olimpico = Stadio Olimpico
+2 Metropolitano | atletico madrid | atletico | wanda metropolitano = Metropolitano Stadium
+2 Kuş Yuvası | pekin olimpiyat stadı | pekin ulusal stadyumu | pekin = Beijing National Stadium
+2 Stade de France | fransa milli takımı = Stade de France
+2 Berlin Olimpiyat Stadı | olympiastadion | hertha berlin | hertha | berlin = Olympiastadion (Berlin)
+2 La Bombonera | boca juniors | bombonera | boca = La Bombonera
+2 Celtic Park | celtic = Celtic Park
+2 Johan Cruijff Arena | ajax | amsterdam arena = Johan Cruyff Arena
+2 Lusail Stadyumu | lusail | katar = Lusail Stadium
+2 Estádio da Luz | benfica | da luz = Estádio da Luz
+2 Azteca | estadio azteca | meksika = Estadio Azteca
+3 San Mamés | athletic bilbao | bilbao = San Mamés Stadium (2013)
+3 Mestalla | valencia = Mestalla Stadium
+3 Vélodrome | marsilya | marseille = Stade Vélodrome
+3 Dragão | porto | estadio do dragao = Estádio do Dragão
+3 Diego Maradona Stadyumu | napoli | san paolo = Stadio Diego Armando Maradona
+3 De Kuip | feyenoord = De Kuip
+3 Monumental | river plate = Estadio Monumental (Buenos Aires)
+3 St James' Park | newcastle | newcastle united = St James' Park
+3 Volksparkstadion | hamburg = Volksparkstadion
+3 Villa Park | aston villa = Villa Park
+3 Eskişehir Stadyumu | eskişehirspor | eskişehir = Eskişehir Stadium
+3 Gürsel Aksel | göztepe = Gürsel Aksel Stadium
+3 Kadir Has Stadyumu | kayserispor | kayseri | kadir has = Kadir Has Stadium
+3 Samsun 19 Mayıs | samsunspor | samsun | 19 mayıs = Samsun 19 Mayıs Stadium

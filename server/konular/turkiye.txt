@@ -1,5 +1,7 @@
 @ad Türkiye'den Yerler
 @soru Burası neresi?
+@grup Dünya
+@kapak Kapadokya
 1 Ayasofya | ayasofya camii = Hagia Sophia
 1 Sultanahmet Camii | mavi cami | sultan ahmet | sultanahmet | sultan ahmet camii | mavi camii = Blue Mosque, Istanbul
 1 Galata Kulesi | galata = Galata Tower

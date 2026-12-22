@@ -1,5 +1,7 @@
 @ad Çiçekler ve Ağaçlar
 @soru Bu bitki hangisi?
+@grup Doğa
+@kapak Lale
 1 Gül | yaban gülü | kuşburnu = Rose
 1 Papatya | papatyalar = Bellis perennis
 1 Lale = Tulip

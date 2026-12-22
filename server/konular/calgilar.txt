@@ -1,5 +1,7 @@
 @ad Çalgılar
 @soru Bu çalgı hangisi?
+@grup Kültür ve Tarih
+@kapak Keman
 1 Gitar | klasik gitar | akustik gitar = Classical guitar
 1 Piyano | kuyruklu piyano = Piano
 1 Keman = Violin

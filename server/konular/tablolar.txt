@@ -1,5 +1,7 @@
 @ad Ünlü Tablolar
 @soru Tablonun adı veya ressamı?
+@grup Kültür ve Tarih
+@kapak Yıldızlı Gece
 1 Mona Lisa | leonardo da vinci | da vinci | leonardo = Mona Lisa
 1 Yıldızlı Gece | van gogh | vincent van gogh = The Starry Night
 1 Çığlık | edvard munch | munch = The Scream

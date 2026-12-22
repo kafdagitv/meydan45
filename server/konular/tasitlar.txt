@@ -1,5 +1,7 @@
 @ad Taşıtlar
 @soru Bu taşıt ne?
+@grup Makine ve Teknoloji
+@kapak Sıcak hava balonu
 1 Helikopter | yangın helikopteri = Helicopter
 1 Denizaltı = Submarine
 1 Tren | hızlı tren | bullet train = High-speed rail

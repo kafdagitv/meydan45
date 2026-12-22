@@ -1,5 +1,7 @@
 @ad Eşyalar ve Aletler
 @soru Bu ne?
+@grup Günlük Hayat
+@kapak Satranç takımı
 1 Çekiç = Hammer
 1 Makas = Scissors
 1 Şemsiye = Umbrella

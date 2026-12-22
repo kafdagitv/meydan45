@@ -1,5 +1,7 @@
 @ad Yemekler ve Tatlılar
 @soru Bu yemek ne?
+@grup Günlük Hayat
+@kapak Hamburger
 1 Hamburger | burger | cheeseburger = Hamburger
 1 Pizza = Pizza
 1 Baklava | fıstıklı baklava = Baklava

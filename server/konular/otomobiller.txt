@@ -1,5 +1,7 @@
 @ad Otomobiller
 @soru Bu araba hangisi? Marka veya model
+@grup Makine ve Teknoloji
+@kapak Porsche 911
 1 Volkswagen Beetle | vosvos | kaplumbağa | volkswagen | vw beetle | beetle = Volkswagen Beetle
 1 Mini Cooper | mini | mini morris = Mini
 1 Ford Mustang | mustang | ford = Ford Mustang

@@ -5,12 +5,14 @@
 ```
 @ad Hayvanlar
 @soru Bu hayvan hangisi?
+@grup Doğa
+@kapak Zürafa
 1 Zürafa = Giraffe
 2 Su aygırı | hipopotam = Hippopotamus
 3 Özel dosya = File:Dosya adı.jpg
 ```
 
-Baştaki sayı zorluk (1 kolay, 3 zor), `|` sonrası diğer kabul edilen cevaplar, `=` sonrası İngilizce Wikipedia madde adı.
+`@grup` menüdeki başlık, `@kapak` konunun menüde görünen fotoğrafıdır (cevap adıyla yazılır). Baştaki sayı zorluk (1 kolay, 3 zor), `|` sonrası diğer kabul edilen cevaplar, `=` sonrası İngilizce Wikipedia madde adı.
 Yayın sırasında maddenin serbest lisanslı ana fotoğrafı indirilir, fotoğrafçı ve lisans bilgisi saklanır.
 
 ## Kendi fotoğrafların (`fotograflar/` klasörü)

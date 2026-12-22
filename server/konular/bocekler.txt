@@ -1,0 +1,56 @@
+@ad Böcekler ve Sürüngenler
+@soru Bu canlı hangisi?
+@grup Doğa
+@kapak Kelebek
+1 Arı | bal arısı = Western honey bee
+1 Karınca = Ant
+1 Kelebek | kral kelebeği = Monarch butterfly
+1 Uğur böceği = Coccinella septempunctata
+1 Sivrisinek = Mosquito
+1 Örümcek = Araneus diadematus
+1 Akrep = Scorpion
+1 Yılan | çıngıraklı yılan = Rattlesnake
+1 Kaplumbağa = Greek tortoise
+1 Timsah = Nile crocodile
+1 Kurbağa | ağaç kurbağası = European tree frog
+1 Salyangoz = Cornu aspersum
+1 Solucan = Earthworm
+1 Tırtıl = Caterpillar
+1 Karasinek | sinek = Housefly
+1 Çekirge = Grasshopper
+2 Hamam böceği | hamamböceği = American cockroach
+2 Yusufçuk | helikopter böceği = Dragonfly
+2 Peygamber devesi = Mantis
+2 Ağustos böceği = Cicada
+2 Yaban arısı | eşek arısı | arı | sarıca arı = Vespula germanica
+2 Bombus | bombus arısı | arı = Bumblebee
+2 Bukalemun = Chameleon
+2 Kobra | hint kobrası | yılan = Indian cobra
+2 İguana | yeşil iguana = Green iguana
+2 Kertenkele = Sand lizard
+2 Geko | gekko | kertenkele = Gecko
+2 Kırkayak = Millipede
+2 Çıyan = Centipede
+2 Sümüklü böcek = Slug
+2 Tarantula | örümcek = Tarantula
+2 Ateş böceği = Firefly
+2 Pire = Flea
+2 Kene = Tick
+2 Semender | benekli semender | ateş semenderi = Fire salamander
+2 Güve | gece kelebeği = Moth
+2 Komodo ejderi = Komodo dragon
+2 Piton | yılan = Burmese python
+2 Kulağakaçan = Earwig
+2 Bok böceği | gübre böceği = Dung beetle
+3 Geyik böceği = Lucanus cervus
+3 Gergedan böceği = European rhinoceros beetle
+3 Karadul | kara dul | örümcek = Latrodectus
+3 Engerek | yılan = Vipera berus
+3 Tahtakurusu = Bed bug
+3 Termit = Termite
+3 Danaburnu = Mole cricket
+3 Değnek böceği | çubuk böceği | sopa böceği = Phasmatodea
+3 Tespih böceği = Armadillidium vulgare
+3 Kırlangıçkuyruk | kelebek = Papilio machaon
+3 Sülük = Hirudo medicinalis
+3 Aligatör | timsah | amerikan timsahı = American alligator

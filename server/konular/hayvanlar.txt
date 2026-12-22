@@ -1,5 +1,7 @@
 @ad Hayvanlar
 @soru Bu hayvan hangisi?
+@grup Doğa
+@kapak Kaplan
 1 Aslan = Lion
 1 Kaplan = Tiger
 1 Zürafa = Giraffe

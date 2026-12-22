@@ -46,7 +46,8 @@ const dbTry = async (fn) => {
 // Veritabanındaki düzeltmeler (cevap, zorluk, pasife alma) 10 dakikada bir oyuna alınır.
 async function loadFromDb(d) {
   const data = await d.loadPhotos();
-  bank.load({ topics: data.topics, photos: data.photos.filter((p) => hasFile.has(p.id)) });
+  const extra = new Map(manifest.topics.map((t) => [t.id, t])); // grup ve kapak yalnızca dosyada durur
+  bank.load({ topics: data.topics.map((t) => ({ ...extra.get(t.id), ...t })), photos: data.photos.filter((p) => hasFile.has(p.id)) });
 }
 setInterval(() => dbTry(loadFromDb), 10 * 60_000).unref();
 
@@ -65,7 +66,7 @@ app.get('/api/info', (_req, res) =>
   res.json({
     online: io.engine.clientsCount,
     photos: bank.byId.size,
-    topics: [...bank.topics.values()].map((t) => ({ id: t.id, name: t.name, count: bank.count(t.id) })).sort((a, b) => a.name.localeCompare(b.name, 'tr')),
+    topics: [...bank.topics.values()].map((t) => ({ id: t.id, name: t.name, group: t.group ?? 'Diğer', cover: t.coverId, count: bank.count(t.id) })).sort((a, b) => a.name.localeCompare(b.name, 'tr')),
   }),
 );
 // Yalnızca fotoğraflar; aynı klasördeki manifest.json tüm cevapları içerir.

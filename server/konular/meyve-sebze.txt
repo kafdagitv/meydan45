@@ -1,5 +1,7 @@
 @ad Meyve ve Sebzeler
 @soru Bu ne?
+@grup Günlük Hayat
+@kapak Çilek
 1 Elma = Apple
 1 Muz = Banana
 1 Portakal = Orange (fruit)

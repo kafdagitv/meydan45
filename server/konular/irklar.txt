@@ -1,5 +1,7 @@
 @ad Kedi ve Köpek Irkları
 @soru Bu hangi ırk?
+@grup Doğa
+@kapak Van kedisi
 1 Kangal | sivas kangalı | kangal köpeği = Kangal Shepherd Dog
 1 Van kedisi | van = Van cat
 1 Siyam kedisi | siyam = Siamese cat

@@ -1,5 +1,7 @@
 @ad Bayraklar
 @soru Hangi ülkenin bayrağı?
+@grup Dünya
+@kapak Brezilya
 1 Türkiye = Flag of Turkey
 1 Almanya = Flag of Germany
 1 Fransa = Flag of France
