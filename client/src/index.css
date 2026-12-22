@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-stage: #07191f;
+  --color-panel: #0e2a33;
+  --color-edge: #1f4651;
+  --color-ink: #eaf4f2;
+  --color-mute: #93b4b7;
+  --color-me: #ffb52e;
+  --color-rival: #b9a2ff;
+  --color-ok: #35d07f;
+  --color-bad: #ff5a4f;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+}
+
+html { background: var(--color-stage); color-scheme: dark; }
+body { font-family: var(--font-body); color: var(--color-ink); min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+.btn { @apply font-body font-semibold rounded-md px-5 min-h-13 text-lg transition-[background-color,transform,opacity] active:translate-y-px disabled:opacity-45; }
+.btn-me { @apply bg-me text-stage hover:bg-[#ffc557]; }
+.btn-line { @apply border-2 border-edge text-ink hover:border-mute; }
+.field { @apply w-full rounded-md bg-stage border-2 border-edge px-4 min-h-13 text-lg text-ink placeholder:text-mute/80 focus:border-ink outline-none; }
+
+/* Mobil klavye açıldığında ekranı görünen alana sığdırır (değerler viewport.js'ten gelir). */
+.fit { position: fixed; left: 0; right: 0; top: var(--vv-top, 0px); height: var(--vv-h, 100dvh); }
+
+.lamp { border-radius: 999px; aspect-ratio: 1; background: currentColor; opacity: 0.14; transition: opacity 0.25s; }
+.lamp[data-on='true'] { opacity: 1; }
+
+@keyframes shake { 20% { transform: translateX(-8px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } }
+.shake { animation: shake 0.32s; }
+@keyframes ignite { from { opacity: 0.14; } }
+.ignite .lamp { animation: ignite 0.2s backwards; }
+@keyframes alarm { 50% { background-color: color-mix(in srgb, var(--color-bad) 55%, var(--color-stage)); } }
+.alarm { animation: alarm 1s infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.rise { animation: rise 0.22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

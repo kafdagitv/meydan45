@@ -1,0 +1,298 @@
+import { randomInt } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { Server } from 'socket.io';
+import { config } from './config.js';
+import { Database } from './db.js';
+import { QuestionBank } from './question-bank.js';
+import { loadQuestionFiles } from './question-files.js';
+import { Room } from './room.js';
+
+const bank = new QuestionBank();
+const files = loadQuestionFiles();
+files.errors.forEach((e) => console.warn('[sorular]', e));
+bank.load(files); // Veritabanı hazır olana kadar (veya hiç yoksa) oyun dosyadaki sorularla çalışır.
+
+// ---- veritabanı ----
+let db = null;
+async function connectDb() {
+  if (!config.databaseUrl) return console.warn('[db] DATABASE_URL yok, sorular dosyadan okunuyor');
+  const candidate = new Database(config.databaseUrl);
+  try {
+    const seeded = await candidate.init(files);
+    bank.load(await candidate.loadQuestions());
+    await candidate.cleanup();
+    db = candidate;
+    console.log(`[db] bağlı, ${bank.areas.size} alan / ${bank.size} soru${seeded ? ' (havuz güncellendi)' : ''}`);
+  } catch (e) {
+    console.error('[db] bağlanılamadı, 60 sn sonra yeniden denenecek:', e.message);
+    candidate.close().catch(() => {});
+    setTimeout(connectDb, 60_000).unref();
+  }
+}
+const dbTry = async (fn) => {
+  if (!db) return null;
+  try {
+    return await fn(db);
+  } catch (e) {
+    console.error('[db]', e.message);
+    return null;
+  }
+};
+// Veritabanına elle eklenen sorular 10 dakikada bir oyuna alınır.
+setInterval(() => dbTry(async (d) => bank.load(await d.loadQuestions())), 10 * 60_000).unref();
+
+// ---- http ----
+const app = express();
+app.disable('x-powered-by');
+const allowOrigin = config.clientOrigins.length ? config.clientOrigins : true;
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && (allowOrigin === true || allowOrigin.includes(origin))) res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
+app.get('/healthz', (_req, res) => res.json({ ok: true, db: Boolean(db), areas: bank.areas.size, questions: bank.size }));
+app.get('/api/info', (_req, res) =>
+  res.json({
+    online: io.engine.clientsCount,
+    questions: bank.size,
+    areas: [...bank.areas.values()].map((a) => a.name).sort((a, b) => a.localeCompare(b, 'tr')),
+  }),
+);
+// Arayüz ayrı bir statik sitede yayınlanır; aynı sunucudan sunulmak istenirse bu da çalışır.
+const dist = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'client', 'dist');
+if (existsSync(dist)) {
+  app.use(express.static(dist));
+  app.get(/^\/(?!api|socket\.io|healthz)/, (_req, res) => res.sendFile(join(dist, 'index.html')));
+}
+
+const server = createServer(app);
+const io = new Server(server, {
+  cors: { origin: allowOrigin },
+  pingInterval: 10_000,
+  pingTimeout: 8_000,
+  maxHttpBufferSize: 10_000,
+});
+
+// ---- odalar ----
+const rooms = new Map(); // kod -> Room
+const roomOf = new Map(); // oyuncu anahtarı -> Room
+const sockets = new Map(); // oyuncu anahtarı -> socket
+let queue = []; // eşleşme bekleyen oyuncu anahtarları
+let closing = false;
+
+const send = (token, event, data) => sockets.get(token)?.emit(event, data);
+const deps = {
+  bank,
+  game: config.game,
+  onChange: (room) => room.players.forEach((p, i) => !p.left && send(p.token, 'state', room.view(i))),
+  onFx: (room, fx) => room.players.forEach((p) => !p.left && send(p.token, 'fx', fx)),
+  onOver: (room) => {
+    const { winner, reason } = room.result;
+    const [w, l] = [room.players[winner], room.players[1 - winner]];
+    const area = (p) => bank.areas.get(p.areaId)?.name ?? p.areaId;
+    dbTry((d) =>
+      d.recordMatch({
+        mode: room.mode, reason,
+        winner: w.name, loser: l.name,
+        winnerArea: area(w), loserArea: area(l),
+        winnerCorrect: w.correct, loserCorrect: l.correct,
+      }),
+    );
+  },
+};
+
+const ALPHABET = 'ABCDEFGHJKMNPRSTUVYZ23456789';
+function newCode() {
+  let code;
+  do code = Array.from({ length: 5 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
+  while (rooms.has(code));
+  return code;
+}
+function createRoom(mode) {
+  const room = new Room({ ...deps, code: newCode(), mode });
+  rooms.set(room.code, room);
+  return room;
+}
+function seat(room, token, name) {
+  roomOf.set(token, room);
+  room.addPlayer(token, name);
+}
+function dropRoom(room) {
+  room.destroy();
+  rooms.delete(room.code);
+  room.players.forEach((p) => roomOf.get(p.token) === room && roomOf.delete(p.token));
+  dbTry((d) => d.deleteRoom(room.code));
+}
+function leaveRoom(token) {
+  const room = roomOf.get(token);
+  if (!room) return;
+  roomOf.delete(token);
+  const i = room.indexOf(token);
+  if (i >= 0) room.leave(i);
+  if (!room.players.some((p) => !p.left)) dropRoom(room);
+}
+/** Bellekte yoksa (sunucu yeni başlamışsa) odayı veritabanından geri yükler. */
+async function recoverRoom(query) {
+  const state = await dbTry((d) => d.findRoom(query));
+  if (!state) return null;
+  if (rooms.has(state.code)) return rooms.get(state.code);
+  const room = Room.restore(state, deps);
+  rooms.set(room.code, room);
+  room.players.forEach((p) => !p.left && roomOf.set(p.token, room));
+  console.log(`[oda] ${room.code} veritabanından geri yüklendi`);
+  return room;
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const room of rooms.values()) {
+    const empty = !room.players.some((p) => p.connected);
+    const idle = now - room.touchedAt;
+    if ((!room.active && empty && idle > config.game.lobbyTtlMs) || idle > 60 * 60_000) dropRoom(room);
+  }
+}, 30_000).unref();
+
+// Oynanan maçların saatini saniyede bir eşitle.
+setInterval(() => {
+  for (const room of rooms.values()) {
+    if (room.phase !== 'playing') continue;
+    const times = room.players.map((_, i) => room.remaining(i));
+    room.players.forEach((p) => send(p.token, 'tick', times));
+  }
+}, 1000).unref();
+
+async function persist() {
+  if (!db) return;
+  for (const room of rooms.values()) {
+    if (!room.dirty || !room.players.length) continue;
+    room.dirty = false;
+    await dbTry((d) => d.saveRoom(room.code, room.players.filter((p) => !p.left).map((p) => p.token), room.serialize()));
+  }
+}
+setInterval(() => !closing && persist(), 2000).unref();
+
+// ---- soketler ----
+const cleanName = (n) => String(n ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+
+io.use((socket, next) => {
+  const token = socket.handshake.auth?.token;
+  if (typeof token !== 'string' || !/^[a-f0-9]{32}$/.test(token)) return next(new Error('bad-token'));
+  socket.data.token = token;
+  next();
+});
+
+io.on('connection', async (socket) => {
+  const { token } = socket.data;
+  const previous = sockets.get(token);
+  sockets.set(token, socket);
+  if (previous && previous !== socket) {
+    previous.emit('replaced');
+    previous.disconnect(true);
+  }
+
+  // Basit hız sınırı: 5 saniyede en fazla 40 mesaj.
+  let count = 0;
+  let windowStart = Date.now();
+  const on = (event, handler) =>
+    socket.on(event, async (payload, ack) => {
+      if (typeof payload === 'function') [payload, ack] = [{}, payload];
+      const reply = typeof ack === 'function' ? ack : () => {};
+      if (Date.now() - windowStart > 5000) [count, windowStart] = [0, Date.now()];
+      if (++count > 40) return reply({ ok: false, error: 'Çok hızlı gidiyorsun, bir saniye bekle.' });
+      try {
+        reply((await handler(payload ?? {})) ?? { ok: true });
+      } catch (e) {
+        console.error('[soket]', event, e);
+        reply({ ok: false, error: 'Bir şeyler ters gitti, tekrar dene.' });
+      }
+    });
+  const withRoom = (fn) => (payload) => {
+    const room = roomOf.get(token);
+    const i = room ? room.indexOf(token) : -1;
+    return i < 0 ? { ok: false, error: 'Oda artık açık değil.' } : fn(room, i, payload);
+  };
+  const enterFresh = (name) => {
+    const n = cleanName(name);
+    if (n.length < 2) return null;
+    queue = queue.filter((q) => q.token !== token);
+    leaveRoom(token);
+    return n;
+  };
+
+  on('room:create', ({ name }) => {
+    const n = enterFresh(name);
+    if (!n) return { ok: false, error: 'Önce en az 2 harfli bir isim yaz.' };
+    const room = createRoom('friend');
+    seat(room, token, n);
+    return { ok: true, code: room.code };
+  });
+
+  on('room:join', async ({ name, code }) => {
+    const c = String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+    if (cleanName(name).length < 2) return { ok: false, error: 'Önce en az 2 harfli bir isim yaz.' };
+    const room = rooms.get(c) ?? (await recoverRoom({ code: c }));
+    if (!room || room.mode !== 'friend') return { ok: false, error: 'Bu kodla açık bir oda yok. Kodu kontrol et.' };
+    if (room.indexOf(token) >= 0) return { ok: true, code: c };
+    if (room.full || room.phase !== 'lobby') return { ok: false, error: 'Bu oda dolu.' };
+    seat(room, token, enterFresh(name));
+    return { ok: true, code: c };
+  });
+
+  on('queue:join', ({ name }) => {
+    const n = enterFresh(name);
+    if (!n) return { ok: false, error: 'Önce en az 2 harfli bir isim yaz.' };
+    const rival = queue.shift();
+    if (rival) {
+      const room = createRoom('random');
+      seat(room, rival.token, rival.name);
+      seat(room, token, n);
+      room.start();
+    } else queue.push({ token, name: n });
+    return { ok: true, waiting: !rival };
+  });
+  on('queue:leave', () => {
+    queue = queue.filter((q) => q.token !== token);
+  });
+
+  on('room:ready', withRoom((room, i, { ready }) => room.setReady(i, Boolean(ready))));
+  on('room:reroll', withRoom((room, i) => room.reroll(i)));
+  on('room:rematch', withRoom((room, i) => room.requestRematch(i)));
+  on('room:leave', () => leaveRoom(token));
+  on('game:answer', withRoom((room, i, { questionId, text }) => room.answer(i, questionId, String(text ?? '').slice(0, 60))));
+  on('game:pass', withRoom((room, i, { questionId }) => room.pass(i, questionId)));
+
+  socket.on('disconnect', () => {
+    if (sockets.get(token) !== socket) return;
+    sockets.delete(token);
+    queue = queue.filter((q) => q.token !== token);
+    if (closing) return;
+    const room = roomOf.get(token);
+    if (room) room.disconnect(room.indexOf(token));
+  });
+
+  // Yarım kalan maça geri dön.
+  const room = roomOf.get(token) ?? (await recoverRoom({ token }));
+  const i = room ? room.indexOf(token) : -1;
+  if (i >= 0 && socket.connected) room.reconnect(i);
+  socket.emit('welcome', { inRoom: i >= 0 });
+});
+
+// ---- kapanış: Render yeniden başlatırken süren maçları kaydet ----
+async function shutdown() {
+  if (closing) return;
+  closing = true;
+  await persist();
+  io.close();
+  await db?.close().catch(() => {});
+  process.exit(0);
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
+
+server.listen(config.port, '0.0.0.0', () => console.log(`Meydan 45 sunucusu ${config.port} portunda`));
+connectDb();

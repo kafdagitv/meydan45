@@ -1,0 +1,155 @@
+// Gerçek sunucu + iki gerçek soket ile uçtan uca kurallar.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { after, before, test } from 'node:test';
+import { io } from 'socket.io-client';
+import { loadQuestionFiles } from '../src/question-files.js';
+
+const PORT = 3456;
+const key = new Map(loadQuestionFiles().questions.map((q) => [q.id, q.answer]));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let server;
+const env = { ...process.env, PORT, GAME_TIME_MS: 3000, GAME_INTRO_MS: 150, GAME_REVEAL_MS: 80, GAME_RESUME_MS: 150, GAME_AWAY_MS: 1500 };
+function boot() {
+  server = spawn('node', ['src/index.js'], { env, stdio: 'inherit' });
+  return (async () => { for (;;) { try { const r = await (await fetch(`http://localhost:${PORT}/healthz`)).json(); if (!env.DATABASE_URL || r.db) return; } catch { /* açılıyor */ } await wait(100); } })();
+}
+before(boot);
+after(() => server.kill());
+
+class Player {
+  constructor(name, token = randomBytes(16).toString('hex')) { Object.assign(this, { name, token, fx: [], state: null }); }
+  async connect() {
+    this.s = io(`http://localhost:${PORT}`, { auth: { token: this.token }, forceNew: true, transports: ['websocket'], reconnection: false });
+    this.s.on('state', (s) => (this.state = s));
+    this.s.on('fx', (f) => this.fx.push(f));
+    await new Promise((r) => this.s.once('welcome', r));
+    return this;
+  }
+  do(ev, p = {}) { return this.s.emitWithAck(ev, { name: this.name, ...p }); }
+  async until(fn, ms = 4000) { const t = Date.now(); while (!(this.state && fn(this.state))) { if (Date.now() - t > ms) throw new Error(`zaman aşımı: ${this.state?.phase}`); await wait(10); } return this.state; }
+  solve() { return this.do('game:answer', { questionId: this.state.question.id, text: key.get(this.state.question.id) }); }
+}
+async function friends() {
+  const [a, b] = [await new Player('Ayşe').connect(), await new Player('Mert').connect()];
+  const { code } = await a.do('room:create');
+  assert.match(code, /^[A-Z2-9]{5}$/);
+  assert.ok((await b.do('room:join', { code: code.toLowerCase() })).ok);
+  return [a, b, code];
+}
+async function started() {
+  const [a, b, code] = await friends();
+  await a.do('room:ready', { ready: true });
+  assert.equal(a.state.phase, 'lobby');
+  await b.do('room:ready', { ready: true });
+  await a.until((s) => s.phase === 'playing'); await b.until((s) => s.phase === 'playing');
+  const cur = a.state.turn === a.state.you ? a : b;
+  return { cur, other: cur === a ? b : a, code };
+}
+
+test('oda: hatalı kod, dolu oda, farklı alanlar, alan değiştirme', async () => {
+  const [a, , code] = await friends();
+  assert.notEqual(a.state.players[0].area, a.state.players[1].area);
+  const c = await new Player('Can').connect();
+  assert.equal((await c.do('room:join', { code: 'ZZZZZ' })).ok, false);
+  assert.match((await c.do('room:join', { code })).error, /dolu/);
+  const before = a.state.players[0].area;
+  await a.do('room:reroll'); await wait(30);
+  const next = a.state.players[0].area;
+  assert.notEqual(next, before);
+  await a.do('room:reroll'); await wait(30);
+  assert.equal(a.state.players[0].area, next);
+});
+
+test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
+  const { cur, other } = await started();
+  const q1 = cur.state.question.id;
+  assert.equal((await other.do('game:answer', { questionId: q1, text: key.get(q1) })).ok, false, 'sırası olmayan cevaplayamaz');
+  assert.equal(JSON.stringify(other.state).includes('"answer":null'), true, 'cevap istemciye sızmaz');
+  assert.equal((await cur.do('game:answer', { questionId: q1, text: 'kesinlikle yanlış' })).correct, false);
+  assert.equal(cur.state.question.id, q1, 'yanlışta soru değişmez');
+  assert.ok((await cur.do('game:pass', { questionId: q1 })).ok);
+  await wait(20);
+  assert.equal(cur.state.players[cur.state.you].passes, 1);
+  assert.notEqual(cur.state.question.id, q1);
+  assert.equal(cur.state.turn, cur.state.you, 'pastan sonra sıra aynı oyuncuda');
+  await cur.do('game:pass', { questionId: cur.state.question.id }); await wait(20);
+  assert.equal((await cur.do('game:pass', { questionId: cur.state.question.id })).ok, false, 'üçüncü pas yok');
+  assert.equal((await cur.solve()).correct, true);
+  await other.until((s) => s.phase === 'playing' && s.turn === s.you);
+  const frozen = other.state.players[cur.state.you].timeMs;
+  await wait(400);
+  assert.equal(other.state.players[cur.state.you].timeMs, frozen, 'bekleyenin saati durur');
+  await other.solve();
+  await cur.until((s) => s.phase === 'over', 5000);
+  assert.equal(cur.state.result.winner, other.state.you);
+  assert.equal(cur.state.result.reason, 'time');
+  assert.equal(cur.state.players[cur.state.you].timeMs, 0);
+  await cur.do('room:rematch'); assert.equal(cur.state.phase, 'over');
+  await other.do('room:rematch');
+  await cur.until((s) => s.phase === 'playing');
+  assert.equal(cur.state.players[0].passes, 2);
+});
+
+test('uzun maçta soru tekrar etmez', async () => {
+  const { cur, other } = await started();
+  const seen = new Set();
+  let [p, o] = [cur, other];
+  for (let i = 0; i < 24; i++) {
+    await p.until((s) => s.phase === 'playing' && s.turn === s.you);
+    assert.ok(!seen.has(p.state.question.id)); seen.add(p.state.question.id);
+    assert.equal((await p.solve()).correct, true);
+    [p, o] = [o, p];
+  }
+});
+
+test('kopan oyuncu kaldığı yerden döner', async () => {
+  const { cur, other } = await started();
+  await wait(500);
+  cur.s.disconnect();
+  await other.until((s) => s.phase === 'paused');
+  const left = other.state.players[cur.state.you].timeMs;
+  assert.ok(left < 2600 && left > 2000, String(left));
+  await wait(500);
+  const back = await new Player(cur.name, cur.token).connect();
+  await back.until((s) => s.phase === 'playing');
+  assert.ok(Math.abs(back.state.players[back.state.you].timeMs - left) < 120);
+  assert.equal(back.state.turn, back.state.you);
+});
+
+test('dönmeyen oyuncu kaybeder, ayrılan hemen kaybeder', async () => {
+  const x = await started();
+  x.cur.s.disconnect();
+  await x.other.until((s) => s.phase === 'over', 4000);
+  assert.deepEqual([x.other.state.result.winner, x.other.state.result.reason], [x.other.state.you, 'left']);
+  const y = await started();
+  await y.other.do('room:leave');
+  await y.cur.until((s) => s.phase === 'over');
+  assert.deepEqual([y.cur.state.result.winner, y.cur.state.result.reason], [y.cur.state.you, 'quit']);
+});
+
+test('rastgele eşleşme', async () => {
+  const [a, b] = [await new Player('Ece').connect(), await new Player('Ali').connect()];
+  assert.equal((await a.do('queue:join')).waiting, true);
+  await b.do('queue:join');
+  await a.until((s) => s.phase === 'playing'); await b.until((s) => s.phase === 'playing');
+  assert.equal(a.state.code, b.state.code);
+  assert.equal(a.state.mode, 'random');
+});
+
+test('sunucu yeniden başlarsa maç sürer', { skip: !env.DATABASE_URL }, async () => {
+  const { cur, other } = await started();
+  await cur.solve();
+  await other.until((s) => s.phase === 'playing' && s.turn === s.you);
+  const code = other.state.code;
+  server.kill('SIGTERM');
+  await new Promise((r) => server.once('exit', r));
+  await boot();
+  const a = await new Player(cur.name, cur.token).connect();
+  const b = await new Player(other.name, other.token).connect();
+  await b.until((s) => s.phase === 'playing');
+  assert.equal(b.state.code, code);
+  assert.equal(b.state.turn, b.state.you);
+  assert.equal(a.state.players[a.state.you].correct, 1);
+});
