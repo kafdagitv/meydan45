@@ -21,7 +21,7 @@ export default function App() {
   if (status === 'replaced') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-5 px-5">
-        <h1 className="font-display text-5xl font-black leading-none">Oyun başka bir pencerede açık</h1>
+        <h1 className="wide text-4xl">Oyun başka bir pencerede açık</h1>
         <button className="btn btn-me" onClick={() => location.reload()}>Burada devam et</button>
       </main>
     );
@@ -29,7 +29,7 @@ export default function App() {
   return (
     <>
       {state && status !== 'online' && (
-        <p role="status" className="fixed inset-x-0 top-0 z-10 bg-bad px-4 py-2 text-center font-semibold text-stage">Bağlantın koptu, yeniden bağlanılıyor…</p>
+        <p role="status" className="fixed inset-x-0 top-0 z-10 bg-bad px-4 py-2 text-center font-bold text-deep">Bağlantın koptu, yeniden bağlanılıyor…</p>
       )}
       {!state ? <Home game={game} /> : state.phase === 'lobby' ? <Lobby game={game} /> : state.phase === 'over' ? <Result game={game} /> : <Match game={game} />}
     </>

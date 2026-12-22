@@ -30,7 +30,6 @@
 2 Kimono = Kimono
 2 Yelek = Waistcoat
 2 Smokin | takım elbise = Tuxedo
-2 Kapüşonlu | sweatshirt | hoodie | kapşonlu = Hoodie
 2 Deri ceket | ceket = Leather jacket
 2 Takunya | nalın = Clog
 2 Sandalet = Sandal
@@ -40,7 +39,6 @@
 2 Hasır şapka | şapka = Straw hat
 2 Gelinlik = Wedding dress
 2 Bikini | mayo = Bikini
-2 Şort = Shorts
 2 Broş = Brooch
 2 Düğme = Button
 2 Fermuar = Zipper
@@ -55,7 +53,6 @@
 3 Panço | ponço = Poncho
 3 Sari = Sari
 3 Mokasen | loafer = Moccasin
-3 Çarık = Charyk
 3 Tek gözlük | monokl = Monocle
 3 Melon şapka | şapka = Bowler hat
 3 Sombrero | meksika şapkası | şapka = Sombrero

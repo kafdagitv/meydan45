@@ -33,7 +33,6 @@
 2 DNA = DNA
 2 Göbek deliği | göbek = Navel
 2 Kaburga | göğüs kafesi | kaburgalar = Rib cage
-2 Avuç içi | avuç | el = Palm
 2 Röntgen = X-ray
 2 Topuk = Heel
 3 Nöron | sinir hücresi = Neuron

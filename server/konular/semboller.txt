@@ -34,14 +34,14 @@
 2 Asa ve yılan | tıp | sağlık | asklepios | yılanlı asa = Rod of Asclepius
 2 Kopya hakkı | telif hakkı | copyright | telif = File:Copyright.svg
 2 Tescilli marka | tescil | registered = File:RegisteredTM.svg
-2 Zehirli | kuru kafa | zehir | ölüm tehlikesi = Skull and crossbones
+2 Zehirli | kuru kafa | zehir | ölüm tehlikesi = File:GHS-pictogram-skull.svg
 2 Yüksek gerilim | elektrik tehlikesi | yüksek voltaj | elektrik = File:High voltage warning.svg
 2 Dört yapraklı yonca | şans | yonca = Four-leaf clover
 2 Ankh | hayat anahtarı | mısır haçı = Ankh
 2 Om | hinduizm | aum = Om
 2 Dharma tekerleği | budizm | darma çarkı = Dharmachakra
 2 Birleşmiş Milletler | bm = File:Emblem of the United Nations.svg
-2 Girilmez | girmek yasaktır | giriş yok = File:Vienna Convention road sign C1-V1.svg
+2 Girilmez | girmek yasaktır | giriş yok = File:Italian traffic signs - senso vietato.svg
 2 Yol ver = File:Vienna Convention road sign B1-V1.svg
 3 Horus'un gözü | horusun gözü | horus = Eye of Horus
 3 Anonymous maskesi | v for vendetta maskesi | guy fawkes | guy fawkes maskesi = Guy Fawkes mask

@@ -3,3 +3,4 @@ dist
 .env
 *.log
 photo-cache
+client/public/kapak

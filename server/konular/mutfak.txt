@@ -10,7 +10,6 @@
 1 Buzdolabı = Refrigerator
 1 Fırın = Oven
 1 Mikrodalga | mikrodalga fırın = Microwave oven
-1 Blender | mikser = Blender
 1 Tost makinesi | ekmek kızartma makinesi = Toaster
 1 Bulaşık makinesi = Dishwasher
 1 Kase | kâse = Bowl
@@ -24,7 +23,6 @@
 1 Ekmek = Bread
 2 Çırpıcı | çırpma teli = Whisk
 2 Kepçe = Ladle (spoon)
-2 Spatula = Spatula
 2 Kesme tahtası | tahta = Cutting board
 2 Huni = Funnel
 2 Havan | havan tokmağı = Mortar and pestle

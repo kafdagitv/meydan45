@@ -45,7 +45,6 @@
 3 St James' Park | newcastle | newcastle united = St James' Park
 3 Volksparkstadion | hamburg = Volksparkstadion
 3 Villa Park | aston villa = Villa Park
-3 Eskişehir Stadyumu | eskişehirspor | eskişehir = Eskişehir Stadium
 3 Gürsel Aksel | göztepe = Gürsel Aksel Stadium
 3 Kadir Has Stadyumu | kayserispor | kayseri | kadir has = Kadir Has Stadium
 3 Samsun 19 Mayıs | samsunspor | samsun | 19 mayıs = Samsun 19 Mayıs Stadium

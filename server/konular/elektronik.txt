@@ -25,7 +25,7 @@
 2 PlayStation 1 | ps1 | playstation = PlayStation (console)
 2 PlayStation 2 | ps2 | playstation = PlayStation 2
 2 PlayStation 3 | ps3 | playstation = PlayStation 3
-2 Xbox 360 | xbox = Xbox 360
+2 Xbox 360 | xbox = File:Xbox-360-Pro-wController.jpg
 2 Xbox | ilk xbox = Xbox (console)
 2 Nintendo Wii | wii | nintendo = Wii
 2 Nintendo 64 | n64 | nintendo = Nintendo 64

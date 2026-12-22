@@ -25,7 +25,7 @@
 2 Çekiç başlı köpek balığı | çekiç kafalı köpek balığı | çekiç balığı | köpek balığı = Hammerhead shark
 2 Mercan | mercan kayalığı | mercanlar = Coral
 2 Deniz şakayığı | anemon | deniz anemonu = Sea anemone
-2 Kılıç balığı = Swordfish
+3 Kılıç balığı = Swordfish
 2 Balon balığı | kirpi balığı = Pufferfish
 2 Aslan balığı = Pterois
 2 Müren | müren balığı = Moray eel
@@ -45,7 +45,7 @@
 3 Balina köpek balığı | köpek balığı = Whale shark
 3 Pervane balığı | güneş balığı | ay balığı = Ocean sunfish
 3 Fener balığı = Lophius piscatorius
-3 Barbunya | barbun | tekir = Red mullet
+3 Barbunya | barbun | tekir = Mullus barbatus
 3 Lüfer = Bluefish
 3 Deniz hıyarı = Sea cucumber
 3 Tarak | deniz tarağı = Scallop
@@ -53,6 +53,5 @@
 3 Uçan balık = Flying fish
 3 Keşiş yengeci | pavurya = Hermit crab
 3 At nalı yengeci = Horseshoe crab
-3 Testere balığı = Sawfish
 3 Mavi balina | balina = Blue whale
 3 Sünger | deniz süngeri = Sponge

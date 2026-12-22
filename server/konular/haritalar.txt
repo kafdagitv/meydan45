@@ -40,7 +40,7 @@
 2 Finlandiya = File:Finland (orthographic projection).svg
 2 Polonya = File:Poland (orthographic projection).svg
 2 Ukrayna = File:Ukraine (orthographic projection).svg
-2 Yunanistan = File:Greece (orthographic projection).svg
+2 Yunanistan = File:EU-Greece (orthographic projection).svg
 2 Portekiz = File:Portugal (orthographic projection).svg
 2 Romanya = File:Romania (orthographic projection).svg
 2 Tayland = File:Thailand (orthographic projection).svg
