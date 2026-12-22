@@ -45,7 +45,7 @@
   "id": "doga",
   "name": "Doğa Harikaları",
   "group": "Doğa",
-  "count": 54,
+  "count": 52,
   "wiki": "Grand Canyon"
  },
  {
@@ -59,7 +59,7 @@
   "id": "elektronik",
   "name": "Elektronik ve Konsollar",
   "group": "Makine ve Teknoloji",
-  "count": 63,
+  "count": 61,
   "wiki": "Game Boy"
  },
  {
@@ -73,7 +73,7 @@
   "id": "giysiler",
   "name": "Giysiler ve Aksesuarlar",
   "group": "Günlük Hayat",
-  "count": 57,
+  "count": 56,
   "wiki": "Sneakers"
  },
  {
@@ -94,14 +94,14 @@
   "id": "icecekler",
   "name": "İçecekler",
   "group": "Günlük Hayat",
-  "count": 47,
+  "count": 45,
   "wiki": "Cappuccino"
  },
  {
   "id": "vucut",
   "name": "İnsan Vücudu",
   "group": "Doğa",
-  "count": 41,
+  "count": 39,
   "wiki": "Human eye"
  },
  {
@@ -129,14 +129,14 @@
   "id": "mitoloji",
   "name": "Mitoloji ve Efsaneler",
   "group": "Kültür ve Tarih",
-  "count": 59,
+  "count": 58,
   "wiki": "Medusa"
  },
  {
   "id": "mutfak",
   "name": "Mutfaktan",
   "group": "Günlük Hayat",
-  "count": 61,
+  "count": 51,
   "wiki": "Cinnamon"
  },
  {
@@ -157,7 +157,7 @@
   "id": "sporlar",
   "name": "Spor Dalları",
   "group": "Kültür ve Tarih",
-  "count": 63,
+  "count": 62,
   "wiki": "Surfing"
  },
  {
@@ -171,7 +171,7 @@
   "id": "portreler",
   "name": "Tarihten Portreler",
   "group": "Kültür ve Tarih",
-  "count": 64,
+  "count": 62,
   "wiki": "Napoleon"
  },
  {
@@ -192,7 +192,7 @@
   "id": "uzay",
   "name": "Uzay",
   "group": "Doğa",
-  "count": 49,
+  "count": 46,
   "wiki": "Saturn"
  },
  {

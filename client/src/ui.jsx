@@ -81,13 +81,13 @@ export function TopicGrid({ topics, selected, onPick, random = false, disabled, 
         {random && !group && (
           <button type="button" className={cell(selected === null)} aria-pressed={selected === null} disabled={disabled} onClick={() => onPick(null)}>
             <span className="wide flex aspect-[4/3] w-full items-center justify-center bg-deep text-5xl text-me" aria-hidden="true">?</span>
-            <span className="flex min-h-11 items-center px-2 py-1.5 text-sm leading-tight font-bold sm:px-3 sm:text-base">Rastgele</span>
+            <span className="flex min-h-11 items-center px-2 py-1.5 text-[0.8125rem] leading-tight font-bold [font-stretch:88%] sm:px-3 sm:text-base">Rastgele</span>
           </button>
         )}
         {shown.map((t) => (
           <button key={t.id} type="button" className={cell(selected === t.id)} aria-pressed={selected === undefined ? undefined : selected === t.id} disabled={disabled} onClick={() => onPick(t.id)}>
             <span className="tile block aspect-[4/3] w-full"><Cover topic={t} lazy /></span>
-            <span className="flex min-h-11 items-center px-2 py-1.5 text-sm leading-tight font-bold [overflow-wrap:anywhere] sm:px-3 sm:text-base">{t.name}</span>
+            <span className="flex min-h-11 items-center px-2 py-1.5 text-[0.8125rem] leading-tight font-bold hyphens-auto [font-stretch:88%] sm:px-3 sm:text-base">{t.name}</span>
           </button>
         ))}
       </div>

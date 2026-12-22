@@ -5,8 +5,8 @@
 1 Medusa = Medusa
 1 Zeus | jüpiter = Zeus
 1 Poseidon | neptün = Poseidon
-1 Truva Atı | tahta at = Trojan Horse
-1 Pegasus | kanatlı at = Pegasus
+3 Truva Atı | tahta at = Trojan Horse
+3 Pegasus | kanatlı at = Pegasus
 1 Ejderha | ejder | çin ejderhası = Chinese dragon
 1 Tek boynuzlu at | unicorn = Unicorn
 1 Deniz kızı = Mermaid
@@ -47,7 +47,6 @@
 2 Pandora = Pandora
 2 Narkissos | nergis | narcissus = Narcissus (mythology)
 2 Romulus ve Remus | romulus | remus | kapitol kurdu | dişi kurt = Capitoline Wolf
-3 Valkür | valkyrie | valkiri = Valkyrie
 3 Ganeşa | ganesha | ganesh = Ganesha
 3 Şiva | shiva = Shiva
 3 Vişnu | vishnu = Vishnu

@@ -33,7 +33,6 @@
 2 II. Katerina | katerina | çariçe katerina | 2. katerina | büyük katerina = Catherine the Great
 2 Michelangelo | mikelanj = Michelangelo
 2 Bach | johann sebastian bach = Johann Sebastian Bach
-2 Mimar Sinan | sinan = Mimar Sinan
 2 Osman Gazi | osman bey | 1. osman = Osman I
 2 Yıldırım Bayezid | yıldırım | bayezid | 1. bayezid | yıldırım beyazıt = Bayezid I
 2 IV. Murad | 4. murat | murat | dördüncü murat = Murad IV
@@ -65,4 +64,3 @@
 3 Şarlken | v. karl | 5. karl | charles quint | karl = Charles V, Holy Roman Emperor
 3 Simón Bolívar | bolivar = Simón Bolívar
 3 Amiral Nelson | nelson | horatio nelson = Horatio Nelson, 1st Viscount Nelson
-3 Hernán Cortés | cortes = Hernán Cortés

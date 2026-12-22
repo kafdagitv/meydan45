@@ -31,7 +31,7 @@
 2 Açma kapama | güç düğmesi | güç | on off = File:IEC5009 Standby Symbol.svg
 2 Orak çekiç | komünizm = Hammer and sickle
 2 Anarşi | anarşizm = File:Anarchy-symbol.svg
-2 Asa ve yılan | tıp | sağlık | asklepios | yılanlı asa = Rod of Asclepius
+2 Asa ve yılan | tıp | sağlık | asklepios | yılanlı asa | hayat yıldızı | yaşam yıldızı | ambulans | acil = Rod of Asclepius
 2 Kopya hakkı | telif hakkı | copyright | telif = File:Copyright.svg
 2 Tescilli marka | tescil | registered = File:RegisteredTM.svg
 2 Zehirli | kuru kafa | zehir | ölüm tehlikesi = File:GHS-pictogram-skull.svg

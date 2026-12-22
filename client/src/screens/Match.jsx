@@ -178,7 +178,7 @@ function Player({ player, mine, ms, active, running, compact }) {
       </div>
       <div className="flex items-end justify-between gap-2">
         <p className={`clock ${compact ? 'text-4xl' : 'text-6xl sm:text-8xl'}`} data-testid="clock">{secs}</p>
-        <p className={`leading-none font-bold ${compact ? 'text-sm' : 'sm:text-xl'}`}>{player.correct} doğru</p>
+        <p className={`whitespace-nowrap leading-none font-bold ${compact ? 'text-sm' : 'sm:text-xl'}`}>{player.correct} doğru</p>
       </div>
       {!compact && <Ticks lit={Math.ceil(ms / 1000)} className="h-2.5 sm:h-3.5" />}
     </article>

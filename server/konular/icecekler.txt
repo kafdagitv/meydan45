@@ -20,15 +20,13 @@
 1 Yeşil çay | çay = Green tea
 2 Latte | kahve = Latte
 2 Domates suyu = Tomato juice
-2 Soğuk kahve | buzlu kahve | ice coffee = Iced coffee
 2 Buzlu çay | ice tea | soğuk çay = Iced tea
 2 Smoothie | simuti = Smoothie
 2 Bubble tea | baloncuklu çay | boba = Bubble tea
 2 Matcha | maça = Matcha
 2 Nar suyu = Pomegranate juice
 2 Elma suyu = Apple juice
-2 Kefir = Kefir
-2 Papatya çayı | papatya = Chamomile
+2 Kefir | süt = Kefir
 2 Hibiskus | hibiskus çayı | hibisküs | bamya çiçeği çayı = Hibiscus tea
 2 Maden suyu | soda = Carbonated water
 2 Bira = Beer

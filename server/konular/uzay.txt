@@ -28,13 +28,10 @@
 2 Ay'a iniş | aya iniş | aya ayak basma | astronot | apollo 11 | buzz aldrin = File:Aldrin Apollo 11 original.jpg
 2 Saturn 5 | saturn v | satürn 5 | roket = Saturn V
 2 Curiosity | mars gezgini | mars aracı = Curiosity (rover)
-2 Uydu | gps uydusu | yapay uydu = GPS satellite blocks
 2 Sputnik | sputnik 1 = Sputnik 1
 2 Ay yüzeyindeki ayak izi | ayak izi | aydaki ayak izi = File:Apollo 11 bootprint.jpg
 2 Dünya'nın doğuşu | earthrise | dünya = Earthrise
 2 Göktaşı | meteorit | meteor = Hoba meteorite
-2 Meteor yağmuru | yıldız kayması | meteor = Meteor shower
-2 Falcon 9 | roket | spacex = Falcon 9
 3 Yengeç Bulutsusu | bulutsu | yengeç nebulası | nebula = Crab Nebula
 3 Atbaşı Bulutsusu | at başı nebulası | bulutsu | nebula | atbaşı nebulası = Horsehead Nebula
 3 Yaratılış Sütunları | sütunlar | kartal bulutsusu = Pillars of Creation

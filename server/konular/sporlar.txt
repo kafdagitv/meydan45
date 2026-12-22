@@ -34,7 +34,6 @@
 2 Kürek = Rowing (sport)
 2 Yelken = Sailing (sport)
 2 Snowboard = Snowboarding
-2 Buz pateni | artistik patinaj | artistik buz pateni = Single skating
 2 Sırıkla atlama | sırıkla yüksek atlama = Pole vault
 2 Yüksek atlama = High jump
 2 Uzun atlama = Long jump

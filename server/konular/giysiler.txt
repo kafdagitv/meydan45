@@ -38,7 +38,6 @@
 2 Silindir şapka | şapka = Top hat
 2 Hasır şapka | şapka = Straw hat
 2 Gelinlik = Wedding dress
-2 Bikini | mayo = Bikini
 2 Broş = Brooch
 2 Düğme = Button
 2 Fermuar = Zipper

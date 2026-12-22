@@ -39,7 +39,7 @@ button:disabled { cursor: not-allowed; }
 /* Fotoğraf duvarı: kareler sahne renginde bekler, sırası gelen aydınlanır. */
 .wall { display: grid; gap: 4px; }
 .tile { position: relative; overflow: hidden; background: var(--color-panel); isolation: isolate; }
-.tile > img { width: 100%; height: 100%; object-fit: cover; }
+.tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .wall .tile > img { mix-blend-mode: luminosity; opacity: 0.5; transition: opacity 0.5s; }
 .wall .tile[data-lit='true'] > img { mix-blend-mode: normal; opacity: 1; transition-duration: 0.12s; }
 .wall .tile > span { opacity: 0; transition: opacity 0.12s; }

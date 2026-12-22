@@ -42,8 +42,8 @@ export default function Home({ game }) {
 
   return (
     <main>
-      <div className="lg:grid lg:min-h-dvh lg:grid-cols-[minmax(28rem,1fr)_1.25fr]">
-        <Wall topics={topics} count={20} className="h-[30dvh] min-h-40 grid-cols-5 grid-rows-[repeat(4,minmax(0,1fr))] max-lg:-mx-6 max-lg:h-[34dvh] max-sm:h-[27dvh] max-lg:[&>*:nth-child(n+11)]:hidden max-lg:grid-rows-2 lg:order-2 lg:h-auto lg:grid-cols-4 lg:grid-rows-5" />
+      <div className="lg:grid lg:h-dvh lg:min-h-[42rem] lg:grid-cols-[minmax(28rem,1fr)_1.25fr]">
+        <Wall topics={topics} count={20} className="h-[30dvh] min-h-40 grid-cols-5 grid-rows-[repeat(4,minmax(0,1fr))] max-lg:-mx-6 max-lg:h-[34dvh] max-sm:h-[27dvh] max-lg:[&>*:nth-child(n+11)]:hidden max-lg:grid-rows-2 lg:order-2 lg:h-auto lg:grid-cols-4 lg:grid-rows-[repeat(5,minmax(0,1fr))]" />
 
         <div className="mx-auto flex w-full max-w-lg flex-col justify-center px-5 pt-6 pb-10 sm:pt-9 lg:max-w-xl lg:px-12">
           <h1><Logo /></h1>
@@ -130,7 +130,7 @@ function Searching({ game, topics }) {
   }, []);
   return (
     <main className="fit flex flex-col overflow-hidden">
-      <Wall topics={topics} count={20} speed={450} className="min-h-0 flex-1 grid-cols-4 grid-rows-5 sm:grid-cols-5 sm:grid-rows-4" />
+      <Wall topics={topics} count={20} speed={450} className="min-h-0 flex-1 grid-cols-4 grid-rows-[repeat(5,minmax(0,1fr))] sm:grid-cols-5 sm:grid-rows-[repeat(4,minmax(0,1fr))]" />
       <div className="bg-stage px-5 pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-lg">
           <h1 className="wide text-4xl sm:text-5xl" role="status">Rakip aranıyor</h1>
