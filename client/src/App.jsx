@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useGame } from './connection.js';
 import Home from './screens/Home.jsx';
 import Lobby from './screens/Lobby.jsx';
@@ -17,6 +17,10 @@ export default function App() {
   }, []);
   // Davet bağlantısı kullanıldıktan sonra adresi temizle.
   useEffect(() => { if (state && location.search) history.replaceState(null, '', '/'); }, [state]);
+
+  // Ekran değişince sayfa başından göster (ör. aşağıdaki bir konudan oda açılınca kod görünsün).
+  const screen = !state ? 'home' : state.phase === 'lobby' || state.phase === 'over' ? state.phase : 'match';
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [screen]);
 
   if (status === 'replaced') {
     return (
