@@ -41,7 +41,7 @@ export default function Home({ game }) {
   if (game.searching) return <Searching game={game} topics={topics} />;
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       <div className="lg:grid lg:h-dvh lg:min-h-[42rem] lg:grid-cols-[minmax(28rem,1fr)_1.25fr]">
         <Wall topics={topics} count={20} className="h-[30dvh] min-h-40 grid-cols-5 grid-rows-[repeat(4,minmax(0,1fr))] max-lg:-mx-6 max-lg:h-[34dvh] max-sm:h-[27dvh] max-lg:[&>*:nth-child(n+11)]:hidden max-lg:grid-rows-2 lg:order-2 lg:h-auto lg:grid-cols-4 lg:grid-rows-[repeat(5,minmax(0,1fr))]" />
 

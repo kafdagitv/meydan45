@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { normalize } from './answers.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Fotoğraflar tarayıcıda uzun süre saklanır; işleme biçimi değişen konuda kimlik de değişmeli.
+const CROP = { haritalar: ['yakin'] };
 const slug = (s) => normalize(s).replace(/ /g, '-');
 const idOf = (...parts) => createHash('sha1').update(parts.join('|')).digest('hex').slice(0, 12);
 const split = (s, sep) => s.split(sep).map((x) => x.trim()).filter(Boolean);
@@ -31,7 +33,7 @@ export function readTopics(root = ROOT) {
       const [answer, ...accepts] = split(m[2], '|');
       if (seen.has(m[3])) return errors.push(`${file}:${i + 1}: aynı fotoğraf iki kez: ${m[3]}`);
       seen.add(m[3]);
-      items.push({ id: idOf(topic.id, m[3]), topicId: topic.id, difficulty: Number(m[1]), answer, accepts, wiki: m[3] });
+      items.push({ id: idOf(topic.id, m[3], ...(CROP[topic.id] ?? [])), topicId: topic.id, difficulty: Number(m[1]), answer, accepts, wiki: m[3] });
     });
   }
 
