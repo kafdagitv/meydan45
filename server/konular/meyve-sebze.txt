@@ -51,7 +51,6 @@
 2 Trabzon hurması | cennet hurması = Persimmon
 2 Dut = File:Morus-nigra.JPG
 2 Kızılcık = Cornus mas
-2 Kereviz = File:Knolselderij_plant_(Apium_graveolens_var._rapaceum)_'Dolvi'.jpg
 2 Zencefil = Ginger
 3 Yenidünya | malta eriği = Loquat
 3 Ejder meyvesi | pitaya = Pitaya
@@ -60,7 +59,6 @@
 3 Durian = Durian
 3 Liçi | lychee = Lychee
 3 Yıldız meyvesi | karambola = Carambola
-3 Yer elması | yerelması = File:Topinambur_Helianthus_tuberosus_2.jpg
 3 Rezene = Fennel
 3 Şalgam = Turnip
 3 Muşmula | döngel = Mespilus germanica
