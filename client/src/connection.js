@@ -73,7 +73,8 @@ export function useGame() {
       if (gone) return;
       socket = io(SERVER || undefined, {
         auth: { token },
-        transports: ['websocket', 'polling'],
+        // Önce HTTP ile bağlanır, ağ izin veriyorsa WebSocket'e yükselir. WebSocket'i engelleyen ağlarda da oynanır.
+        transports: ['polling', 'websocket'],
         reconnectionDelay: 500,
         reconnectionDelayMax: 3000,
         timeout: 20000,
