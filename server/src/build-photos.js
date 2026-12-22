@@ -1,0 +1,116 @@
+// Yayın sırasında çalışır: fotoğrafları indirir, küçültür ve photo-cache/ klasörüne yazar.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { readTopics } from './topic-files.js';
+
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'photo-cache');
+const API = 'https://en.wikipedia.org/w/api.php';
+const HEADERS = { 'User-Agent': 'Meydan45/2.0 (https://github.com/kafdagitv/meydan45) node-fetch' };
+const FAKE = process.env.PHOTOS_FAKE === '1'; // internetsiz geliştirme ve test için
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function get(url, tries = 6) {
+  for (let i = 1; ; i++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
+      if (res.ok) return res;
+    } catch (e) {
+      if (i >= tries) throw e;
+    }
+    if (res && res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
+    if (i >= tries) throw new Error(`HTTP ${res?.status ?? 'ağ hatası'}`);
+    await sleep(Math.min(60, Number(res?.headers.get('retry-after')) || 2 ** i) * 1000);
+  }
+}
+const api = async (params) =>
+  (await get(`${API}?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', maxlag: '10', ...params })}`)).json();
+const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+const plain = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Madde adı -> serbest lisanslı ana fotoğrafın dosya adı */
+async function resolveFiles(titles) {
+  const files = new Map();
+  for (const t of titles) if (t.startsWith('File:')) files.set(t, t.slice(5));
+  for (const part of chunks(titles.filter((t) => !t.startsWith('File:')), 50)) {
+    const { query } = await api({ titles: part.join('|'), prop: 'pageimages', piprop: 'name', pilimit: '50', pilicense: 'free' });
+    const step = new Map([...(query.normalized ?? []), ...(query.redirects ?? [])].map((r) => [r.from, r.to]));
+    const images = new Map(query.pages.map((p) => [p.title, p.pageimage]));
+    for (const t of part) {
+      let title = t;
+      for (let i = 0; i < 4 && step.has(title); i++) title = step.get(title);
+      if (images.get(title)) files.set(t, images.get(title));
+    }
+  }
+  return files;
+}
+
+async function fileInfo(names) {
+  const info = new Map();
+  const norm = (s) => s.replace(/_/g, ' ');
+  for (const part of chunks([...new Set(names)], 40)) {
+    const { query } = await api({
+      titles: part.map((n) => `File:${n}`).join('|'),
+      prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '960', iiextmetadatafilter: 'Artist|LicenseShortName',
+    });
+    for (const p of query.pages) {
+      const ii = p.imageinfo?.[0];
+      if (!ii) continue;
+      info.set(norm(p.title.slice(5)), {
+        url: ii.thumburl ?? ii.url,
+        page: ii.descriptionurl,
+        author: plain(ii.extmetadata?.Artist?.value).slice(0, 60) || 'Bilinmiyor',
+        license: plain(ii.extmetadata?.LicenseShortName?.value) || 'Serbest lisans',
+      });
+    }
+  }
+  return (name) => info.get(norm(name));
+}
+
+const { topics, items, errors } = readTopics();
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+mkdirSync(OUT, { recursive: true });
+const wiki = items.filter((i) => i.wiki);
+const files = FAKE ? new Map() : await resolveFiles([...new Set(wiki.map((i) => i.wiki))]);
+const info = FAKE ? null : await fileInfo([...files.values()]);
+
+const photos = [];
+const missing = [];
+const queue = [...items];
+async function worker() {
+  for (let item; (item = queue.shift()); ) {
+    try {
+      let input;
+      let credit = {};
+      if (item.path) input = readFileSync(item.path);
+      else if (FAKE) {
+        const hue = parseInt(item.id.slice(0, 4), 16) % 360;
+        input = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560"><rect width="800" height="560" fill="hsl(${hue},45%,45%)"/><circle cx="400" cy="280" r="170" fill="hsl(${hue},60%,70%)"/></svg>`);
+        credit = { author: 'Test', license: 'Test', page: 'https://example.org' };
+      } else {
+        const meta = files.has(item.wiki) && info(files.get(item.wiki));
+        if (!meta) throw new Error('serbest lisanslı fotoğraf bulunamadı');
+        input = Buffer.from(await (await get(meta.url)).arrayBuffer());
+        credit = { author: meta.author, license: meta.license, page: meta.page };
+      }
+      await sharp(input).rotate().resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(join(OUT, `${item.id}.webp`));
+      photos.push({ id: item.id, topicId: item.topicId, difficulty: item.difficulty, answer: item.answer, accepts: item.accepts, ...credit });
+    } catch (e) {
+      missing.push(`${item.topicId}: ${item.answer} (${item.wiki ?? item.path}): ${e.message}`);
+    }
+  }
+}
+await Promise.all([worker(), worker(), worker()]);
+photos.sort((a, b) => (a.id < b.id ? -1 : 1));
+writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ topics, photos }));
+for (const t of topics) console.log(`${t.name}: ${photos.filter((p) => p.topicId === t.id).length} fotoğraf`);
+if (missing.length) console.warn(`\nEKSİK (${missing.length}):\n${missing.join('\n')}`);
+if (photos.length < items.length * 0.8) {
+  console.error('Fotoğrafların çoğu alınamadı, yayın durduruldu. Bir önceki sürüm çalışmaya devam eder.');
+  process.exit(1);
+}

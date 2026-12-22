@@ -1,32 +1,28 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isCorrect } from '../src/answers.js';
-import { QuestionBank } from '../src/question-bank.js';
-import { loadQuestionFiles } from '../src/question-files.js';
+import { PhotoBank } from '../src/photo-bank.js';
+import { readTopics } from '../src/topic-files.js';
 
-const files = loadQuestionFiles();
-const bank = new QuestionBank();
-bank.load(files);
-const find = (t) => [...bank.byId.values()].find((q) => q.text.includes(t));
-const ok = (q, a) => isCorrect(a, find(q), bank.known);
+const { topics, items, errors } = readTopics();
+const bank = new PhotoBank();
+bank.load({ topics, photos: items });
+const ok = (answer, input) => isCorrect(input, items.find((q) => q.answer === answer && bank.byId.get(q.id)), bank.known);
 
-test('soru dosyaları hatasız', () => assert.deepEqual(files.errors, []));
-test('her sorunun kendi cevabı kabul edilir', () => {
-  for (const q of bank.byId.values()) assert.ok(isCorrect(q.answer, q, bank.known), q.text);
+test('konu dosyaları hatasız', () => assert.deepEqual(errors, []));
+test('her fotoğrafın tüm cevapları kabul edilir', () => {
+  for (const q of bank.byId.values()) for (const a of [q.answer, ...q.accepts]) assert.ok(isCorrect(a, q, bank.known), a);
 });
 test('Türkçe karakter, harf ve yazım toleransı', () => {
-  assert.ok(ok('Bulgaristan ülkesinin başkenti', 'SOFYA'));
-  assert.ok(ok('Irak ülkesinin başkenti', 'bagdat'));
-  assert.ok(ok('"Titanic" filminin', 'cameron'));
-  assert.ok(ok('"Suç ve Ceza"', 'dostoyevksi'));
-  assert.ok(ok('34 plaka', 'ISTANBUL'));
-  assert.ok(ok('Örümceğin kaç', 'Sekiz'));
-  assert.ok(ok('7 × 8', 'elli altı'));
+  assert.ok(ok('Su aygırı', 'SUAYGIRI'));
+  assert.ok(ok('Ayasofya', 'aya sofya'));
+  assert.ok(ok('Yıldızlı Gece', 'yildizli gece'));
+  assert.ok(ok('Gergedan', 'gergadan'));
+  assert.ok(ok('Volkswagen Beetle', 'vosvos'));
 });
 test('benzer ama farklı cevaplar reddedilir', () => {
-  assert.ok(!ok('Başkenti Bratislava', 'Slovenya'));
-  assert.ok(!ok('Başkenti Viyana', 'Avustralya'));
-  assert.ok(!ok('Başkenti Tahran', 'Irak'));
-  assert.ok(!ok('Fransız Devrimi', '1788'));
-  assert.ok(!ok('34 plaka', ''));
+  assert.ok(!ok('Avusturya', 'Avustralya'));
+  assert.ok(!ok('Letonya', 'Litvanya'));
+  assert.ok(!ok('Aslan', 'kaplan'));
+  assert.ok(!ok('Aslan', ''));
 });

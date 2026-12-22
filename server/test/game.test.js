@@ -4,10 +4,12 @@ import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import { io } from 'socket.io-client';
-import { loadQuestionFiles } from '../src/question-files.js';
+import { readFileSync } from 'node:fs';
 
 const PORT = 3456;
-const key = new Map(loadQuestionFiles().questions.map((q) => [q.id, q.answer]));
+const manifest = JSON.parse(readFileSync(new URL('../photo-cache/manifest.json', import.meta.url)));
+const key = new Map(manifest.photos.map((q) => [q.id, q.answer]));
+const topicOf = new Map(manifest.photos.map((q) => [q.id, q.topicId]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let server;
 const env = { ...process.env, PORT, GAME_TIME_MS: 3000, GAME_INTRO_MS: 150, GAME_REVEAL_MS: 80, GAME_RESUME_MS: 150, GAME_AWAY_MS: 1500 };
@@ -48,18 +50,25 @@ async function started() {
   return { cur, other: cur === a ? b : a, code };
 }
 
-test('oda: hatalı kod, dolu oda, farklı alanlar, alan değiştirme', async () => {
-  const [a, , code] = await friends();
-  assert.notEqual(a.state.players[0].area, a.state.players[1].area);
+test('oda: hatalı kod, dolu oda, konuyu yalnızca kuran seçer', async () => {
+  const [a, b, code] = await friends();
   const c = await new Player('Can').connect();
   assert.equal((await c.do('room:join', { code: 'ZZZZZ' })).ok, false);
   assert.match((await c.do('room:join', { code })).error, /dolu/);
-  const before = a.state.players[0].area;
-  await a.do('room:reroll'); await wait(30);
-  const next = a.state.players[0].area;
-  assert.notEqual(next, before);
-  await a.do('room:reroll'); await wait(30);
-  assert.equal(a.state.players[0].area, next);
+  assert.equal(b.state.topic, null);
+  await b.do('room:ready', { ready: true });
+  await a.do('room:topic', { topicId: 'hayvanlar' }); await wait(30);
+  assert.equal(b.state.topic.id, 'hayvanlar');
+  assert.equal(b.state.players[1].ready, false, 'konu değişince hazır onayı düşer');
+  await b.do('room:topic', { topicId: 'bayraklar' }); await wait(30);
+  assert.equal(b.state.topic.id, 'hayvanlar');
+  await a.do('room:ready', { ready: true }); await b.do('room:ready', { ready: true });
+  await a.until((s) => s.phase === 'playing');
+  assert.equal(topicOf.get(a.state.question.id), 'hayvanlar');
+  assert.equal(a.state.preload.length, 3);
+  assert.ok(!a.state.preload.includes(a.state.question.id));
+  const img = await fetch(`http://localhost:${PORT}/photo/${a.state.question.id}.webp`);
+  assert.equal(img.headers.get('content-type'), 'image/webp');
 });
 
 test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
@@ -88,17 +97,22 @@ test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
   assert.equal(cur.state.players[cur.state.you].timeMs, 0);
   await cur.do('room:rematch'); assert.equal(cur.state.phase, 'over');
   await other.do('room:rematch');
+  await cur.until((s) => s.phase === 'lobby'); // arkadaş odası: yeni konu seçilebilir
+  await cur.do('room:ready', { ready: true }); await other.do('room:ready', { ready: true });
   await cur.until((s) => s.phase === 'playing');
   assert.equal(cur.state.players[0].passes, 2);
+  assert.equal(cur.state.players[cur.state.you].timeMs > 2500, true);
 });
 
-test('uzun maçta soru tekrar etmez', async () => {
+test('uzun maçta fotoğraf tekrar etmez, iki oyuncu aynı konuda', async () => {
   const { cur, other } = await started();
   const seen = new Set();
+  const topic = cur.state.topic.id;
   let [p, o] = [cur, other];
   for (let i = 0; i < 24; i++) {
     await p.until((s) => s.phase === 'playing' && s.turn === s.you);
     assert.ok(!seen.has(p.state.question.id)); seen.add(p.state.question.id);
+    assert.equal(topicOf.get(p.state.question.id), topic);
     assert.equal((await p.solve()).correct, true);
     [p, o] = [o, p];
   }

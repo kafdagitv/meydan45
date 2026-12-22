@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { photoUrl } from '../connection.js';
 import { play } from '../sound.js';
 import { ErrorLine, Lamps } from '../ui.jsx';
 
@@ -6,7 +7,7 @@ const secs = (ms) => (ms / 1000).toFixed(1).replace('.', ',');
 
 export default function Result({ game }) {
   const { state } = game;
-  const { winner, reason, question, answer } = state.result;
+  const { winner, reason, photoId, answer } = state.result;
   const won = winner === state.you;
   const me = state.players[state.you];
   const rival = state.players[1 - state.you];
@@ -24,12 +25,15 @@ export default function Result({ game }) {
       <div className="mx-auto flex max-w-xl flex-col gap-7">
         <header>
           <h1 className="font-display text-7xl font-black leading-[0.85] sm:text-8xl" data-testid="result">{won ? 'Kazandın' : 'Kaybettin'}</h1>
-          <p className="mt-3 text-xl font-medium">{why}</p>
+          <p className="mt-3 text-xl font-medium">{why} Konu: {state.topic?.name}.</p>
         </header>
         <Lamps lit={Math.ceil(state.players[winner].timeMs / 1000)} className={won ? '' : 'text-rival'} />
 
-        {question && reason === 'time' && (
-          <p className="text-lg leading-snug">Son soru: {question} <b>Cevap: {answer}</b></p>
+        {photoId && reason === 'time' && (
+          <figure className="flex items-center gap-4">
+            <img src={photoUrl(photoId)} alt="" className="h-28 max-w-[45%] rounded-md object-contain" />
+            <figcaption className="text-lg leading-snug">Son fotoğraf<br /><b className="text-2xl">{answer}</b></figcaption>
+          </figure>
         )}
 
         <table className="w-full text-left text-lg">
@@ -37,7 +41,7 @@ export default function Result({ game }) {
           <tbody>
             {[state.players[winner], loser].map((p, i) => (
               <tr key={i} className="border-b border-current/20 align-top">
-                <td className="py-3"><b>{p.name}</b> {i === 0 ? '(kazanan)' : '(kaybeden)'}<br /><span className="opacity-75">{p.area}</span></td>
+                <td className="py-3"><b>{p.name}</b> {i === 0 ? '(kazanan)' : '(kaybeden)'}</td>
                 <td className="px-2 py-3 text-right tabular-nums">{p.correct}</td>
                 <td className="py-3 text-right tabular-nums">{secs(p.timeMs)} sn</td>
               </tr>

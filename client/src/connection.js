@@ -45,6 +45,19 @@ async function getToken() {
   return token;
 }
 
+export const photoUrl = (id) => `${SERVER}/photo/${id}.webp`;
+const loaded = new Map();
+/** Sıradaki fotoğrafları önceden indirir ki süre başlayınca ekranda hazır olsun. */
+function preload(ids = []) {
+  for (const id of ids) {
+    if (loaded.has(id)) continue;
+    const img = new Image();
+    img.src = photoUrl(id);
+    loaded.set(id, img);
+  }
+  while (loaded.size > 12) loaded.delete(loaded.keys().next().value);
+}
+
 export function useGame() {
   const socketRef = useRef(null);
   const [status, setStatus] = useState('connecting'); // connecting | online | replaced
@@ -73,7 +86,7 @@ export function useGame() {
       });
       socket.on('disconnect', () => setStatus((s) => (s === 'replaced' ? s : 'connecting')));
       socket.on('replaced', () => { setStatus('replaced'); socket.io.opts.reconnection = false; });
-      socket.on('state', (s) => { setSearching(false); setState({ ...s, at: performance.now() }); });
+      socket.on('state', (s) => { preload(s.preload); setSearching(false); setState({ ...s, at: performance.now() }); });
       socket.on('tick', (times) =>
         setState((s) => s && { ...s, at: performance.now(), players: s.players.map((p, i) => ({ ...p, timeMs: times[i] })) }),
       );

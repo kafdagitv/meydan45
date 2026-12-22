@@ -2,22 +2,22 @@ import { createHash } from 'node:crypto';
 import pg from 'pg';
 
 const SCHEMA = `
-CREATE TABLE IF NOT EXISTS areas (
+CREATE TABLE IF NOT EXISTS topics (
   id text PRIMARY KEY,
   name text NOT NULL,
+  prompt text NOT NULL,
   active boolean NOT NULL DEFAULT true
 );
-CREATE TABLE IF NOT EXISTS questions (
-  id text PRIMARY KEY DEFAULT md5(random()::text || clock_timestamp()::text),
-  area_id text NOT NULL REFERENCES areas(id) ON DELETE CASCADE,
+CREATE TABLE IF NOT EXISTS photos (
+  id text PRIMARY KEY, -- photo-cache/<id>.webp
+  topic_id text NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
   difficulty smallint NOT NULL DEFAULT 2 CHECK (difficulty BETWEEN 1 AND 3),
-  text text NOT NULL,
   answer text NOT NULL,
   accepts jsonb NOT NULL DEFAULT '[]',
-  source text NOT NULL DEFAULT 'custom', -- 'file' | 'custom' | ileride 'ai'
+  author text, license text, page text,
   active boolean NOT NULL DEFAULT true
 );
-CREATE INDEX IF NOT EXISTS questions_area ON questions(area_id);
+CREATE INDEX IF NOT EXISTS photos_topic ON photos(topic_id);
 CREATE TABLE IF NOT EXISTS matches (
   id bigserial PRIMARY KEY,
   mode text NOT NULL,
@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS matches (
   reason text,
   finished_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE matches ADD COLUMN IF NOT EXISTS topic text;
 CREATE TABLE IF NOT EXISTS live_rooms (
   code text PRIMARY KEY,
   tokens text[] NOT NULL,
@@ -48,30 +49,30 @@ export class Database {
     this.pool.on('error', (e) => console.error('[db]', e.message));
   }
 
-  async init({ areas, questions }) {
+  async init({ topics, photos }) {
     await this.pool.query(SCHEMA);
-    const hash = createHash('sha1').update(JSON.stringify([areas, questions])).digest('hex');
-    const { rows } = await this.pool.query("SELECT value FROM meta WHERE key = 'questions_hash'");
+    const hash = createHash('sha1').update(JSON.stringify([topics, photos])).digest('hex');
+    const { rows } = await this.pool.query("SELECT value FROM meta WHERE key = 'photos_hash'");
     if (rows[0]?.value === hash) return false;
     const c = await this.pool.connect();
     try {
       await c.query('BEGIN');
       await c.query(
-        `INSERT INTO areas (id, name) SELECT * FROM jsonb_to_recordset($1::jsonb) AS x(id text, name text)
-         ON CONFLICT (id) DO UPDATE SET name = excluded.name`,
-        [JSON.stringify(areas)],
+        `INSERT INTO topics (id, name, prompt) SELECT * FROM jsonb_to_recordset($1::jsonb) AS x(id text, name text, prompt text)
+         ON CONFLICT (id) DO UPDATE SET name = excluded.name, prompt = excluded.prompt`,
+        [JSON.stringify(topics)],
       );
       await c.query(
-        `INSERT INTO questions (id, area_id, difficulty, text, answer, accepts, source)
-         SELECT id, "areaId", difficulty, text, answer, accepts, 'file'
-         FROM jsonb_to_recordset($1::jsonb) AS x(id text, "areaId" text, difficulty smallint, text text, answer text, accepts jsonb)
-         ON CONFLICT (id) DO UPDATE SET difficulty = excluded.difficulty, answer = excluded.answer, accepts = excluded.accepts`,
-        [JSON.stringify(questions)],
+        `INSERT INTO photos (id, topic_id, difficulty, answer, accepts, author, license, page)
+         SELECT id, "topicId", difficulty, answer, accepts, author, license, page
+         FROM jsonb_to_recordset($1::jsonb) AS x(id text, "topicId" text, difficulty smallint, answer text, accepts jsonb, author text, license text, page text)
+         ON CONFLICT (id) DO UPDATE SET difficulty = excluded.difficulty, answer = excluded.answer, accepts = excluded.accepts,
+           author = excluded.author, license = excluded.license, page = excluded.page`,
+        [JSON.stringify(photos)],
       );
-      // Dosyadan silinen sorular havuzdan da çıkar; elle eklenenlere ('custom') dokunulmaz.
-      await c.query("DELETE FROM questions WHERE source = 'file' AND NOT (id = ANY($1))", [questions.map((q) => q.id)]);
+      // Listeden çıkan fotoğraflar silinmez, yalnızca oyundan düşer (dosyası olmayan yüklenmez).
       await c.query(
-        "INSERT INTO meta VALUES ('questions_hash', $1) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+        "INSERT INTO meta VALUES ('photos_hash', $1) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
         [hash],
       );
       await c.query('COMMIT');
@@ -84,12 +85,12 @@ export class Database {
     }
   }
 
-  async loadQuestions() {
-    const areas = await this.pool.query('SELECT id, name FROM areas WHERE active');
-    const questions = await this.pool.query(
-      'SELECT id, area_id AS "areaId", difficulty, text, answer, accepts FROM questions WHERE active',
+  async loadPhotos() {
+    const topics = await this.pool.query('SELECT id, name, prompt FROM topics WHERE active');
+    const photos = await this.pool.query(
+      'SELECT id, topic_id AS "topicId", difficulty, answer, accepts, author, license, page FROM photos WHERE active',
     );
-    return { areas: areas.rows, questions: questions.rows };
+    return { topics: topics.rows, photos: photos.rows };
   }
 
   async saveRoom(code, tokens, state) {
@@ -120,9 +121,9 @@ export class Database {
 
   async recordMatch(m) {
     await this.pool.query(
-      `INSERT INTO matches (mode, winner, loser, winner_area, loser_area, winner_correct, loser_correct, reason)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [m.mode, m.winner, m.loser, m.winnerArea, m.loserArea, m.winnerCorrect, m.loserCorrect, m.reason],
+      `INSERT INTO matches (mode, winner, loser, topic, winner_correct, loser_correct, reason)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+      [m.mode, m.winner, m.loser, m.topic, m.winnerCorrect, m.loserCorrect, m.reason],
     );
   }
 

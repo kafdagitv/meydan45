@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useClock } from '../connection.js';
+import { photoUrl, useClock } from '../connection.js';
 import { play } from '../sound.js';
 import { ErrorLine, Lamps, MuteButton } from '../ui.jsx';
 import { useViewport } from '../viewport.js';
@@ -23,21 +23,17 @@ function Versus({ state, left }) {
   const sec = useSecondSound(left, 'count', left <= 3000);
   const me = state.players[state.you];
   const rival = state.players[1 - state.you];
-  const half = 'flex flex-1 flex-col justify-center px-6 py-8 text-stage min-w-0';
+  const name = 'flex flex-1 items-center justify-center px-6 text-center font-display text-5xl font-black text-stage break-all md:text-7xl';
   return (
-    <main className="fit flex flex-col md:flex-row">
-      <section className={`${half} bg-me`}>
-        <p className="text-xl font-semibold">{me.name} (sen)</p>
-        <p className="font-display text-6xl font-black leading-[0.9] text-balance md:text-7xl">{me.area}</p>
+    <main className="fit flex flex-col">
+      <p className={`${name} bg-me`}>{me.name}</p>
+      <section className="bg-stage px-6 py-8 text-center">
+        <p className="text-lg text-mute">Konu</p>
+        <h1 className="font-display text-6xl font-black leading-[0.95] text-balance md:text-8xl">{state.topic?.name}</h1>
+        <p className="mt-5 text-lg text-mute">{state.turn === state.you ? 'İlk fotoğraf sana' : 'İlk fotoğraf rakibe'}</p>
+        <p className="font-display text-6xl font-black tabular-nums" aria-live="polite">{sec || 1}</p>
       </section>
-      <div className="flex items-center justify-center gap-4 bg-stage px-6 py-4 md:w-44 md:flex-col">
-        <span className="font-display text-7xl font-black tabular-nums" aria-live="polite">{sec || 1}</span>
-        <span className="text-lg text-mute md:text-center">{state.turn === state.you ? 'İlk soru sana' : `İlk soru rakibe`}</span>
-      </div>
-      <section className={`${half} bg-rival md:text-right`}>
-        <p className="text-xl font-semibold">{rival.name}</p>
-        <p className="font-display text-6xl font-black leading-[0.9] text-balance md:text-7xl">{rival.area}</p>
-      </section>
+      <p className={`${name} bg-rival`}>{rival.name}</p>
     </main>
   );
 }
@@ -94,7 +90,7 @@ function Board({ game, times, phaseLeft }) {
         ))}
       </div>
 
-      <section className={`relative mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col items-center justify-center overflow-y-auto px-5 text-center transition-colors ${right ? 'text-ok' : ''}`}>
+      <section className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center px-2 text-center sm:px-4">
         {phase === 'paused' && <Paused state={state} left={phaseLeft} />}
         {phase === 'countdown' && (
           <>
@@ -104,20 +100,22 @@ function Board({ game, times, phaseLeft }) {
         )}
         {state.question && (
           <>
-            <p className={`${compact ? 'sr-only' : 'text-base font-semibold'} ${turn === you ? 'text-me' : 'text-rival'}`}>{turn === you ? 'Sıra sende' : `${active.name} cevaplıyor`}</p>
-            <h1 key={state.question.id} data-testid="question"
-              className={`rise mt-1 font-semibold leading-tight text-balance text-ink ${compact ? 'text-2xl' : 'text-3xl sm:text-5xl'}`}>
-              {state.question.text}
+            <h1 className={`shrink-0 font-semibold ${compact ? 'pb-1 text-base' : 'pb-2 text-lg sm:text-2xl'} ${turn === you ? 'text-me' : 'text-rival'}`}>
+              {turn === you ? state.topic.prompt : `${active.name} cevaplıyor`}
             </h1>
-            <div className={`mt-3 flex min-h-9 items-center justify-center text-xl font-semibold ${compact ? '' : 'sm:min-h-12 sm:text-2xl'}`} aria-live="polite">
-              {right ? (
-                <span className="rise rounded-md bg-ok px-4 py-1 text-stage" data-testid="correct">Doğru: {state.answer}</span>
-              ) : wrongNow ? (
-                <span key={fx.key} className="shake flex flex-wrap justify-center gap-x-3 text-bad" data-testid="wrong">
-                  {misses.map((m, i) => <s key={i} className={i < misses.length - 1 ? 'opacity-50' : ''}>{m}</s>)}
-                </span>
-              ) : notice ? <span className="text-base text-mute">{notice}</span> : null}
+            <div className="relative min-h-0 w-full flex-1">
+              <Photo key={state.question.id} id={state.question.id} right={right} />
+              <div className="absolute inset-x-0 bottom-2 flex justify-center px-2 text-xl font-semibold sm:text-2xl" aria-live="polite">
+                {right ? (
+                  <span className="rise rounded-md bg-ok px-4 py-1.5 text-stage" data-testid="correct">Doğru: {state.answer}</span>
+                ) : wrongNow ? (
+                  <span key={fx.key} className="shake flex flex-wrap justify-center gap-x-3 rounded-md bg-stage/90 px-4 py-1.5 text-bad" data-testid="wrong">
+                    {misses.map((m, i) => <s key={i} className={i < misses.length - 1 ? 'opacity-60' : ''}>{m}</s>)}
+                  </span>
+                ) : notice ? <span className="rounded-md bg-stage/90 px-4 py-1.5 text-lg">{notice}</span> : null}
+              </div>
             </div>
+            {!compact && <p className="h-6 max-w-full shrink-0 truncate pt-1 text-xs text-mute">{state.question.author && `Foto: ${state.question.author}, ${state.question.license}`}</p>}
           </>
         )}
       </section>
@@ -151,21 +149,34 @@ function Board({ game, times, phaseLeft }) {
   );
 }
 
+function Photo({ id, right }) {
+  const [status, setStatus] = useState('loading');
+  return (
+    <>
+      <img src={photoUrl(id)} alt="Bilmen gereken fotoğraf" data-testid="photo" data-id={id} draggable="false"
+        onLoad={() => setStatus('ok')} onError={() => setStatus('error')}
+        className={`absolute inset-0 m-auto max-h-full max-w-full rounded-lg select-none ${status === 'ok' ? '' : 'opacity-0'} ${right ? 'ring-4 ring-ok' : ''}`} />
+      {status === 'loading' && <p className="absolute inset-0 flex items-center justify-center text-mute">Fotoğraf yükleniyor…</p>}
+      {status === 'error' && <p className="absolute inset-0 flex items-center justify-center text-mute">Fotoğraf yüklenemedi. Pas geçebilirsin.</p>}
+    </>
+  );
+}
+
 function Player({ player, mine, ms, active, running, compact }) {
   const low = ms <= 10_000;
   const secs = low ? (Math.floor(ms / 100) / 10).toFixed(1).replace('.', ',') : String(Math.ceil(ms / 1000));
   const skin = active ? (low && running ? 'bg-bad text-stage alarm' : mine ? 'bg-me text-stage' : 'bg-rival text-stage') : `bg-panel ${low ? 'text-bad' : mine ? 'text-me' : 'text-rival'}`;
   return (
-    <article className={`min-w-0 rounded-lg transition-colors ${compact ? 'px-3 py-2' : 'p-3 sm:p-5'} ${skin}`} data-testid={mine ? 'me' : 'rival'} data-active={active}>
+    <article className={`min-w-0 rounded-lg transition-colors ${compact ? 'px-3 py-2' : 'p-3 sm:px-5 sm:py-4'} ${skin}`} data-testid={mine ? 'me' : 'rival'} data-active={active}>
       <div className="flex items-baseline justify-between gap-2 font-semibold">
         <span className="truncate">{player.name}</span>
         <span className="shrink-0 text-sm">{player.connected ? `${player.passes} pas` : 'Koptu'}</span>
       </div>
-      <div className={compact ? 'flex items-end justify-between gap-2' : ''}>
-        <p className={`font-display font-black leading-none tabular-nums ${compact ? 'text-4xl' : 'text-7xl sm:text-8xl'}`} data-testid="clock">{secs}</p>
-        <p className={`font-medium leading-tight ${compact ? 'min-w-0 truncate pb-1 text-sm' : 'mt-1 truncate sm:text-lg'}`}>{player.area}</p>
+      <div className="flex items-end justify-between gap-2">
+        <p className={`font-display font-black leading-none tabular-nums ${compact ? 'text-4xl' : 'text-6xl sm:text-7xl'}`} data-testid="clock">{secs}</p>
+        <p className={`font-medium leading-tight ${compact ? 'pb-1 text-sm' : 'pb-1 sm:text-lg'}`}>{player.correct} doğru</p>
       </div>
-      {!compact && <Lamps lit={Math.ceil(ms / 1000)} className="mt-3" />}
+      {!compact && <Lamps lit={Math.ceil(ms / 1000)} className="mt-2 max-w-72" />}
     </article>
   );
 }

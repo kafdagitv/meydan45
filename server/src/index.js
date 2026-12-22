@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,26 +7,27 @@ import express from 'express';
 import { Server } from 'socket.io';
 import { config } from './config.js';
 import { Database } from './db.js';
-import { QuestionBank } from './question-bank.js';
-import { loadQuestionFiles } from './question-files.js';
+import { PhotoBank } from './photo-bank.js';
 import { Room } from './room.js';
 
-const bank = new QuestionBank();
-const files = loadQuestionFiles();
-files.errors.forEach((e) => console.warn('[sorular]', e));
-bank.load(files); // Veritabanı hazır olana kadar (veya hiç yoksa) oyun dosyadaki sorularla çalışır.
+const here = dirname(fileURLToPath(import.meta.url));
+const photoDir = join(here, '..', 'photo-cache');
+const manifest = JSON.parse(readFileSync(join(photoDir, 'manifest.json'), 'utf8')); // npm run photos üretir
+const hasFile = new Set(manifest.photos.map((p) => p.id));
+const bank = new PhotoBank();
+bank.load(manifest); // Veritabanı hazır olana kadar (veya hiç yoksa) oyun bu listeyle çalışır.
 
 // ---- veritabanı ----
 let db = null;
 async function connectDb() {
-  if (!config.databaseUrl) return console.warn('[db] DATABASE_URL yok, sorular dosyadan okunuyor');
+  if (!config.databaseUrl) return console.warn('[db] DATABASE_URL yok, fotoğraf listesi dosyadan okunuyor');
   const candidate = new Database(config.databaseUrl);
   try {
-    const seeded = await candidate.init(files);
-    bank.load(await candidate.loadQuestions());
+    const seeded = await candidate.init(manifest);
+    await loadFromDb(candidate);
     await candidate.cleanup();
     db = candidate;
-    console.log(`[db] bağlı, ${bank.areas.size} alan / ${bank.size} soru${seeded ? ' (havuz güncellendi)' : ''}`);
+    console.log(`[db] bağlı, ${bank.topics.size} konu / ${bank.byId.size} fotoğraf${seeded ? ' (havuz güncellendi)' : ''}`);
   } catch (e) {
     console.error('[db] bağlanılamadı, 60 sn sonra yeniden denenecek:', e.message);
     candidate.close().catch(() => {});
@@ -42,8 +43,12 @@ const dbTry = async (fn) => {
     return null;
   }
 };
-// Veritabanına elle eklenen sorular 10 dakikada bir oyuna alınır.
-setInterval(() => dbTry(async (d) => bank.load(await d.loadQuestions())), 10 * 60_000).unref();
+// Veritabanındaki düzeltmeler (cevap, zorluk, pasife alma) 10 dakikada bir oyuna alınır.
+async function loadFromDb(d) {
+  const data = await d.loadPhotos();
+  bank.load({ topics: data.topics, photos: data.photos.filter((p) => hasFile.has(p.id)) });
+}
+setInterval(() => dbTry(loadFromDb), 10 * 60_000).unref();
 
 // ---- http ----
 const app = express();
@@ -55,19 +60,31 @@ app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   next();
 });
-app.get('/healthz', (_req, res) => res.json({ ok: true, db: Boolean(db), areas: bank.areas.size, questions: bank.size }));
+app.get('/healthz', (_req, res) => res.json({ ok: true, db: Boolean(db), topics: bank.topics.size, photos: bank.byId.size }));
 app.get('/api/info', (_req, res) =>
   res.json({
     online: io.engine.clientsCount,
-    questions: bank.size,
-    areas: [...bank.areas.values()].map((a) => a.name).sort((a, b) => a.localeCompare(b, 'tr')),
+    photos: bank.byId.size,
+    topics: [...bank.topics.values()].map((t) => ({ id: t.id, name: t.name, count: bank.count(t.id) })).sort((a, b) => a.name.localeCompare(b.name, 'tr')),
   }),
 );
+app.use('/photo', express.static(photoDir, { immutable: true, maxAge: '30d', index: false, extensions: false }));
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const page = (title, body) => `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><style>body{font:16px/1.5 system-ui;background:#07191f;color:#eaf4f2;margin:20px}a{color:#ffb52e}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g img{width:100%;height:120px;object-fit:contain;background:#0e2a33}figure{margin:0;font-size:13px}</style><h1>${title}</h1>${body}`;
+// Lisanslar gereği fotoğrafçı ve kaynak listesi.
+app.get('/kaynaklar', (_req, res) =>
+  res.send(page('Fotoğraf kaynakları', `<p>Fotoğraflar Wikimedia Commons'tan alındı ve küçültüldü.</p><ul>${[...bank.byId.values()].filter((p) => p.page).map((p) => `<li><a href="${esc(p.page)}" rel="noopener">${esc(p.answer)}</a>: ${esc(p.author)}, ${esc(p.license)}</li>`).join('')}</ul>`)),
+);
+// Fotoğrafları gözle denetlemek için; yalnızca GALLERY_KEY tanımlıysa açılır.
+app.get('/galeri/:topic', (req, res) => {
+  if (!process.env.GALLERY_KEY || req.query.k !== process.env.GALLERY_KEY) return res.sendStatus(404);
+  res.send(page(esc(req.params.topic), `<div class="g">${(bank.byTopic.get(req.params.topic) ?? []).map((p) => `<figure><img src="/photo/${p.id}.webp"><figcaption>${esc(p.answer)}</figcaption></figure>`).join('')}</div>`));
+});
 // Arayüz ayrı bir statik sitede yayınlanır; aynı sunucudan sunulmak istenirse bu da çalışır.
-const dist = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'client', 'dist');
+const dist = join(here, '..', '..', 'client', 'dist');
 if (existsSync(dist)) {
   app.use(express.static(dist));
-  app.get(/^\/(?!api|socket\.io|healthz)/, (_req, res) => res.sendFile(join(dist, 'index.html')));
+  app.get(/^\/(?!api|socket\.io|healthz|photo|kaynaklar|galeri)/, (_req, res) => res.sendFile(join(dist, 'index.html')));
 }
 
 const server = createServer(app);
@@ -94,12 +111,11 @@ const deps = {
   onOver: (room) => {
     const { winner, reason } = room.result;
     const [w, l] = [room.players[winner], room.players[1 - winner]];
-    const area = (p) => bank.areas.get(p.areaId)?.name ?? p.areaId;
     dbTry((d) =>
       d.recordMatch({
         mode: room.mode, reason,
         winner: w.name, loser: l.name,
-        winnerArea: area(w), loserArea: area(l),
+        topic: bank.topics.get(room.topicId)?.name ?? room.topicId,
         winnerCorrect: w.correct, loserCorrect: l.correct,
       }),
     );
@@ -139,7 +155,7 @@ function leaveRoom(token) {
 /** Bellekte yoksa (sunucu yeni başlamışsa) odayı veritabanından geri yükler. */
 async function recoverRoom(query) {
   const state = await dbTry((d) => d.findRoom(query));
-  if (!state) return null;
+  if (!state || (state.phase !== 'lobby' && !bank.topics.has(state.topicId))) return null;
   if (rooms.has(state.code)) return rooms.get(state.code);
   const room = Room.restore(state, deps);
   rooms.set(room.code, room);
@@ -260,7 +276,7 @@ io.on('connection', async (socket) => {
   });
 
   on('room:ready', withRoom((room, i, { ready }) => room.setReady(i, Boolean(ready))));
-  on('room:reroll', withRoom((room, i) => room.reroll(i)));
+  on('room:topic', withRoom((room, i, { topicId }) => room.setTopic(i, topicId)));
   on('room:rematch', withRoom((room, i) => room.requestRematch(i)));
   on('room:leave', () => leaveRoom(token));
   on('game:answer', withRoom((room, i, { questionId, text }) => room.answer(i, questionId, String(text ?? '').slice(0, 60))));

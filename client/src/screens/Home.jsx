@@ -48,7 +48,7 @@ export default function Home({ game }) {
           <h1><Logo /></h1>
           <Lamps lit={45} ignite className="mt-6 max-w-sm text-me" />
           <p className="mt-6 max-w-sm text-xl leading-snug text-mute">
-            İki oyuncu, iki alan. Saatin yalnızca sıra sendeyken işler. Süresi önce biten kaybeder.
+            Aynı konu, sırayla gelen fotoğraflar. Gördüğünü bil, sırayı rakibe at. Süresi önce biten kaybeder.
           </p>
         </header>
 
@@ -97,20 +97,24 @@ export default function Home({ game }) {
         <div>
           <h2 className="font-display text-4xl font-extrabold">Nasıl oynanır</h2>
           <ul className="mt-4 space-y-3 text-lg leading-snug">
-            <li><b className="text-me">Alanın sana özel.</b> Her oyuncuya farklı bir konu düşer, soruların hep oradan gelir.</li>
+            <li><b className="text-me">Tek konu, iki rakip.</b> İkiniz de aynı konuda yarışırsınız. Odayı kuran konuyu seçer ya da şansa bırakır.</li>
+            <li><b className="text-me">Soru yok, fotoğraf var.</b> Ekrana gelen fotoğrafta ne gördüğünü yaz.</li>
             <li><b className="text-me">45 saniyen var.</b> Saatin sıra sendeyken işler, doğru cevapta durur ve sıra rakibe geçer.</li>
             <li><b className="text-me">Yanlışın cezası zaman.</b> Doğruyu bulana kadar dilediğin kadar deneyebilirsin.</li>
-            <li><b className="text-me">2 pas hakkın var.</b> Pas geçince yeni soru gelir ama sıra sende kalır.</li>
+            <li><b className="text-me">2 pas hakkın var.</b> Pas geçince yeni fotoğraf gelir ama sıra sende kalır.</li>
             <li><b className="text-me">Süresi biten kaybeder.</b> Küçük yazım hataları ve Türkçe karakterler sorun olmaz.</li>
           </ul>
         </div>
         {info && (
           <div>
-            <h2 className="font-display text-4xl font-extrabold">{info.areas.length} alan, {info.questions} soru</h2>
-            <p className="mt-4 text-lg leading-relaxed text-mute">{info.areas.join(', ')}</p>
+            <h2 className="font-display text-4xl font-extrabold">{info.topics.length} konu, {info.photos} fotoğraf</h2>
+            <ul className="mt-4 divide-y divide-edge text-lg">
+              {info.topics.map((t) => <li key={t.id} className="flex justify-between py-2"><span>{t.name}</span><span className="text-mute tabular-nums">{t.count}</span></li>)}
+            </ul>
           </div>
         )}
       </section>
+      <p className="mt-10 text-mute"><a className="underline underline-offset-4 hover:text-ink" href={`${SERVER}/kaynaklar`}>Fotoğraf kaynakları ve lisanslar</a></p>
     </main>
   );
 }

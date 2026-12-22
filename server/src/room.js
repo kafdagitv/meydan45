@@ -13,6 +13,10 @@ export class Room {
     this.phase = 'lobby';
     this.turn = 0;
     this.starter = null;
+    this.topicChoice = null; // null: rastgele konu
+    this.topicId = null;
+    this.pastTopics = [];
+    this.upcoming = []; // sıradaki fotoğraflar; istemciler önceden yükler
     this.question = null;
     this.used = new Set();
     this.result = null;
@@ -25,7 +29,6 @@ export class Room {
 
   // ---- oyuncular ----
   addPlayer(token, name) {
-    const other = this.players[0];
     this.players.push({
       token,
       name,
@@ -33,9 +36,6 @@ export class Room {
       ready: false,
       rematch: false,
       left: false,
-      areaId: this.bank.randomArea([], other?.areaId).id,
-      pastAreas: [],
-      rerolled: false,
       ...this.freshScore(),
     });
     this.changed();
@@ -64,11 +64,11 @@ export class Room {
     else this.changed();
   }
 
-  reroll(i) {
-    const p = this.players[i];
-    if (this.phase !== 'lobby' || p.rerolled || p.ready) return;
-    p.rerolled = true;
-    p.areaId = this.bank.randomArea([p.areaId, ...p.pastAreas], this.players[1 - i]?.areaId).id;
+  /** Konuyu odayı kuran seçer. Konu değişince hazır onayları sıfırlanır. */
+  setTopic(i, topicId) {
+    if (this.phase !== 'lobby' || i !== 0) return;
+    this.topicChoice = this.bank.topics.has(topicId) ? topicId : null;
+    this.players.forEach((p) => (p.ready = false));
     this.changed();
   }
 
@@ -91,6 +91,10 @@ export class Room {
     this.turn = this.starter;
     this.result = null;
     this.question = null;
+    this.topicId = this.topicChoice ?? this.bank.randomTopic(this.pastTopics);
+    this.pastTopics = [...this.pastTopics, this.topicId].slice(-6);
+    this.upcoming = [];
+    this.fillUpcoming();
     this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
     this.enter('countdown', this.game.introMs, () => this.beginTurn(true));
   }
@@ -99,11 +103,12 @@ export class Room {
     if (this.phase !== 'over' || this.players.some((p) => p.left)) return;
     this.players[i].rematch = true;
     if (this.players.every((p) => p.rematch && p.connected)) {
-      for (const [n, p] of this.players.entries()) {
-        p.pastAreas = [...p.pastAreas, p.areaId].slice(-15);
-        p.areaId = this.bank.randomArea(p.pastAreas, n === 1 ? this.players[0].areaId : null).id;
-      }
-      this.start();
+      if (this.mode === 'friend') {
+        // Arkadaş odasında lobiye dönülür ki yeni konu seçilebilsin.
+        this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
+        this.question = null;
+        this.enter('lobby');
+      } else this.start();
     } else this.changed();
   }
 
@@ -115,10 +120,19 @@ export class Room {
     this.changed();
   }
 
+  fillUpcoming() {
+    while (this.upcoming.length < 3) {
+      const round = this.players[0].correct + this.players[1].correct + this.upcoming.length;
+      const photo = this.bank.next(this.topicId, this.used, round, [...this.upcoming, this.question]);
+      this.used.add(photo.id);
+      this.upcoming.push(photo);
+    }
+  }
+
   drawQuestion() {
-    const p = this.players[this.turn];
-    this.question = this.bank.next(p.areaId, this.used, p.correct);
-    this.used.add(this.question.id);
+    this.fillUpcoming();
+    this.question = this.upcoming.shift();
+    this.fillUpcoming();
   }
 
   beginTurn(newQuestion) {
@@ -186,7 +200,7 @@ export class Room {
   finish(winner, reason) {
     this.freezeClock();
     const q = this.question;
-    this.result = { winner, reason, question: q?.text ?? null, answer: q?.answer ?? null };
+    this.result = { winner, reason, photoId: q?.id ?? null, answer: q?.answer ?? null };
     this.enter('over');
     this.onOver(this);
   }
@@ -253,6 +267,7 @@ export class Room {
   }
 
   view(you) {
+    const topic = this.bank.topics.get(this.phase === 'lobby' ? this.topicChoice : this.topicId);
     const showQuestion = this.question && ['playing', 'reveal'].includes(this.phase);
     return {
       code: this.code,
@@ -261,20 +276,20 @@ export class Room {
       you,
       turn: this.turn,
       totalMs: this.game.timeMs,
+      topic: topic ? { id: topic.id, name: topic.name, prompt: topic.prompt } : null,
+      preload: this.active ? this.upcoming.map((p) => p.id) : [],
       phaseLeftMs: this.phaseEndsAt ? Math.max(0, this.phaseEndsAt - Date.now()) : null,
       players: this.players.map((p, i) => ({
         name: p.name,
-        area: this.bank.areas.get(p.areaId)?.name ?? '',
         timeMs: this.remaining(i),
         passes: p.passes,
         correct: p.correct,
         connected: p.connected,
         ready: p.ready,
-        rerolled: p.rerolled,
         rematch: p.rematch,
         left: p.left,
       })),
-      question: showQuestion ? { id: this.question.id, text: this.question.text, difficulty: this.question.difficulty } : null,
+      question: showQuestion ? { id: this.question.id, author: this.question.author ?? null, license: this.question.license ?? null } : null,
       answer: this.phase === 'reveal' ? this.question.answer : null,
       result: this.phase === 'over' ? this.result : null,
     };
@@ -285,6 +300,9 @@ export class Room {
       code: this.code,
       mode: this.mode,
       phase: this.phase,
+      topicChoice: this.topicChoice,
+      topicId: this.topicId,
+      pastTopics: this.pastTopics,
       turn: this.turn,
       starter: this.starter,
       questionId: this.question?.id ?? null,
@@ -299,7 +317,7 @@ export class Room {
   static restore(data, deps) {
     const room = new Room({ ...deps, code: data.code, mode: data.mode });
     const now = Date.now();
-    Object.assign(room, { turn: data.turn, starter: data.starter, result: data.result, used: new Set(data.used), phase: data.phase });
+    Object.assign(room, { topicChoice: data.topicChoice, topicId: data.topicId, pastTopics: data.pastTopics, turn: data.turn, starter: data.starter, result: data.result, used: new Set(data.used), phase: data.phase });
     room.question = room.bank.byId.get(data.questionId) ?? null;
     room.players = data.players.map((p) => ({ ...p, connected: false, awaySince: now }));
     if (room.active) {
