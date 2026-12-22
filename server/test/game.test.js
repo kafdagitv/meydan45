@@ -69,6 +69,7 @@ test('oda: hatalı kod, dolu oda, konuyu yalnızca kuran seçer', async () => {
   assert.ok(!a.state.preload.includes(a.state.question.id));
   const img = await fetch(`http://localhost:${PORT}/photo/${a.state.question.id}.webp`);
   assert.equal(img.headers.get('content-type'), 'image/webp');
+  assert.equal((await fetch(`http://localhost:${PORT}/photo/manifest.json`)).status, 404, 'cevap listesi dışarı açık olmamalı');
 });
 
 test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
@@ -122,6 +123,7 @@ test('uzun maçta fotoğraf tekrar etmez, iki oyuncu aynı konuda', async () => 
 test('kopan oyuncu kaldığı yerden döner', async () => {
   const { cur, other } = await started();
   await wait(500);
+  const photo = cur.state.question.id;
   cur.s.disconnect();
   await other.until((s) => s.phase === 'paused');
   const left = other.state.players[cur.state.you].timeMs;
@@ -131,6 +133,7 @@ test('kopan oyuncu kaldığı yerden döner', async () => {
   await back.until((s) => s.phase === 'playing');
   assert.ok(Math.abs(back.state.players[back.state.you].timeMs - left) < 120);
   assert.equal(back.state.turn, back.state.you);
+  assert.equal(back.state.question.id, photo, 'yenilemek yeni fotoğraf (bedava pas) kazandırmaz');
 });
 
 test('dönmeyen oyuncu kaybeder, ayrılan hemen kaybeder', async () => {

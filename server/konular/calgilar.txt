@@ -1,13 +1,13 @@
 @ad Çalgılar
 @soru Bu çalgı hangisi?
 1 Gitar | klasik gitar | akustik gitar = Classical guitar
-1 Piyano = Piano
+1 Piyano | kuyruklu piyano = Piano
 1 Keman = Violin
 1 Bağlama | saz = Bağlama
-1 Davul | bateri = Drum kit
+1 Davul | bateri | bateri seti | davul seti = Drum kit
 1 Flüt | yan flüt = Western concert flute
-1 Elektro gitar | elektrik gitar | gitar = File:Madrid-Gibson_Les_Paul_(2009).jpg
-1 Saksafon | saksofon = Saxophone
+1 Elektro gitar | elektrik gitar | gitar | elektrogitar | les paul = File:Madrid-Gibson_Les_Paul_(2009).jpg
+1 Saksafon | saksofon | sakso | saksafonlar = Saxophone
 1 Trompet = Trumpet
 1 Akordeon = Accordion
 1 Ney = Ney
@@ -18,10 +18,10 @@
 2 Arp = File:Harpe_musée.jpg
 2 Çello | viyolonsel = Cello
 2 Klarnet = Clarinet
-2 Kontrbas = Double bass
+2 Kontrbas | kontrabas | bas = Double bass
 2 Ksilofon = File:Xylophone.jpg
-2 Tef = Tambourine
-2 Mızıka | armonika | ağız mızıkası = Harmonica
+2 Tef | def | zilli tef | pandeiro = Tambourine
+2 Mızıka | armonika | ağız mızıkası | armonik = Harmonica
 2 Gayda | tulum = Bagpipes
 2 Trombon = Trombone
 2 Tuba = Tuba
@@ -29,11 +29,11 @@
 2 Ukulele = Ukulele
 2 Org | kilise orgu = Pipe organ
 2 Korno | fransız kornosu = French horn
-2 Marakas = Maraca
+2 Marakas | maraca = Maraca
 2 Üçgen | çelik üçgen = Triangle (musical instrument)
 2 Blok flüt = Recorder (musical instrument)
 2 Çan = File:South_Korea-Goheunggun-Neunggasa_5836-07_bronze_bell.JPG
-2 Zil | halile = File:Cymbals_(IMSO_pp55).jpg
+2 Zil | halile | ziller = File:Cymbals_(IMSO_pp55).jpg
 3 Sitar = Sitar
 3 Mandolin = Mandolin
 3 Obua = Oboe
@@ -42,8 +42,8 @@
 3 Kalimba | mbira = Mbira
 3 Balalayka = Balalaika
 3 Tanbur | tambur = Tanbur (Turkish)
-3 Handpan | hang = Hang (instrument)
+3 Handpan | hang | hang drum | handpan davul = Hang (instrument)
 3 Pan flüt | panflüt = Pan flute
 3 Teremin | theremin = Theremin
-3 Kastanyet = Castanets
+3 Kastanyet | kastanyetler = Castanets
 3 Gong = Gong

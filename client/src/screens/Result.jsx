@@ -51,7 +51,7 @@ export default function Result({ game }) {
 
         <div className="space-y-3">
           <p role="status" className="min-h-7 font-medium">
-            {rival.left ? 'Rakibin ayrıldı.' : rival.rematch && !me.rematch ? 'Rakibin yeniden oynamak istiyor.' : me.rematch ? 'Rakibin onayı bekleniyor.' : ''}
+            {rival.left ? 'Rakibin ayrıldı.' : !rival.connected ? 'Rakibin bağlantısı yok. Dönmezse ana menüden yeni maç açabilirsin.' : rival.rematch && !me.rematch ? 'Rakibin yeniden oynamak istiyor.' : me.rematch ? 'Rakibin onayı bekleniyor.' : ''}
           </p>
           <ErrorLine>{game.error}</ErrorLine>
           <button className={`btn w-full ${won ? 'bg-stage text-ink' : 'btn-me'}`} disabled={rival.left || me.rematch} onClick={() => game.request('room:rematch')}>Yeniden oyna</button>

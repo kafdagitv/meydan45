@@ -174,7 +174,7 @@ export class Room {
 
   answer(i, questionId, text) {
     if (!this.canAct(i, questionId)) return { ok: false };
-    if (!isCorrect(text, this.question, this.bank.known)) {
+    if (!isCorrect(text, this.question, this.bank.known.get(this.question.topicId))) {
       this.onFx(this, { type: 'wrong', by: i, text });
       return { ok: true, correct: false };
     }
@@ -226,8 +226,8 @@ export class Room {
     const wasReveal = this.phase === 'reveal';
     this.freezeClock();
     if (wasReveal) this.turn = 1 - this.turn;
-    // Kopan oyuncu sırası kendisindeyken soruyu dışarıda araştıramasın: dönüşte yeni soru gelir.
-    if (wasReveal || i === this.turn) this.refreshQuestion = true;
+    // Aynı fotoğrafla devam edilir; yoksa sayfayı yenilemek bedava pas olurdu.
+    if (wasReveal) this.refreshQuestion = true;
     this.phase = 'paused';
     this.armPauseTimer();
   }
@@ -326,7 +326,7 @@ export class Room {
     room.players = data.players.map((p) => ({ ...p, connected: false, awaySince: now }));
     if (room.active) {
       if (data.phase === 'reveal') room.turn = 1 - room.turn;
-      room.refreshQuestion = true;
+      room.refreshQuestion = data.phase === 'reveal' || data.refreshQuestion;
       room.phase = 'paused';
       room.players.forEach((p) => (p.awayMs = Math.max(p.awayMs, room.game.restartAwayMs)));
       room.armPauseTimer();

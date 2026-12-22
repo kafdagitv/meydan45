@@ -1,7 +1,7 @@
 // Cevap karşılaştırma: Türkçe karakter, büyük/küçük harf, ek ve küçük yazım hatalarına toleranslı.
 
 const MAP = { ı: 'i', ğ: 'g', ü: 'u', ş: 's', ö: 'o', ç: 'c', â: 'a', î: 'i', û: 'u', ø: 'o', æ: 'ae', ł: 'l', đ: 'd' };
-const TRAILING = new Set(['sehri', 'ili', 'ulkesi', 'nehri', 'dagi', 'denizi', 'colu', 'okyanusu', 'hayvani', 'filmi', 'gezegeni', 'savasi', 'bogazi', 'golu', 'yili', 'elementi']);
+const TRAILING = new Set(['sehri', 'ili', 'ulkesi', 'nehri', 'dagi', 'denizi', 'colu', 'okyanusu', 'hayvani', 'filmi', 'gezegeni', 'savasi', 'bogazi', 'golu', 'yili', 'elementi', 'bayragi', 'agaci', 'cicegi', 'kedisi', 'kopegi', 'meyvesi', 'yemegi', 'tatlisi', 'tablosu']);
 
 export function normalize(value) {
   return String(value ?? '')
@@ -68,8 +68,26 @@ export function acceptedKeys(question) {
   return [...keys];
 }
 
+/** "Ford Mustang GT" veya "eyfel kulesi paris" gibi cevabı içeren fazla sözcüklü yazımlar. */
+function containsAnswer(input, question, knownAnswers) {
+  const words = input.split(' ');
+  for (const raw of [question.answer, ...question.accepts]) {
+    const key = normalize(raw).split(' ');
+    const extra = words.length - key.length;
+    if (extra < 1 || extra > 2 || compact(key.join('')).length < 5) continue;
+    for (let i = 0; i <= extra; i++) {
+      if (key.some((k, j) => words[i + j] !== k)) continue;
+      const rest = [...words.slice(0, i), ...words.slice(i + key.length)];
+      // "aslan kaplan" gibi birden çok tahmini tek seferde denemek sayılmaz.
+      const own = question.keys ?? acceptedKeys(question);
+      if (![rest.join(''), ...rest].some((w) => knownAnswers.has(w) && !own.includes(w))) return true;
+    }
+  }
+  return false;
+}
+
 /**
- * @param knownAnswers Havuzdaki tüm cevaplar. "Slovenya" yazan oyuncu, yazım toleransı
+ * @param knownAnswers Aynı konudaki tüm cevaplar. "Slovenya" yazan oyuncu, yazım toleransı
  * yüzünden "Slovakya" sorusundan doğru almasın diye kullanılır.
  */
 export function isCorrect(input, question, knownAnswers = new Set()) {
@@ -78,6 +96,7 @@ export function isCorrect(input, question, knownAnswers = new Set()) {
   const keys = question.keys ?? acceptedKeys(question);
   const tries = new Set([compact(n), compact(stripTrailing(n))]);
   for (const t of tries) if (keys.includes(t)) return true;
+  if (containsAnswer(n, question, knownAnswers)) return true;
   for (const t of tries) {
     if (knownAnswers.has(t)) return false;
     if (/\d/.test(t)) continue;

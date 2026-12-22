@@ -4,13 +4,13 @@
 1 Almanya = Flag of Germany
 1 Fransa = Flag of France
 1 İtalya = Flag of Italy
-1 ABD | Amerika | Amerika Birleşik Devletleri = Flag of the United States
-1 İngiltere | Birleşik Krallık | Büyük Britanya = Flag of the United Kingdom
+1 ABD | Amerika | Amerika Birleşik Devletleri | usa | birleşik devletler = Flag of the United States
+1 İngiltere | Birleşik Krallık | Büyük Britanya | uk | britanya = Flag of the United Kingdom
 1 Japonya = Flag of Japan
 1 Brezilya = Flag of Brazil
 1 Kanada = Flag of Canada
-1 Çin = Flag of China
-1 Rusya = Flag of Russia
+1 Çin | çin halk cumhuriyeti = Flag of China
+1 Rusya | rusya federasyonu = Flag of Russia
 1 Yunanistan = Flag of Greece
 1 İspanya = Flag of Spain
 1 Azerbaycan = Flag of Azerbaijan
@@ -20,8 +20,8 @@
 1 Hindistan = Flag of India
 1 Portekiz = Flag of Portugal
 1 Belçika = Flag of Belgium
-1 Hollanda = Flag of the Netherlands
-1 Güney Kore | Kore = Flag of South Korea
+1 Hollanda | niderland = Flag of the Netherlands
+1 Güney Kore | Kore | g kore = Flag of South Korea
 1 KKTC | Kuzey Kıbrıs | Kuzey Kıbrıs Türk Cumhuriyeti = Flag of Northern Cyprus
 2 Norveç = Flag of Norway
 2 Danimarka = Flag of Denmark
@@ -29,7 +29,7 @@
 2 Avustralya = Flag of Australia
 2 Meksika = Flag of Mexico
 2 Pakistan = Flag of Pakistan
-2 Suudi Arabistan = Flag of Saudi Arabia
+2 Suudi Arabistan | arabistan | suudi = Flag of Saudi Arabia
 2 Ukrayna = Flag of Ukraine
 2 Polonya = Flag of Poland
 2 Avusturya = Flag of Austria

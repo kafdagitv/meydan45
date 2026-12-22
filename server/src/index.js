@@ -68,7 +68,8 @@ app.get('/api/info', (_req, res) =>
     topics: [...bank.topics.values()].map((t) => ({ id: t.id, name: t.name, count: bank.count(t.id) })).sort((a, b) => a.name.localeCompare(b.name, 'tr')),
   }),
 );
-app.use('/photo', express.static(photoDir, { immutable: true, maxAge: '30d', index: false, extensions: false }));
+// Yalnızca fotoğraflar; aynı klasördeki manifest.json tüm cevapları içerir.
+app.use('/photo', (req, res, next) => (/^\/[a-f0-9]{12}\.webp$/.test(req.path) ? next() : res.sendStatus(404)), express.static(photoDir, { immutable: true, maxAge: '30d', index: false, extensions: false }));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const page = (title, body) => `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><style>body{font:16px/1.5 system-ui;background:#07191f;color:#eaf4f2;margin:20px}a{color:#ffb52e}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g img{width:100%;height:120px;object-fit:contain;background:#0e2a33}figure{margin:0;font-size:13px}</style><h1>${title}</h1>${body}`;
 // Lisanslar gereği fotoğrafçı ve kaynak listesi.

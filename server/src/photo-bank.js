@@ -12,14 +12,15 @@ export class PhotoBank {
   load({ topics, photos }) {
     this.byTopic = new Map();
     this.byId = new Map();
-    this.known = new Set();
+    this.known = new Map(); // konu -> o konudaki tüm cevaplar
     for (const p of photos) {
       const item = { ...p, accepts: p.accepts ?? [] };
       item.keys = acceptedKeys(item);
       if (!this.byTopic.has(p.topicId)) this.byTopic.set(p.topicId, []);
       this.byTopic.get(p.topicId).push(item);
       this.byId.set(p.id, item);
-      for (const k of item.keys) this.known.add(k);
+      if (!this.known.has(p.topicId)) this.known.set(p.topicId, new Set());
+      for (const k of item.keys) this.known.get(p.topicId).add(k);
     }
     this.topics = new Map(topics.filter((t) => this.count(t.id) >= MIN_PHOTOS).map((t) => [t.id, t]));
   }
