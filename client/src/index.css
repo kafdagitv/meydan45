@@ -14,9 +14,9 @@
   --font-body: 'Barlow', system-ui, sans-serif;
 }
 
-html { background: var(--color-stage); color-scheme: dark; }
+html { background: var(--color-stage); color-scheme: dark; overscroll-behavior: none; }
 body { font-family: var(--font-body); color: var(--color-ink); min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; touch-action: manipulation; }
+button { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 

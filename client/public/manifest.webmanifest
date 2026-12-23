@@ -1,0 +1,30 @@
+{
+  "name": "Meydan 45",
+  "short_name": "Meydan 45",
+  "description": "İki kişilik fotoğraf düellosu",
+  "lang": "tr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07191f",
+  "theme_color": "#07191f",
+  "icons": [
+    {
+      "src": "/uygulama/simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/uygulama/simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/uygulama/simge-maske-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
