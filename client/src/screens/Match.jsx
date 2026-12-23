@@ -72,12 +72,14 @@ function Board({ game, times, phaseLeft }) {
   useEffect(() => {
     if (!fx) return;
     if (fx.type === 'wrong') setMisses((m) => [...m, fx.text].slice(-3));
-    if (fx.type === 'pass') {
-      setNotice(`${fx.by === you ? 'Pas geçtin' : 'Rakip pas geçti'}. Cevap: ${fx.answer}`);
-      const id = setTimeout(() => setNotice(null), 3500);
-      return () => clearTimeout(id);
-    }
+    // Pas yazısı 2 saniye durur; bu arada cevap verilirse hemen kalkar.
+    setNotice(fx.type === 'pass' ? { text: `${fx.by === you ? 'Pas geçtin' : 'Rakip pas geçti'}. Cevap: ${fx.answer}` } : null);
   }, [fx, you]);
+  useEffect(() => {
+    if (!notice) return;
+    const id = setTimeout(() => setNotice(null), 2000);
+    return () => clearTimeout(id);
+  }, [notice]);
 
   const submit = (e) => {
     e.preventDefault();
@@ -127,7 +129,7 @@ function Board({ game, times, phaseLeft }) {
                   <span key={fx.key} className="shake flex flex-wrap justify-center gap-x-3 rounded-md bg-stage/90 px-4 py-1.5 text-bad" data-testid="wrong">
                     {misses.map((m, i) => <s key={i} className={i < misses.length - 1 ? 'opacity-60' : ''}>{m}</s>)}
                   </span>
-                ) : notice ? <span className="rounded-md bg-stage/90 px-4 py-1.5 text-lg">{notice}</span> : null}
+                ) : notice ? <span className="rounded-md bg-stage/90 px-4 py-1.5 text-lg" data-testid="notice">{notice.text}</span> : null}
               </div>
             </div>
             {!compact && <p className="h-6 max-w-full shrink-0 truncate pt-1 text-xs text-mute">{state.question.credit && `Foto: ${state.question.credit}`}</p>}
