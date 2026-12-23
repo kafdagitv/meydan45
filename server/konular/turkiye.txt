@@ -15,7 +15,7 @@
 1 Ağrı Dağı | ağrı = Mount Ararat
 1 Sümela Manastırı | sümela = Sumela Monastery
 1 Efes | celsus kütüphanesi | efes antik kenti | celsus | efes harabeleri = Library of Celsus
-1 15 Temmuz Şehitler Köprüsü | boğaziçi köprüsü | birinci köprü | boğaz köprüsü | 15 temmuz köprüsü | şehitler köprüsü | istanbul boğazı = Bosphorus Bridge
+1 15 Temmuz Şehitler Köprüsü | boğaziçi köprüsü | birinci köprü | boğaz köprüsü | 15 temmuz köprüsü | şehitler köprüsü = Bosphorus Bridge
 2 Ölüdeniz | kelebekler vadisi | fethiye | ölü deniz = Ölüdeniz
 2 Selimiye Camii | selimiye | edirne selimiye camii = Selimiye Mosque, Edirne
 2 Süleymaniye Camii | süleymaniye = Süleymaniye Mosque
@@ -24,15 +24,15 @@
 2 Mevlana Müzesi | mevlana | mevlana türbesi | konya mevlana = Mevlana Museum
 2 Rumeli Hisarı = Rumelihisarı
 2 İzmir Saat Kulesi | saat kulesi | izmir | konak saat kulesi | konak = İzmir Clock Tower
-2 Uzungöl | trabzon uzungöl = File:Uzungöl_lake_and_town.jpg
+2 Uzungöl | uzun göl | trabzon uzungöl = File:Uzungöl_lake_and_town.jpg
 2 Bodrum Kalesi | bodrum = Bodrum Castle
 2 Çanakkale Şehitler Abidesi | şehitler abidesi | çanakkale anıtı | çanakkale şehitliği | şehitlik | çanakkale = Çanakkale Martyrs' Memorial
 2 Ortaköy Camii | büyük mecidiye camii | ortaköy = Ortaköy Mosque
 2 Kapalıçarşı | kapalı çarşı | kapali carsi istanbul = Grand Bazaar, Istanbul
 2 Haydarpaşa Garı | haydarpaşa = Haydarpaşa railway station
-2 Hasankeyf = Hasankeyf
+2 Hasankeyf | batman = Hasankeyf
 2 Safranbolu | safranbolu evleri = Safranbolu
-2 Balıklıgöl | halilürrahman gölü = File:Balıklıgöl_Urfa2.jpg
+2 Balıklıgöl | balıklı göl | urfa | şanlıurfa | halilürrahman gölü = File:Balıklıgöl_Urfa2.jpg
 2 Dikilitaş | sultanahmet dikilitaşı | dikili taş | obelisk = Obelisk of Theodosius
 2 Çırağan Sarayı | çırağan = Çırağan Palace
 1 İstiklal Caddesi | istiklal | beyoğlu = İstiklal Avenue
@@ -41,7 +41,7 @@
 1 Çamlıca Camii | büyük çamlıca camii = Çamlıca Mosque
 1 Çamlıca Kulesi = Küçük Çamlıca TV Radio Tower
 2 Galata Köprüsü = Galata Bridge
-2 Truva | troya = Troy
+2 Truva | troya | truva atı = Troy
 2 Düden Şelalesi | düden = Düden Waterfalls
 2 Ihlara Vadisi | ıhlara = Ihlara Valley
 2 Mardin | mardin evleri = Mardin
