@@ -15,7 +15,7 @@
 1 Spor ayakkabı | ayakkabı = Sneakers
 1 Topuklu ayakkabı | ayakkabı | stiletto | topuklu = High-heeled shoe
 1 Terlik | parmak arası terlik = Flip-flops
-1 Bot | bot ayakkabı | çizme | postal = Combat boot
+1 Bot | bot ayakkabı | postal = Combat boot
 1 Yüzük = Ring (jewellery)
 1 Küpe = Earring
 1 Kolye = Necklace

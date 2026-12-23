@@ -16,7 +16,7 @@
 1 Disket = Floppy disk
 1 CD | dvd | disk | kompakt disk = File:OD Compact disc.svg
 1 USB bellek | flash bellek | usb | flaş bellek = USB flash drive
-1 Drone | dron | iha | siha | insansız hava aracı = Unmanned aerial vehicle
+1 Drone | dron | iha | insansız hava aracı = Unmanned aerial vehicle
 1 Robot süpürge | roomba = Roomba
 1 Mikrofon = Microphone
 1 Hoparlör | kolon = Loudspeaker

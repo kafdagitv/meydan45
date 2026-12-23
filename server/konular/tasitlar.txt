@@ -21,7 +21,7 @@
 2 Ekskavatör | kepçe | iş makinesi | eskavatör | beko = Excavator
 2 Buldozer | dozer | dozer iş makinesi | iş makinesi = Bulldozer
 2 Forklift = Forklift
-2 Tramvay | tren = Tram
+2 Tramvay = Tram
 2 Teleferik = File:Cablecar.zellamsee.500pix.jpg
 2 Zeplin | hava gemisi = Zeppelin
 2 Uçak gemisi | gemi | savaş gemisi = File:Charles_De_Gaulle_(R91)_underway_2009.jpg
@@ -38,7 +38,7 @@
 2 Go-kart | karting | gokart | go kart | cart = Go-kart
 2 Yamaç paraşütü | paraşüt = Paragliding
 2 Feribot | vapur | arabalı vapur | gemi | araba vapuru = Ferry
-2 Limuzin | hummer = File:Hummer_H2_Stretchlimousine_02.jpg
+2 Limuzin = File:Hummer_H2_Stretchlimousine_02.jpg
 2 Tek teker | tek tekerlekli bisiklet | unisiklet | tek tekerli bisiklet = Unicycle
 2 Tandem bisiklet | tandem | bisiklet = Tandem bicycle
 1 Bisiklet = Bicycle
@@ -54,7 +54,7 @@
 2 Çift katlı otobüs | otobüs = AEC Routemaster
 2 Füniküler = Funicular
 2 Sürat teknesi | tekne | sürat motoru = Motorboat
-2 Kürekli tekne | kano | bot | kayık | sandal = Rowing boat
+2 Kürekli tekne | kayık | sandal = Rowing boat
 2 Yük gemisi | konteyner gemisi | gemi = Container ship
 2 Deniz uçağı | uçak = Seaplane
 2 Fayton | at arabası = Fiacre (carriage)

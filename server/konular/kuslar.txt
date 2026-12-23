@@ -8,7 +8,7 @@
 1 Kartal | kel kartal = Bald eagle
 1 Leylek = White stork
 1 Karga | leş kargası = Carrion crow
-1 Horoz | tavuk = Chicken
+1 Horoz = Chicken
 1 Ördek | yeşilbaş | yeşilbaş ördek = Mallard
 1 Kuğu = Mute swan
 1 Penguen | imparator penguen = Emperor penguin

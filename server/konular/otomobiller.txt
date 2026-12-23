@@ -15,7 +15,7 @@
 1 Toyota Corolla | toyota | corolla = Toyota Corolla
 1 Fiat Egea | egea | fiat | fiat tipo | tipo = Fiat Tipo (2015)
 1 Renault 12 | toros | renault toros | renault | reno 12 = Renault 12
-1 Tofaş Şahin | şahin | doğan | tofaş | murat 131 | fiat 131 | kartal | fiat = Fiat 131
+1 Tofaş Şahin | şahin | doğan | tofaş | murat 131 | fiat 131 | fiat = Fiat 131
 1 Volkswagen Transporter | volkswagen minibüs | vosvos minibüs | transporter | volkswagen | t1 | vw t1 = Volkswagen Type 2
 2 Lamborghini Aventador | lamborghini | aventador = Lamborghini Aventador
 2 Bugatti Veyron | bugatti | veyron = Bugatti Veyron

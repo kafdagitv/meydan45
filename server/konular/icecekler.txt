@@ -23,7 +23,7 @@
 2 Buzlu çay | ice tea | soğuk çay = Iced tea
 2 Nar suyu = Pomegranate juice
 2 Elma suyu = Apple juice
-2 Kefir | süt = Kefir
+2 Kefir = Kefir
 2 Maden suyu | soda = Carbonated water
 2 Bira = Beer
 2 Kırmızı şarap | şarap = Red wine

@@ -10,7 +10,7 @@
 1 Bisiklet = Bicycle
 1 Tornavida = Screwdriver
 1 Testere | el testeresi = Hand saw
-1 Mum | şamdan = Candle
+1 Mum = Candle
 1 Kum saati = Hourglass
 1 Pusula = Compass
 1 Dürbün = Binoculars
@@ -23,7 +23,7 @@
 1 Terazi | tartı = Weighing scale
 2 Mikroskop = Microscope
 2 Teleskop = File:100inchHooker.jpg
-2 Pense | kerpeten | penseler = File:Tool-pliers.jpg
+2 Pense | penseler = File:Tool-pliers.jpg
 2 Matkap = File:Bohrmaschine.png
 2 Dikiş makinesi = File:Vesta_sewing_machine_IMGP0718.jpg
 2 Büyüteç = Magnifying glass
@@ -35,7 +35,7 @@
 2 Ataş | ataç = Paper clip
 2 Zımba | tel zımba | zımba makinesi = Stapler
 2 Hesap makinesi = Calculator
-2 Gramofon | fonograf | pikap = File:VictorVPhonograph.jpg
+2 Gramofon | fonograf = File:VictorVPhonograph.jpg
 2 Abaküs = Abacus
 2 Termos = Vacuum flask
 2 Rende = Grater

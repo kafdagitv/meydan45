@@ -1,7 +1,27 @@
 // Cevap karşılaştırma: Türkçe karakter, büyük/küçük harf, ek ve küçük yazım hatalarına toleranslı.
 
+import { readFileSync } from 'node:fs';
+
 const MAP = { ı: 'i', ğ: 'g', ü: 'u', ş: 's', ö: 'o', ç: 'c', â: 'a', î: 'i', û: 'u', ø: 'o', æ: 'ae', ł: 'l', đ: 'd' };
 const TRAILING = new Set(['sehri', 'ili', 'ulkesi', 'nehri', 'dagi', 'denizi', 'colu', 'okyanusu', 'hayvani', 'filmi', 'gezegeni', 'savasi', 'bogazi', 'golu', 'yili', 'elementi', 'bayragi', 'agaci', 'cicegi', 'kedisi', 'kopegi', 'meyvesi', 'yemegi', 'tatlisi', 'tablosu']);
+
+// Tek sözcüklük bir cevabın yanına yazılınca anlamı değiştirmeyen sözcükler.
+const words = (s) => s.split(' ');
+const FILLER = new Set(words('bu bir su galiba sanirim bence resmi fotografi'));
+const COLORS = new Set(words('kirmizi yesil sari mavi siyah beyaz mor pembe turuncu kahverengi gri buyuk kucuk'));
+const BY_TOPIC = Object.fromEntries(Object.entries({
+  bayraklar: 'bayrak cumhuriyeti devleti',
+  haritalar: 'haritasi harita cumhuriyeti',
+  hayvanlar: 'hayvan', irklar: 'cinsi irki kedi kopek', kuslar: 'kusu kus', deniz: 'baligi balik', bocekler: 'bocegi bocek',
+  cicekler: 'cicek agac bitkisi', stadyumlar: 'stadyumu stadi stadyum stad arena futbol takimi spor fc',
+  savas: 'ucagi ucak savas tanki tank gemisi gemi helikopteri helikopter iha siha', otomobiller: 'araba arabasi marka',
+  mitoloji: 'tanrisi tanricasi tanri yunan misir roma', semboller: 'isareti sembolu simgesi logosu', sporlar: 'sporu maci yarisi',
+  yemekler: 'yemek tatli', icecekler: 'icecegi', vucut: 'kemigi organi insan', calgilar: 'calgisi muzik aleti enstrumani',
+  turkiye: 'turkiye istanbul ankara izmir antalya mugla denizli nevsehir trabzon edirne konya canakkale mardin amasya karabuk bursa batman sanliurfa urfa adiyaman agri aksaray selcuk fethiye bodrum sultanahmet camisi camii tarihi antik kenti',
+}).map(([k, v]) => [k, new Set(words(v))]));
+
+/** Oyundaki tüm konuların cevapları ve cevaplara çok benzeyen gerçek sözcükler: bunlar yazım hatası sayılmaz. */
+const REAL_WORDS = new Set(readFileSync(new URL('./gercek-kelimeler.txt', import.meta.url), 'utf8').split(/\s+/).filter(Boolean));
 
 export function normalize(value) {
   return String(value ?? '')
@@ -53,7 +73,17 @@ function distance(a, b, max) {
   return prev[b.length];
 }
 
-const tolerance = (len) => (len < 5 ? 0 : len < 9 ? 1 : 2);
+const tolerance = (len) => (len < 5 ? 0 : len < 10 ? 1 : 2);
+
+/** Küçük yazım hatası mı? İlk harf aynı olmalı; çok sözcüklü cevapta her sözcük kendi içinde benzemeli. */
+export function isTypo(input, key) {
+  const [a, b] = [compact(input), compact(key)];
+  const max = tolerance(b.length);
+  if (!max || /\d/.test(a + b) || a[0] !== b[0] || distance(a, b, max) > max) return false;
+  const [x, y] = [input.split(' '), key.split(' ')];
+  if (y.length < 2 || x.length !== y.length) return true;
+  return y.every((w, i) => distance(x[i], w, 2) <= (w.length < 4 ? 0 : w.length < 8 ? 1 : 2));
+}
 
 /** Sorunun kabul edilen tüm cevaplarını karşılaştırmaya hazır hale getirir. */
 export function acceptedKeys(question) {
@@ -68,42 +98,44 @@ export function acceptedKeys(question) {
   return [...keys];
 }
 
-/** "Ford Mustang GT" veya "eyfel kulesi paris" gibi cevabı içeren fazla sözcüklü yazımlar. */
+/** "Ford Mustang GT", "eyfel kulesi paris", "galatasaray stadı" gibi cevabı içeren fazla sözcüklü yazımlar. */
 function containsAnswer(input, question, knownAnswers) {
-  const words = input.split(' ');
+  const typed = input.split(' ');
+  const own = question.keys ?? acceptedKeys(question);
+  const topic = BY_TOPIC[question.topicId];
   for (const raw of [question.answer, ...question.accepts]) {
     const key = normalize(raw).split(' ');
-    const extra = words.length - key.length;
-    if (extra < 1 || extra > 2 || compact(key.join('')).length < 5) continue;
+    const extra = typed.length - key.length;
+    if (extra < 1 || extra > 2 || key.join('').length < 3) continue;
     for (let i = 0; i <= extra; i++) {
-      if (key.some((k, j) => words[i + j] !== k)) continue;
-      const rest = [...words.slice(0, i), ...words.slice(i + key.length)];
+      if (key.some((k, j) => typed[i + j] !== k)) continue;
+      const rest = [...typed.slice(0, i), ...typed.slice(i + key.length)];
+      if (rest.some((w) => /\d/.test(w))) continue; // "playstation 5" ile PlayStation 1 bilinmez
       // "aslan kaplan" gibi birden çok tahmini tek seferde denemek sayılmaz.
-      const own = question.keys ?? acceptedKeys(question);
-      if (![rest.join(''), ...rest].some((w) => knownAnswers.has(w) && !own.includes(w))) return true;
+      const harmless = (w) => FILLER.has(w) || TRAILING.has(w) || topic?.has(w) || (raw === question.answer && COLORS.has(w));
+      const other = (w) => (knownAnswers.has(w) || REAL_WORDS.has(w)) && !own.includes(w);
+      // Tek sözcüklük (genel) cevaba yalnızca zararsız sözcük eklenebilir: "ford focus", Ford Mustang değildir.
+      if (rest.every(harmless) || (key.length > 1 && ![rest.join(''), ...rest].some(other))) return true;
     }
   }
   return false;
 }
 
 /**
- * @param knownAnswers Aynı konudaki tüm cevaplar. "Slovenya" yazan oyuncu, yazım toleransı
- * yüzünden "Slovakya" sorusundan doğru almasın diye kullanılır.
+ * @param knownAnswers Aynı konudaki tüm cevaplar. Başka bir şeyin adını doğru yazan oyuncu,
+ * yazım toleransı yüzünden doğru sayılmasın diye kullanılır.
  */
 export function isCorrect(input, question, knownAnswers = new Set()) {
   const n = normalize(input);
   if (!n) return false;
   const keys = question.keys ?? acceptedKeys(question);
-  const tries = new Set([compact(n), compact(stripTrailing(n))]);
-  for (const t of tries) if (keys.includes(t)) return true;
+  const whole = compact(n);
+  if (keys.includes(whole)) return true;
+  if (knownAnswers.has(whole) || REAL_WORDS.has(whole)) return false;
+  const bare = stripTrailing(n);
+  if (keys.includes(compact(bare))) return true;
   if (containsAnswer(n, question, knownAnswers)) return true;
-  for (const t of tries) {
-    if (knownAnswers.has(t)) return false;
-    if (/\d/.test(t)) continue;
-    for (const k of keys) {
-      const max = tolerance(k.length);
-      if (max && !/\d/.test(k) && distance(t, k, max) <= max) return true;
-    }
-  }
-  return false;
+  if (knownAnswers.has(compact(bare)) || REAL_WORDS.has(compact(bare))) return false;
+  const targets = [question.answer, ...question.accepts].map(normalize);
+  return targets.some((k) => isTypo(n, k) || isTypo(bare, stripTrailing(k)));
 }

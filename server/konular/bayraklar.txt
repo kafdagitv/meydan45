@@ -83,7 +83,7 @@
 2 İsrail = Flag of Israel
 2 Kuveyt = Flag of Kuwait
 2 Birleşik Arap Emirlikleri | bae | dubai = Flag of the United Arab Emirates
-2 Endonezya | monako = Flag of Indonesia
+2 Endonezya = Flag of Indonesia
 2 Venezuela = Flag of Venezuela
 2 Vatikan | vatikan şehri = Flag of Vatican City
 2 Kuzey Kore = Flag of North Korea
