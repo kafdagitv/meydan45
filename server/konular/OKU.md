@@ -26,6 +26,6 @@ Klasör adı konu, dosya adı cevap olur: `fotograflar/Türk Filmleri/Vizontele.
 
 ## Kart soruları ve ipuçları
 
-- `1 56 = islem:7 × 8` işlem kartı, `1 Orhan Pamuk = kitap:Kar` kitap kartı çizer.
+- `1 56 = islem:7 × 8` işlem kartı, `1 Orhan Pamuk = kitap:Kar` kitap kartı, `1 Cetvel = cizim:1f4cf` gorseller klasöründeki çizimi koyar.
 - `1 Orhan Gazi = Orhan # 1324–1362: ipucu` fotoğrafın altına yazı koyar.
 - `@klavye sayi` telefonda sayı klavyesini açar.

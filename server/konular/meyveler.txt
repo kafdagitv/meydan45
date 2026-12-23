@@ -42,16 +42,9 @@
 2 Kestane = Castanea sativa
 2 Kaju = Cashew
 2 Kuşburnu = Rose hip
-1 Kavun = Cantaloupe
-2 Nektarin = Nectarine
 2 Ejder meyvesi | pitaya = Pitaya
-2 Çarkıfelek | passion fruit | pasiflora = Passion fruit
-2 Vişne = Prunus cerasus
-2 Frenk üzümü | kırmızı frenk üzümü = Redcurrant
 2 Misket limonu | lime | yeşil limon | laym = Lime (fruit)
 2 Pomelo = Pomelo
 2 Kumkuat | kamkat = Kumquat
-2 Yer fıstığı | fıstık = Peanut
-2 Alıç = Crataegus
-2 Yıldız meyvesi | karambola = Carambola
 2 Liçi = Lychee
+1 Kavun = Honeydew (melon)

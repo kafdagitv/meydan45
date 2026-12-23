@@ -108,7 +108,6 @@
 2mustafa
 2osman
 2selim
-2suleyman
 3
 30
 3008
@@ -195,7 +194,6 @@
 98
 a10
 a380
-a4kagidi
 ab
 abajur
 abakus
@@ -225,7 +223,6 @@ acelya
 achilles
 acibiber
 acil
-aciolcer
 acmakapama
 adalet
 adalettanricasi
@@ -351,6 +348,7 @@ altincilek
 altincimehmed
 altincimehmet
 altinkosk
+altinkulce
 altinlikadin
 altinpost
 altintapinak
@@ -485,7 +483,6 @@ ask
 askcesmesi
 asker
 aski
-askilik
 asklepios
 asktanrisi
 asla
@@ -578,9 +575,8 @@ ayakizi
 ayakkabi
 ayakkabibagcigi
 ayakkabiboyacisi
-ayakkabici
-ayakkabilik
-ayakkabitamircisi
+ayaklilamba
+ayaktaburesi
 ayarabasi
 ayaraci
 ayasofya
@@ -601,7 +597,6 @@ ayicikjelibon
 ayiran
 ayna
 ayran
-aytasi
 aytmatov
 aytutulmasi
 ayva
@@ -622,6 +617,7 @@ b2spirit
 b52
 babilkulesi
 babun
+baby
 bacak
 bacchus
 bacchuscaravaggio
@@ -643,7 +639,9 @@ baglanma
 bahamalar
 bahcehortumu
 bahcekuregi
-bahcivan
+bahcemasasi
+bahcemobilyasi
+bahcetakimi
 bahis
 bahreyn
 baki
@@ -651,7 +649,6 @@ bakim
 bakin
 bakip
 bakir
-bakirtel
 bakis
 bakla
 baklava
@@ -705,11 +702,8 @@ baret
 bari
 baris
 barisisareti
-barista
 baritonsaksafon
 bariz
-barkodetiketi
-barmen
 barometre
 baron
 barsandalyesi
@@ -718,6 +712,7 @@ barut
 bas
 basakcilar
 basaktoplayankadinlar
+basamaklitabure
 basarmak
 basgitar
 basket
@@ -851,9 +846,11 @@ bilecik
 bilesik
 bilezik
 bilgisayar
+bilgisayarmuhendisi
 bilgisayarsandalyesi
 bilimadami
 biliminsani
+bilimkadini
 binicilik
 biohazard
 bira
@@ -938,6 +935,7 @@ bombos
 bombus
 bombusarisi
 bonaparte
+bone
 bongo
 boo
 book
@@ -1019,6 +1017,7 @@ buharlilokomotif
 bukalemun
 bulan
 bulasikmakinesi
+bulb
 bulbul
 buldok
 buldozer
@@ -1119,14 +1118,11 @@ camera
 cami
 camlicacamii
 camlicakulesi
-camlidolap
 campnou
 camsilici
 camtemizleyicisi
-camufleyici
 camur
 camus
-camustasi
 can
 cana
 canakkale
@@ -1165,7 +1161,6 @@ castle
 casus
 cat
 catal
-catikiremidi
 cavalierkingcharles
 cavus
 cavuskusu
@@ -1206,8 +1201,10 @@ celebimehmed
 celebimehmet
 celesta
 celik
+celikdolap
 celikucgen
 cello
+cellphone
 celsus
 celsuskutuphanesi
 celtic
@@ -1242,7 +1239,6 @@ ceviz
 cevizkiracagi
 cevizlisucuk
 ceyhan
-ceyizsandigi
 ceylan
 cezanne
 cezayir
@@ -1275,6 +1271,7 @@ chowchow
 christophercolumbus
 churro
 churros
+cibinlikliyatak
 cibuti
 cicek
 cicekacanbademagaci
@@ -1300,7 +1297,6 @@ cikolatalifondu
 cikolatalipuding
 cikolatalisufle
 cilek
-cimento
 cimhokeyi
 cin
 cinar
@@ -1345,7 +1341,6 @@ cliosymbol
 clipboard
 clock
 cloud
-clouds
 cnkulesi
 cntower
 coban
@@ -1365,7 +1360,6 @@ colloseum
 colosseum
 coltilkisi
 comb
-comlekci
 commodore
 commodore64
 compass
@@ -1373,6 +1367,7 @@ computer
 conandoyle
 concorde
 continental
+cop
 copcu
 copernicus
 copkamyonu
@@ -1398,6 +1393,7 @@ cremebrulee
 cristoredentor
 crocodile
 croissant
+crown
 cruise
 cubuk
 cubukbocegi
@@ -1421,7 +1417,6 @@ dagaslani
 daggelincigi
 dagkecisi
 dakhund
-daksil
 daktilo
 dalak
 dalga
@@ -1462,6 +1457,7 @@ davulseti
 davutyildizi
 dayak
 db5
+dedektif
 deer
 def
 defender
@@ -1486,8 +1482,6 @@ delipetro
 delorean
 deltakanat
 deme
-demirci
-demirtesteresi
 demlik
 demokratikkongo
 demre
@@ -1558,6 +1552,7 @@ dil
 dilim
 dimsum
 dingo
+dinlenmekoltugu
 dionisos
 dionysos
 direk
@@ -1591,6 +1586,7 @@ dna
 doberman
 dobermann
 doblo
+doctor
 dodge
 dodgechallenger
 dodgecharger
@@ -1628,7 +1624,6 @@ dominotasi
 domuz
 donat
 dondurma
-dondurmalikap
 donem
 donen
 doner
@@ -1655,6 +1650,7 @@ dostoevsky
 dostoyevski
 dostoyevsky
 dosya
+dosyadolabi
 doughnut
 dove
 dover
@@ -1704,10 +1700,10 @@ duster
 dusuk
 dut
 duvarci
+duvarrafi
 duvarsaati
 duvarustasi
 duyduk
-duzeltici
 duzen
 dvd
 eagle
@@ -1763,7 +1759,6 @@ ekvatorginesi
 el
 elarabasi
 elbise
-elbiseaskiligi
 elbisedolabi
 elcantasi
 elciler
@@ -1815,6 +1810,7 @@ engellikosu
 engerek
 enginar
 enolagay
+envelope
 enzo
 eraser
 erciyes
@@ -1849,7 +1845,6 @@ etdoner
 etek
 etihad
 etihadstadyumu
-etiket
 etiyopya
 etmek
 etna
@@ -1864,6 +1859,7 @@ everest
 everestdagi
 evliyacelebi
 evo
+evrakdolabi
 evtelefonu
 exoticshorthair
 exupery
@@ -1882,11 +1878,13 @@ f4
 f40
 f4phantom
 faanahtari
+fabrikaiscisi
 fagot
 falafel
 falcata
 fantom
 fare
+farmer
 faroe
 faroeadalari
 fas
@@ -1941,6 +1939,8 @@ finlandiya
 firca
 fire
 fireengine
+firefighter
+fireman
 firetruck
 firildak
 firinci
@@ -1962,8 +1962,6 @@ flashbellek
 flatwhite
 floransa
 floransakatedrali
-florit
-flort
 flower
 fluminense
 flut
@@ -1995,10 +1993,7 @@ fork
 forklift
 formula1
 fortwo
-fosforlu
-fosforlukalem
 fotograf
-fotografci
 fotografmakinesi
 fotr
 fotrsapka
@@ -2029,7 +2024,6 @@ funikuler
 fushimiinari
 fushimiinaritapinagi
 futbol
-futon
 fuzuli
 fyodordostoyevski
 gabon
@@ -2053,7 +2047,6 @@ ganesha
 gardenya
 gardirop
 garlic
-garnet
 garson
 gaudievi
 gayda
@@ -2089,7 +2082,10 @@ geyik
 geyikbocegi
 gezgin
 gherkin
+ghost
 gibon
+gift
+giftbox
 gilgamis
 gine
 ginebissau
@@ -2162,7 +2158,6 @@ granturismo
 grape
 grapes
 greatdane
-grena
 grenada
 greyfurt
 greyhound
@@ -2190,13 +2185,11 @@ gugukkusu
 guitar
 gul
 gulensovalye
-gulkuvars
 gullac
 gulle
 gulleatma
 gulme
 gultekin
-gumus
 gumusmarti
 gundogumu
 gunebakan
@@ -2284,7 +2277,6 @@ hamile
 hammer
 hamsi
 hamster
-hamur
 hamurmerdanesi
 hand
 handbag
@@ -2297,7 +2289,6 @@ hanimeli
 harddisk
 harem
 harier
-haritakitabi
 harmandirsahib
 harran
 harranevleri
@@ -2338,9 +2329,7 @@ helicopter
 helikopter
 helikopterbocegi
 helva
-hematit
 hemingway
-hemsire
 henry
 hentbol
 hera
@@ -2354,8 +2343,6 @@ hermes
 hertha
 herthaberlin
 hesapmakinesi
-heykelci
-heykeltiras
 hibiskus
 hibiskuscayi
 hidra
@@ -2501,9 +2488,9 @@ iimurat
 iimustafa
 iiosman
 iiselim
-iisuleyman
 ikaros
 ikarus
+ikilikoltuk
 ikinciabdulhamid
 ikinciabdulhamit
 ikinciahmed
@@ -2522,13 +2509,10 @@ ikincimurat
 ikincimustafa
 ikinciosman
 ikinciselim
-ikincisuleyman
 ikizkuleler
-iletki
 ilgaz
 ilkbahar
 ilkxbox
-illuzyonist
 imahmud
 imahmut
 imambayildi
@@ -2575,7 +2559,6 @@ irlanda
 irlandakurttazisi
 isaacnewton
 isaheykeli
-isaretleyici
 isci
 iselim
 isetta
@@ -2745,12 +2728,9 @@ kagitkesmemakinesi
 kahkahaatansovalye
 kahon
 kahve
-kahveci
 kahvepresi
-kahvesehpasi
 kaju
 kakadu
-kakaolumozaikpasta
 kakimlikadin
 kaktus
 kaktuscicegi
@@ -2822,7 +2802,6 @@ kapak
 kapalicarsi
 kapalicarsiistanbul
 kapibara
-kapikolu
 kapitolkurdu
 kaplan
 kaplangozu
@@ -2928,6 +2907,7 @@ katar
 katerina
 katilbalina
 katimeyvesikacagi
+katlanirmasa
 katlanirsandalye
 katsushikahokusai
 katyusa
@@ -3005,8 +2985,6 @@ kereviz
 kerevizsapi
 kerpeten
 kertenkele
-kese
-kesen
 keser
 kesik
 kesisyengeci
@@ -3014,7 +2992,6 @@ keske
 keski
 kesmetahtasi
 kestane
-kestanesekeri
 kevgir
 key
 khaledhosseini
@@ -3049,7 +3026,6 @@ kiraz
 kirazagaci
 kirazcicegi
 kirdaogleyemegi
-kiremit
 kirgizistan
 kiribati
 kirik
@@ -3059,7 +3035,6 @@ kirlangic
 kirlangickuyruk
 kirli
 kirmizibiber
-kirmizifrenkuzumu
 kirmizikanhucresi
 kirmizilahana
 kirmizipancar
@@ -3194,7 +3169,6 @@ korur
 kose
 kosem
 kosemsultan
-kosker
 kosova
 kostarika
 kostebek
@@ -3247,6 +3221,7 @@ kulagakacan
 kulahdondurma
 kulak
 kulaklik
+kulcealtin
 kuleatlama
 kulekoprusu
 kulturmantari
@@ -3256,10 +3231,10 @@ kumpas
 kumpir
 kumru
 kumsaati
-kunduraci
 kunduz
 kunefe
 kuokka
+kup
 kupe
 kupecicegi
 kupeli
@@ -3284,7 +3259,6 @@ kurtariciisaheykeli
 kurtkopegi
 kuru
 kuruboya
-kurufasulye
 kurukafa
 kurukalem
 kurus
@@ -3302,7 +3276,6 @@ kuvars
 kuveyt
 kuyruklupiyano
 kuyrukluyildiz
-kuyumcu
 kuzeyisiklari
 kuzeykibris
 kuzeykibristurkcumhuriyeti
@@ -3325,10 +3298,10 @@ lahmacin
 lahmacun
 lakin
 lakros
-lal
 lale
 lama
 lamba
+lambader
 lamborghini
 lamborghiniaventador
 lamborghinicountach
@@ -3381,6 +3354,7 @@ leskargasi
 lesotho
 lespaul
 letonya
+letter
 levrek
 levtolstoy
 levye
@@ -3390,6 +3364,7 @@ leylek
 liberya
 libya
 lici
+lightbulb
 lighthouse
 lightning
 lihtenstayn
@@ -3437,7 +3412,6 @@ ludwigvanbeethoven
 lufer
 luggage
 luksemburg
-luletasi
 lusail
 lusailstadyumu
 lut
@@ -3464,7 +3438,6 @@ machupicchu
 machupichu
 machupicu
 macintosh
-macun
 macupicu
 madagaskar
 madam
@@ -3474,7 +3447,7 @@ madem
 madenci
 madeni
 madensuyu
-maestro
+magnet
 mahmud
 mahmud1
 mahmud2
@@ -3482,6 +3455,7 @@ mahmut
 mahmut1
 mahmut2
 mahmutekrem
+mail
 mainecoon
 makadamya
 makam
@@ -3495,8 +3469,6 @@ maketbicagi
 makinist
 makiyato
 makul
-makyajaynasi
-makyajmasasi
 makyavel
 mala
 malabadi
@@ -3667,6 +3639,7 @@ mercimek
 mercimekcorbasi
 merdane
 merdiven
+merdiventabure
 merkava
 merkur
 mermer
@@ -3750,6 +3723,7 @@ mizika
 moai
 moaiheykeli
 moaiheykelleri
+mobilephone
 mocha
 mochi
 model
@@ -3772,6 +3746,7 @@ monalisa
 monarkkelebegi
 monblan
 monet
+money
 monokl
 monoray
 monstera
@@ -3816,6 +3791,7 @@ muhabbet
 muhabbetkusu
 muhabir
 muhallebi
+muhendis
 muhru
 muhtesemsuleyman
 muhur
@@ -3898,7 +3874,6 @@ necktie
 nedimeler
 nefertiti
 nefstadyumu
-nektarin
 nelson
 nemo
 nemrut
@@ -3953,8 +3928,8 @@ noron
 norvec
 norvecormankedisi
 nose
+notdefteri
 notilus
-notkagidi
 notredam
 notredame
 notredamekatedrali
@@ -4038,7 +4013,6 @@ orientalpearl
 orionbulutsusu
 orionnebulasi
 orka
-orkestrasefi
 orkide
 orkinos
 orman
@@ -4051,7 +4025,6 @@ ortaafrikacumhuriyeti
 ortakoy
 ortakoycamii
 ortanca
-ortasehpa
 orumcek
 orwell
 osiloskop
@@ -4064,7 +4037,6 @@ osmanbey
 osmangazi
 osmanhamdi
 osmanhamdibey
-osmanlimacunu
 osprey
 otobus
 otobussoforu
@@ -4073,7 +4045,6 @@ ototamircisi
 oturmabanki
 owl
 oyuncu
-oyunhamuru
 oyunkarti
 oyunkolu
 ozakman
@@ -4155,7 +4126,6 @@ parthenon
 parthenontapinagi
 pasa
 pasakilici
-pasiflora
 paskalyaadasi
 paskalyaadasiheykelleri
 paskalyaheykelleri
@@ -4194,7 +4164,6 @@ pekinulusalstadyumu
 pelikan
 pelin
 pelvis
-pembekuvars
 pen
 pencil
 penguen
@@ -4234,6 +4203,7 @@ peynir
 phantom
 pho
 phoenix
+phone
 physalis
 pi
 piano
@@ -4241,6 +4211,7 @@ pieterbruegel
 pig
 pigeon
 pikap
+piknikmasasi
 pikolo
 pikoloflut
 pilav
@@ -4272,11 +4243,11 @@ pizza
 pizzabicagi
 pizzakesici
 pizzaruleti
+plajsandalyesi
 plan
 plane
 planor
 planya
-platin
 platon
 playstation
 playstation1
@@ -4293,6 +4264,9 @@ pointer
 polaroid
 polaroidkamera
 polaroidmakine
+police
+policeman
+policeofficer
 polis
 polisarabasi
 polisaraci
@@ -4306,6 +4280,7 @@ pomeranya
 pompa
 ponco
 poodle
+popcorn
 porno
 porsche
 porsche911
@@ -4317,14 +4292,11 @@ portakal
 portakalsuyu
 portal
 portekiz
-portmanto
 porto
 portoriko
 poseidon
 posta
-postaci
 postal
-postit
 potala
 potalasarayi
 potato
@@ -4332,6 +4304,7 @@ pound
 prag
 pragkalesi
 preikestolen
+present
 pretsel
 pretzel
 primavera
@@ -4339,6 +4312,7 @@ printer
 prius
 priz
 profiterol
+programci
 projeksiyon
 projektor
 prometheus
@@ -4362,7 +4336,6 @@ puma
 purse
 pusula
 puzzle
-pvcboru
 qashqai
 quokka
 r8
@@ -4380,6 +4353,7 @@ rafflesia
 ragbi
 ragdoll
 ragmen
+rain
 rainbow
 raki
 rakun
@@ -4427,6 +4401,7 @@ resat
 resatnuri
 resatnuriguntekin
 resit
+ressam
 ressamsapkasi
 revani
 reyhan
@@ -4445,7 +4420,9 @@ ritmikjimnastik
 riverplate
 robespierre
 robin
+robot
 robotsupurge
+rocket
 roka
 roket
 rollsroyce
@@ -4492,9 +4469,7 @@ ruzgargulu
 ruzgarsorfu
 rx7
 saat
-saatci
 saatkulesi
-saattamircisi
 sabahattinali
 sabir
 sabirkupu
@@ -4562,7 +4537,6 @@ salgam
 salgamsuyu
 salim
 salincak
-salincakkoltuk
 salkimsogut
 salla
 sallanansandalye
@@ -4586,11 +4560,9 @@ samur
 sanal
 sanalbebek
 sanalgerceklikgozlugu
-sanatci
 sandal
 sandalet
 sandalye
-sandik
 sandrobotticelli
 sandvic
 sanghay
@@ -4629,6 +4601,7 @@ sarip
 sariselim
 sark
 sarki
+sarkici
 sarlken
 sarma
 sarmasik
@@ -4683,7 +4656,6 @@ segway
 sehitlerabidesi
 sehitlerkoprusu
 sehitlik
-sehpa
 seker
 sekerlemedagi
 sekerpare
@@ -4713,7 +4685,6 @@ selviagaci
 semadirekkanatlizaferi
 semaver
 semender
-semizotu
 sempanze
 semsiye
 senator
@@ -4724,7 +4695,6 @@ sener
 senkronizeyuzme
 senolgunes
 sentor
-seramikci
 serap
 serce
 sergi
@@ -4788,7 +4758,6 @@ sigir
 sigircik
 signalidunapark
 siha
-sihirbaz
 siirt
 sikacak
 siklamen
@@ -4859,6 +4828,7 @@ slovakya
 slovenya
 smart
 smartfortwo
+smartphone
 smokin
 smoothie
 snake
@@ -4867,7 +4837,9 @@ sneaker
 sneakers
 snes
 snooker
+snow
 snowboard
+snowflake
 snowman
 snowmobil
 soccerball
@@ -4893,7 +4865,6 @@ somali
 sombrero
 somon
 somonbaligi
-somun
 somut
 sonaksamyemegi
 sonsuz
@@ -4902,13 +4873,10 @@ sopabocegi
 soran
 sorf
 sorma
-sorun
 sosis
 sosiskopek
 sosisli
 sosislisandvic
-sovale
-sovalye
 soyasutu
 soyut
 soyuz
@@ -4916,11 +4884,13 @@ sozcuk
 sozlu
 sozluk
 spaceneedle
+spaceship
 spagetti
 spatula
 sphynx
 spider
 spiker
+spirallidefter
 spitfire
 spoon
 sporayakkabi
@@ -4981,7 +4951,6 @@ sukrusaracoglu
 sukrusaracoglustadyumu
 suleyman
 suleyman1
-suleyman2
 suleymaniye
 suleymaniyecamii
 sultanabdulaziz
@@ -5000,7 +4969,6 @@ sultanresat
 sultansuleyman
 sultanvahdettin
 sulu
-suluboya
 suluk
 sulun
 sumandasi
@@ -5150,8 +5118,9 @@ tazmanyaseytani
 tb2
 tcganadolu
 tea
+teacher
 teapot
-tebesir
+teddybear
 teeth
 tef
 tekboynuzluat
@@ -5175,10 +5144,13 @@ tekteker
 tektekerleklibisiklet
 tektekerlibisiklet
 tekvando
-tel
 teleferik
 telefon
 teleskop
+television
+televizyon
+televizyonsehpasi
+televizyonunitesi
 telif
 telifhakki
 telzimba
@@ -5251,7 +5223,6 @@ timsaharena
 tip
 tipki
 tipo
-tippex
 tir
 tiramisu
 tiramusu
@@ -5290,7 +5261,6 @@ tooth
 toothbrush
 topac
 topal
-topaz
 topkapi
 topkapisarayi
 toprakaskerler
@@ -5310,6 +5280,7 @@ tottenham
 tottenhamhotspur
 tottenhamhotspurstadyumu
 towerbridge
+toy
 toygar
 toyota
 toyotacorolla
@@ -5334,7 +5305,6 @@ travertenler
 trecime
 tree
 tren
-trenmakinisti
 trevi
 trevicesmesi
 trilece
@@ -5401,13 +5371,13 @@ tutkal
 tutkumeyvesi
 tutulma
 tutum
-tuvaletmasasi
-tuvalsehpasi
 tuykalem
 tuysuzkedi
 tuz
 tuzgolu
 tuzla
+tv
+tvunitesi
 twain
 twingo
 type35
@@ -5547,7 +5517,6 @@ victorhugo
 victoria
 victoriaselalesi
 vida
-vidasomunu
 vietnam
 viiihenry
 viktorhugo
@@ -5561,9 +5530,7 @@ vinc
 vincentvangogh
 violin
 vishnu
-visne
 visnu
-vitrin
 vitruviusadami
 vivaldi
 viyola
@@ -5684,8 +5651,6 @@ yanginsondurucu
 yangintupu
 yapboz
 yapici
-yapiskankagit
-yapiskanlinotkagidi
 yapistirici
 yapraksarma
 yaptik
@@ -5706,9 +5671,9 @@ yaspasta
 yastik
 yat
 yatak
-yatakbasligi
 yatakodasi
 yatan
+yatarkoltuk
 yatay
 yatmak
 yavuz
@@ -5720,6 +5685,7 @@ yay
 yaz
 yazici
 yazili
+yazilimci
 yazitahtasi
 yedek
 yedigoller
@@ -5755,10 +5721,8 @@ yerbamate
 yerebatan
 yerebatansarayi
 yerebatansarnici
-yerelmasi
 yerfistigi
 yerkure
-yeryatagi
 yesil
 yesilbas
 yesilbasordek
@@ -5893,12 +5857,14 @@ sheet
 short
 sleep
 speaker
-stars
 track
 trail
 trick
 while
 whole
 boat
+honey
+crowd
 house
 home
+monkey

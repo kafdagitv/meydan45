@@ -2,7 +2,6 @@
 @soru Bu taş ne?
 @grup Doğa
 @kapak Elmas
-1 Elmas | pırlanta = Diamond
 1 Zümrüt = Emerald
 1 Yakut = Ruby
 1 Safir | gök yakut = Sapphire
@@ -12,11 +11,9 @@
 1 Turkuaz | firuze = Turquoise
 1 Kehribar | amber = Amber
 1 Kuvars | kristal kuvars | kristal = Quartz
-2 Gümüş = Silver
 2 Opal = Opal
 2 Oniks = Onyx
 2 Akik = Agate
-2 Topaz = Topaz
 2 Yeşim | jade = Jade
 2 Mercan = Precious coral
 2 Obsidyen | volkan camı = Obsidian
@@ -24,17 +21,12 @@
 2 Lapis lazuli | lapis = Lapis lazuli
 2 Sitrin = Citrine
 2 Malakit = Malachite
-2 Garnet | lal | grena = Garnet
-2 Pembe kuvars | gül kuvars | kuvars = File:Rose_Quartz_(South_Africa).jpg
 2 Kaplan gözü = Tiger's eye
 2 Turmalin = Tourmaline
 2 Pirit | aptal altını = Pyrite
-2 Ay taşı | aytaşı = Moonstone (gemstone)
-2 Platin = Platinum
 2 Mermer = Marble
-2 Lületaşı | lüle taşı = Sepiolite
-2 Hematit = Hematite
 2 Granit = Granite
-2 Florit = Fluorite
 2 Kömür = Coal
 2 Bakır = Copper
+1 Elmas | pırlanta = cizim:1f48e
+1 Altın | külçe altın | altın külçe = Gold bar

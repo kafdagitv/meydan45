@@ -14,7 +14,7 @@ const split = (s, sep) => s.split(sep).map((x) => x.trim()).filter(Boolean);
 
 /** Kaynak: "islem:7 × 8" ve "kitap:Kar" kart olarak çizilir, diğerleri Wikipedia maddesidir ("Madde # alt yazı"). */
 function source(text) {
-  const card = text.match(/^(islem|kitap):(.+)$/);
+  const card = text.match(/^(islem|kitap|cizim):(.+)$/);
   if (card) return { card: { kind: card[1], text: card[2].trim() } };
   const [wiki, caption] = split(text, ' # ');
   return caption ? { wiki, caption } : { wiki };

@@ -9,7 +9,6 @@
 2 Söğüt | salkım söğüt | söğüt ağacı = Salix babylonica
 2 Selvi | servi | selvi ağacı | servi ağacı = File:Cipresso.JPG
 2 Zeytin ağacı | zeytin = Olive
-2 Çınar | çınar ağacı = Platanus orientalis
 2 Bambu | bambular = Bamboo
 2 Mantar | sinek mantarı | zehirli mantar = Amanita muscaria
 2 Aloe vera | aloe = Aloe vera
@@ -17,7 +16,6 @@
 2 Yonca | üç yapraklı yonca = Trifolium repens
 2 Isırgan otu | ısırgan = Urtica dioica
 2 Biberiye = Rosemary
-2 Kavak = Populus nigra
 2 Akçaağaç = Acer platanoides
 2 Ladin = Picea abies
 2 Huş | huş ağacı = Betula pendula

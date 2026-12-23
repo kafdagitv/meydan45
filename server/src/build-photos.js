@@ -113,7 +113,10 @@ async function worker() {
       let input;
       let credit = {};
       if (item.path) input = readFileSync(item.path);
-      else if (item.card) input = drawCard(item.card);
+      else if (item.card) {
+        input = drawCard(item.card);
+        if (item.card.kind === 'cizim') credit = { author: 'Twemoji', license: 'CC BY 4.0', page: 'https://github.com/jdecked/twemoji' };
+      }
       else if (FAKE) {
         const hue = parseInt(item.id.slice(0, 4), 16) % 360;
         input = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560"><rect width="800" height="560" fill="hsl(${hue},45%,45%)"/><circle cx="400" cy="280" r="170" fill="hsl(${hue},60%,70%)"/></svg>`);

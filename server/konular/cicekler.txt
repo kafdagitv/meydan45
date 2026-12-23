@@ -31,14 +31,12 @@
 2 Zakkum = Nerium
 2 Leylak = Syringa vulgaris
 2 Hanımeli = Lonicera periclymenum
-2 Açelya = Azalea
 2 Süsen | iris = Iris (plant)
 2 Çiğdem = Crocus
 2 Aslanağzı = Antirrhinum majus
 2 Kadife çiçeği | kadife = Tagetes
 2 Petunya = Petunia
 2 Yıldız çiçeği | dalya = Dahlia
-2 Begonya = Begonia
 2 Glayöl = Gladiolus
 2 Unutma beni = Myosotis
 2 Cennet kuşu | starliçe = Strelitzia reginae

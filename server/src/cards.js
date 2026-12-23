@@ -1,4 +1,5 @@
 // Fotoğrafı olmayan sorular için görseller: işlem ve kitap kartları, fotoğraf altı ipucu.
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const FONT = 'font-family="DejaVu Sans, Liberation Sans, Noto Sans, Arial, sans-serif"';
@@ -18,6 +19,10 @@ function wrap(text, max) {
 const COVERS = ['#7a2e2e', '#1f5f5b', '#2f4a7d', '#6b4a1f', '#4d3a6e', '#2f6138', '#8a4a1c', '#34424d'];
 
 export function drawCard({ kind, text }) {
+  if (kind === 'cizim') {
+    const art = readFileSync(new URL(`../gorseller/${text}.svg`, import.meta.url), 'utf8').replace('<svg ', '<svg x="170" y="50" width="460" height="460" ');
+    return svg(800, 560, `<rect width="800" height="560" fill="#7fb8b4"/>${art}`);
+  }
   if (kind === 'islem') {
     const size = Math.min(150, Math.floor(1080 / (text.length + 1)));
     return svg(800, 460, `<rect width="800" height="460" fill="#0e2a33"/><text x="400" y="${190 + size / 3}" text-anchor="middle" ${FONT} font-weight="bold" font-size="${size}" fill="#f2f7f5">${esc(text)}</text><text x="400" y="390" text-anchor="middle" ${FONT} font-weight="bold" font-size="96" fill="#ffb52e">= ?</text>`);
