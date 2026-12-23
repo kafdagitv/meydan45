@@ -67,7 +67,6 @@
 3 Nazar boncuğu = Nazar (amulet)
 1 Kalem | kurşun kalem = Pencil
 1 Silgi = Eraser
-1 Cetvel = Ruler
 1 Süpürge = Broom
 1 Diş fırçası = Toothbrush
 1 Tarak = Comb
@@ -116,7 +115,6 @@
 2 Yangın söndürücü | yangın tüpü = Fire extinguisher
 2 Düdük = Whistle
 2 Olta = Fishing rod
-2 Kelepçe = Handcuffs
 3 Keski = Chisel
 3 Planya | rende | marangoz rendesi = Plane (tool)
 3 Divit | tüy kalem = Quill

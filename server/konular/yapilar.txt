@@ -58,7 +58,6 @@
 3 Pantheon | panteon = Pantheon, Rome
 1 Westminster Sarayı | ingiliz parlamentosu | big ben = Palace of Westminster
 2 Yasak Şehir | yasak kent | pekin = Forbidden City
-2 Dünya Ticaret Merkezi | tek dünya ticaret merkezi | one world trade center = One World Trade Center
 2 Brooklyn Köprüsü | brooklyn = Brooklyn Bridge
 2 Capitol | kongre binası | abd kongresi = United States Capitol
 2 Lincoln Anıtı = Lincoln Memorial

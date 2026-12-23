@@ -56,7 +56,6 @@
 2 Petunya = Petunia
 2 Dalya | yıldız çiçeği = Dahlia
 2 Begonya = Begonia
-2 Fulya | nergis = Narcissus jonquilla
 2 Kadife çiçeği = Tagetes
 2 Glayöl | kuzgunkılıcı = Gladiolus
 2 Hanımeli = Lonicera periclymenum

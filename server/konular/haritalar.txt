@@ -80,7 +80,6 @@
 2 Uruguay = File:Uruguay (orthographic projection).svg
 2 Tunus = File:Tunisia (orthographic projection).svg
 2 Suriye = File:Syria (orthographic projection).svg
-2 Azerbaycan = File:Azerbaijan (orthographic projection).svg
 2 Belarus | beyaz rusya = File:Belarus (orthographic projection).svg
 2 Bangladeş = File:Bangladesh (orthographic projection).svg
 3 Nepal = File:Nepal (orthographic projection).svg

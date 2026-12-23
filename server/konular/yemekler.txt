@@ -70,7 +70,7 @@
 1 Kızarmış tavuk | tavuk = Fried chicken
 1 Lazanya = Lasagne
 2 Dolma | biber dolması = Stuffed peppers
-2 Tarhana çorbası | tarhana | çorba = Tarhana
+3 Tarhana = Tarhana
 2 İşkembe çorbası | işkembe | çorba = Tripe soups
 2 Revani = Revani
 2 Kadayıf = Kadayıf
@@ -84,7 +84,6 @@
 2 Şiş kebap | kebap = Shish kebab
 2 Burrito = Burrito
 2 Nachos | naços = Nachos
-2 Noodle | erişte = Chinese noodles
 2 Elmalı turta | turta = Apple pie
 2 Jöle = Gelatin dessert
 2 Marshmallow = Marshmallow
@@ -106,5 +105,4 @@
 3 Profiterol = Profiterole
 3 Pavlova = Pavlova (dessert)
 3 Mochi = Mochi
-3 Fettuccine Alfredo | fettuccine | makarna = Fettuccine Alfredo
 3 Sufle | çikolatalı sufle = Soufflé

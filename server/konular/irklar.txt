@@ -69,7 +69,7 @@
 2 Boston terrier = Boston Terrier
 2 İskoç teriyeri | iskoç terrier = Scottish Terrier
 2 Westie | west highland terrier = West Highland White Terrier
-2 Kısa bacaklı kedi | munchkin = Munchkin cat
+2 Munchkin | kısa bacaklı kedi = Munchkin cat
 2 Sibirya kedisi = Siberian cat
 2 Norveç orman kedisi = Norwegian Forest Cat
 2 Egzotik kısa tüylü | exotic shorthair = Exotic Shorthair
