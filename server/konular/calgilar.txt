@@ -52,7 +52,6 @@
 2 Bas gitar | gitar = Bass guitar
 2 Viyola = Viola
 2 Synthesizer | sintizayzır | klavye | org = Synthesizer
-2 Kemençe | karadeniz kemençesi = Kemenche
 2 Cura | bağlama = Cura (instrument)
 2 Kaval = Kaval
 2 Bongo = Bongo drum
@@ -60,7 +59,6 @@
 2 Klavsen = Harpsichord
 2 Pikolo flüt | pikolo | flüt = Piccolo
 2 Boru | bugle | borazan = Bugle
-2 Vuvuzela = Vuvuzela
 2 Melodika = Melodica
 2 Müzik kutusu = Music box
 3 Kabak kemane | kabak kemani = Kabak kemane
@@ -77,7 +75,6 @@
 3 Duduk | mey = Duduk
 3 Bariton saksafon | saksafon = Baritone saxophone
 3 Vibrafon = Vibraphone
-3 Kontrfagot | fagot = Contrabassoon
 3 Kora = Kora (instrument)
 3 Laterna = Barrel organ
 3 Celesta | çelesta = Celesta

@@ -63,15 +63,12 @@
 1 Omlet = Omelette
 1 Sandviç = Sandwich
 1 Tost = Cheese sandwich
-1 Patlamış mısır | mısır | popcorn = Popcorn
 1 Cips | patates cipsi = Potato chip
 1 Çikolata = Chocolate
 1 Kurabiye | bisküvi = Chocolate chip cookie
 1 Biftek | et = Steak
 1 Kızarmış tavuk | tavuk = Fried chicken
 1 Lazanya = Lasagne
-1 Spagetti | makarna = Spaghetti
-2 Pide | kaşarlı pide = Pide
 2 Dolma | biber dolması = Stuffed peppers
 2 Tarhana çorbası | tarhana | çorba = Tarhana
 2 İşkembe çorbası | işkembe | çorba = Tripe soups

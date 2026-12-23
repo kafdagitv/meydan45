@@ -58,7 +58,6 @@
 1 Polis arabası | polis aracı = Police car
 1 Metro = Rapid transit
 1 Metrobüs | otobüs = Metrobus (Istanbul)
-2 Hızlı tren | tren | shinkansen = Shinkansen
 2 Çöp kamyonu = Garbage truck
 2 Beton mikseri = Concrete mixer
 2 Silindir | yol silindiri = Road roller
@@ -68,7 +67,7 @@
 2 Troleybüs | otobüs = Trolleybus
 2 Füniküler = Funicular
 2 Sürat teknesi | tekne | sürat motoru = Motorboat
-2 Kürekli tekne | kayık | sandal = Rowing boat
+2 Kürekli tekne | kano | bot | kayık | sandal = Rowing boat
 2 Yük gemisi | konteyner gemisi | gemi = Container ship
 2 Deniz uçağı | uçak = Seaplane
 2 Fayton | at arabası = Fiacre (carriage)
@@ -83,6 +82,5 @@
 3 Çift kanatlı uçak | uçak = Biplane
 3 Yangın söndürme uçağı | uçak = Canadair CL-415
 3 Çekçek = Pulled rickshaw
-3 Penny-farthing | bisiklet | büyük tekerlekli bisiklet = Penny-farthing
 3 Kadırga | kalyon = Galley
 3 Junk | çin yelkenlisi | yelkenli = Junk (ship)

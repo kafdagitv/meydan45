@@ -97,10 +97,8 @@
 2 Su terazisi = Spirit level
 2 Boya rulosu | rulo = Paint roller
 2 Fırça | boya fırçası = Paintbrush
-2 Termometre | derece = Medical thermometer
 2 Şırınga | iğne = Syringe
 2 Yara bandı = Adhesive bandage
-2 Koltuk değneği | değnek = Crutch
 2 Küre | yerküre | dünya küresi = Globe
 2 Oyun kartı | iskambil | iskambil kağıdı = Playing card
 2 Tavla = Backgammon
@@ -113,7 +111,6 @@
 2 Sallanan sandalye | sandalye = Rocking chair
 2 Beşik = Bassinet
 2 Avize = Chandelier
-2 Çadır = Tent
 2 Hamak = Hammock
 2 Uyku tulumu = Sleeping bag
 2 Yangın söndürücü | yangın tüpü = Fire extinguisher

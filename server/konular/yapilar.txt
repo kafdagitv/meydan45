@@ -57,8 +57,7 @@
 3 Potala Sarayı | potala = Potala Palace
 3 Pantheon | panteon = Pantheon, Rome
 1 Westminster Sarayı | ingiliz parlamentosu | big ben = Palace of Westminster
-1 Çin'deki Yasak Şehir | yasak şehir = Forbidden City
-2 Chrysler Binası | chrysler = Chrysler Building
+2 Yasak Şehir | yasak kent | pekin = Forbidden City
 2 Dünya Ticaret Merkezi | tek dünya ticaret merkezi | one world trade center = One World Trade Center
 2 Brooklyn Köprüsü | brooklyn = Brooklyn Bridge
 2 Capitol | kongre binası | abd kongresi = United States Capitol
@@ -72,7 +71,6 @@
 2 The Shard | shard = The Shard
 2 Gherkin | turşu | 30 st mary axe = 30 St Mary Axe
 2 Guggenheim Müzesi | guggenheim | guggenheim bilbao | bilbao = Guggenheim Museum Bilbao
-2 Pompidou Merkezi | pompidou = Centre Pompidou
 2 Şeyh Zayid Camii | şeyh zayed camii = Sheikh Zayed Grand Mosque
 2 Terracotta Ordusu | toprak askerler | terrakota ordusu = Terracotta Army
 2 Tokyo Kulesi | tokyo = Tokyo Tower

@@ -50,7 +50,6 @@
 3 Kaputaş Plajı | kaputaş = Kaputaş Beach
 3 Hattuşa | aslanlı kapı | hattuşaş | boğazköy | çorum = Hattusa
 3 Alanya Kalesi | alanya = Alanya Castle
-1 Taksim Cumhuriyet Anıtı | taksim | cumhuriyet anıtı = Republic Monument (Istanbul)
 1 İstiklal Caddesi | istiklal | beyoğlu = İstiklal Avenue
 1 Uludağ = Uludağ
 1 Fatih Sultan Mehmet Köprüsü | ikinci köprü | fsm köprüsü | fsm = Fatih Sultan Mehmet Bridge
@@ -66,7 +65,6 @@
 2 Ulu Cami | bursa ulu camii | bursa ulu cami = Grand Mosque of Bursa
 2 Atakule = Atakule
 2 Kocatepe Camii | kocatepe = Kocatepe Mosque
-2 Çifte Minareli Medrese | erzurum = Çifte Minareli Medrese
 2 Afrodisias | tetrapylon = Aphrodisias
 2 Hierapolis = Hierapolis
 2 Bergama Antik Kenti | bergama | pergamon = Pergamon
@@ -93,7 +91,4 @@
 3 Harran Evleri | harran = Harran
 3 Rumkale = Rumkale
 3 Deyrulzafaran Manastırı | deyrulzafaran = Mor Hananyo Monastery
-3 Ahlat Selçuklu Mezarlığı | ahlat = Ahlat
-3 Gevher Nesibe | gevher nesibe medresesi = Gevher Nesibe Şifahanesi
-3 Kızkalesi | mersin = Kızkalesi
 3 Olimpos | yanartaş = Yanartaş

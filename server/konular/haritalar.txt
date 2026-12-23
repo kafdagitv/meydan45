@@ -70,7 +70,6 @@
 3 Filipinler = File:Philippines (orthographic projection).svg
 3 Papua Yeni Gine = File:Papua New Guinea (orthographic projection).svg
 2 Avusturya = File:Austria (orthographic projection).svg
-2 Macaristan = File:Hungary (orthographic projection).svg
 2 İzlanda = File:Iceland (orthographic projection).svg
 2 Küba = File:Cuba (orthographic projection).svg
 2 Grönland = File:Greenland (orthographic projection).svg

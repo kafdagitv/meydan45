@@ -79,11 +79,18 @@ app.get('/kaynaklar', (_req, res) =>
   res.send(page('Fotoğraf kaynakları', `<p>Fotoğraflar Wikimedia Commons'tan alındı ve küçültüldü.</p><ul>${[...bank.byId.values()].filter((p) => p.page).map((p) => `<li><a href="${esc(p.page)}" rel="noopener">${esc(p.answer)}</a>: ${esc(p.author)}, ${esc(p.license)}</li>`).join('')}</ul>`)),
 );
 // Fotoğrafları gözle denetlemek için; yalnızca GALLERY_KEY tanımlıysa açılır.
-app.get('/galeri/:topic', (req, res) => {
+// Tek görselde dizer: /galeri/hayvanlar,bayraklar?k=...&son=40 her konunun dosyasındaki son 40 satırı gösterir.
+app.get('/galeri/:topic', async (req, res) => {
   if (!process.env.GALLERY_KEY || req.query.k !== process.env.GALLERY_KEY) return res.sendStatus(404);
-const last = Number(req.query.son) || Infinity; // ?son=20: konu dosyasının son 20 satırı. Virgülle birden çok konu verilebilir.
-  const photos = req.params.topic.split(',').flatMap((t) => manifest.photos.filter((p) => p.topicId === t).slice(-last));
-  res.send(page('Galeri', `<div class="g">${photos.map((p) => `<figure><img src="/photo/${p.id}.webp"><img style="height:20px" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="20"><text x="2" y="15" font-family="sans-serif" font-size="13" fill="#fff">${esc(p.answer)}</text></svg>`)}"></figure>`).join('')}</div>`));
+  const [{ default: sharp }, { readTopics }] = await Promise.all([import('sharp'), import('./topic-files.js')]);
+  const { items } = readTopics();
+  const list = req.params.topic.split(',').flatMap((t) => items.filter((i) => i.topicId === t).slice(-(Number(req.query.son) || 1000))).filter((i) => hasFile.has(i.id));
+  const [cols, w, h] = [14, 120, 112];
+  const tiles = await Promise.all(list.map(async (p, n) => [
+    { input: await sharp(join(photoDir, `${p.id}.webp`)).resize(w - 6, h - 20, { fit: 'contain', background: '#0e2a33' }).png().toBuffer(), left: (n % cols) * w, top: Math.floor(n / cols) * h },
+    { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="16"><text x="1" y="12" font-family="sans-serif" font-size="11" fill="#fff">${esc(p.answer)}</text></svg>`), left: (n % cols) * w, top: Math.floor(n / cols) * h + h - 19 },
+  ]));
+  res.type('png').send(await sharp({ create: { width: cols * w, height: Math.ceil(list.length / cols) * h, channels: 3, background: '#07191f' } }).composite(tiles.flat()).png().toBuffer());
 });
 // Arayüz ayrı bir statik sitede yayınlanır; aynı sunucudan sunulmak istenirse bu da çalışır.
 const dist = join(here, '..', '..', 'client', 'dist');
