@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { drawCard, withCaption } from './cards.js';
 import { readTopics } from './topic-files.js';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'photo-cache');
@@ -98,13 +99,21 @@ const info = FAKE ? null : await fileInfo([...files.values()]);
 
 const photos = [];
 const missing = [];
-const queue = [...items];
+// Aynı fotoğrafı kullanan konular art arda gelsin, bir kez indirilsin.
+const queue = [...items].sort((a, b) => (a.wiki ?? '').localeCompare(b.wiki ?? ''));
+const recent = new Map();
+function download(url) {
+  if (!recent.has(url)) recent.set(url, get(url).then(async (r) => Buffer.from(await r.arrayBuffer())));
+  if (recent.size > 8) recent.delete(recent.keys().next().value);
+  return recent.get(url);
+}
 async function worker() {
   for (let item; (item = queue.shift()); ) {
     try {
       let input;
       let credit = {};
       if (item.path) input = readFileSync(item.path);
+      else if (item.card) input = drawCard(item.card);
       else if (FAKE) {
         const hue = parseInt(item.id.slice(0, 4), 16) % 360;
         input = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560"><rect width="800" height="560" fill="hsl(${hue},45%,45%)"/><circle cx="400" cy="280" r="170" fill="hsl(${hue},60%,70%)"/></svg>`);
@@ -112,10 +121,11 @@ async function worker() {
       } else {
         const meta = files.has(item.wiki) && info(files.get(item.wiki));
         if (!meta) throw new Error('serbest lisanslı fotoğraf bulunamadı');
-        input = Buffer.from(await (await get(meta.url)).arrayBuffer());
+        input = await download(meta.url);
         if (item.topicId === 'haritalar') input = await zoomToGreen(input);
         credit = { author: meta.author, license: meta.license, page: meta.page };
       }
+      if (item.caption) input = await withCaption(input, item.caption);
       await sharp(input).rotate().flatten({ background: '#ffffff' }).resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(join(OUT, `${item.id}.webp`));
       photos.push({ id: item.id, topicId: item.topicId, difficulty: item.difficulty, answer: item.answer, accepts: item.accepts, ...credit });
     } catch (e) {

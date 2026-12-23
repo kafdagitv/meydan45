@@ -1,19 +1,17 @@
-@ad Çiçekler ve Ağaçlar
-@soru Bu bitki hangisi?
+@ad Çiçekler
+@soru Bu çiçek hangisi?
 @grup Doğa
 @kapak Lale
 1 Gül | yaban gülü = Rose
 1 Papatya | papatyalar = Bellis perennis
 1 Lale = Tulip
 1 Ayçiçeği | günebakan = Helianthus annuus
-1 Kaktüs | kaktüsler = Cactus
 1 Lavanta = Lavandula
 1 Karahindiba = Taraxacum
 1 Orkide = Orchid
 1 Menekşe | hercai menekşe | hercai = Pansy
 1 Karanfil = Dianthus caryophyllus
 1 Gelincik = Papaver rhoeas
-1 Palmiye | palmiye ağacı | hindistan cevizi ağacı = File:Starr_031209-0059_Cocos_nucifera.jpg
 2 Sümbül = Hyacinth (plant)
 2 Nergis = Narcissus (plant)
 2 Zambak = Lilium
@@ -28,18 +26,29 @@
 2 Kasımpatı | krizantem = Chrysanthemum
 2 Mimoza = Acacia dealbata
 2 Şakayık = Peony
-2 Sarmaşık = Hedera helix
-2 Çam | sarıçam | çam ağacı = Scots pine
-2 Söğüt | salkım söğüt | söğüt ağacı = Salix babylonica
-2 Selvi | servi | selvi ağacı | servi ağacı = File:Cipresso.JPG
-2 Zeytin ağacı | zeytin = Olive
-2 Çınar | çınar ağacı = Platanus orientalis
-2 Bambu | bambular = Bamboo
-2 Mantar | sinek mantarı | zehirli mantar = Amanita muscaria
 2 Atatürk çiçeği = Poinsettia
-2 Aloe vera | aloe = Aloe vera
-2 Meşe | meşe ağacı = Quercus robur
-2 Yonca | üç yapraklı yonca = Trifolium repens
-2 Isırgan otu | ısırgan = Urtica dioica
-2 Biberiye = Rosemary
 2 Lotus | nilüfer = Nelumbo nucifera
+2 Zakkum = Nerium
+2 Leylak = Syringa vulgaris
+2 Hanımeli = Lonicera periclymenum
+2 Açelya = Azalea
+2 Süsen | iris = Iris (plant)
+2 Çiğdem = Crocus
+2 Aslanağzı = Antirrhinum majus
+2 Kadife çiçeği | kadife = Tagetes
+2 Petunya = Petunia
+2 Yıldız çiçeği | dalya = Dahlia
+2 Begonya = Begonia
+2 Glayöl = Gladiolus
+2 Unutma beni = Myosotis
+2 Cennet kuşu | starliçe = Strelitzia reginae
+2 Mor salkım = Wisteria
+2 Kala | gala | kalla = Zantedeschia aethiopica
+2 Antoryum | flamingo çiçeği = Anthurium
+2 Küpe çiçeği | küpeli = Fuchsia
+2 Kamelya = Camellia japonica
+2 Erguvan = Cercis siliquastrum
+2 Sinekkapan | sinek kapan | venüs sinekkapanı = Venus flytrap
+2 Afrika menekşesi | menekşe = Streptocarpus sect. Saintpaulia
+2 Ters lale = Fritillaria imperialis
+2 Peygamber çiçeği = Centaurea cyanus

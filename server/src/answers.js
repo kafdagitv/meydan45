@@ -10,6 +10,8 @@ const words = (s) => s.split(' ');
 const FILLER = new Set(words('bu bir su galiba sanirim bence resmi fotografi'));
 const COLORS = new Set(words('kirmizi yesil sari mavi siyah beyaz mor pembe turuncu kahverengi gri buyuk kucuk'));
 const BY_TOPIC = Object.fromEntries(Object.entries({
+  ingilizce: 'a an the', padisahlar: 'sultan padisah padisahi han osmanli', edebiyat: 'yazar yazari sair', taslar: 'tasi tas kristali kristal',
+  meyveler: 'meyvesi', sebzeler: 'sebzesi', tatlilar: 'tatlisi tatli', agaclar: 'agac agaci bitkisi', meslekler: 'usta ustasi bey hanim', mobilyalar: 'mobilyasi',
   bayraklar: 'bayrak cumhuriyeti devleti',
   haritalar: 'haritasi harita cumhuriyeti',
   hayvanlar: 'hayvan', irklar: 'cinsi irki kedi kopek', kuslar: 'kusu kus', deniz: 'baligi balik', bocekler: 'bocegi bocek',

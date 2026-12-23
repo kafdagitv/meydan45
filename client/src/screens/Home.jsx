@@ -101,7 +101,7 @@ export default function Home({ game }) {
           <h2 className="font-display text-4xl font-extrabold">Nasıl oynanır</h2>
           <ul className="mt-4 space-y-3 text-lg leading-snug">
             <li><b className="text-me">Tek konu, iki rakip.</b> İkiniz de aynı konuda yarışırsınız. Odayı kuran konuyu seçer ya da şansa bırakır.</li>
-            <li><b className="text-me">Soru yok, fotoğraf var.</b> Ekrana gelen fotoğrafta ne gördüğünü yaz.</li>
+            <li><b className="text-me">Fotoğrafa bak, cevabı yaz.</b> Matematikte işlemin sonucunu, Edebiyatta eserin yazarını, İngilizcede gördüğünün İngilizcesini yaz.</li>
             <li><b className="text-me">45 saniyen var.</b> Saatin sıra sendeyken işler, doğru cevapta durur ve sıra rakibe geçer.</li>
             <li><b className="text-me">Yanlışın cezası zaman.</b> Doğruyu bulana kadar dilediğin kadar deneyebilirsin.</li>
             <li><b className="text-me">2 pas hakkın var.</b> Pas geçince yeni fotoğraf gelir ama sıra sende kalır.</li>

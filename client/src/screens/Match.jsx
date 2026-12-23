@@ -146,7 +146,7 @@ function Board({ game, times, phaseLeft }) {
             )}
             <input ref={input} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} aria-label="Cevabın"
               className={`field min-w-0 flex-1 ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' && !solo ? 'Rakip cevaplıyor' : ''}
-              autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" enterKeyHint="send" />
+              autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" enterKeyHint="send" inputMode={state.topic.numeric ? 'numeric' : 'text'} />
             <button className={`btn btn-me shrink-0 ${compact ? '!px-4' : ''}`} disabled={!myTurn || !text.trim()} onPointerDown={keepKeyboard}>Cevapla</button>
           </div>
           {!compact && <div className="mt-2 flex items-center justify-between gap-2">

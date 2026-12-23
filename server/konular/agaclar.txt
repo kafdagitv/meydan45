@@ -1,0 +1,31 @@
+@ad Ağaçlar ve Bitkiler
+@soru Bu bitki hangisi?
+@grup Doğa
+@kapak Palmiye
+1 Kaktüs | kaktüsler = Cactus
+1 Palmiye | palmiye ağacı | hindistan cevizi ağacı = File:Starr_031209-0059_Cocos_nucifera.jpg
+2 Sarmaşık = Hedera helix
+2 Çam | sarıçam | çam ağacı = Scots pine
+2 Söğüt | salkım söğüt | söğüt ağacı = Salix babylonica
+2 Selvi | servi | selvi ağacı | servi ağacı = File:Cipresso.JPG
+2 Zeytin ağacı | zeytin = Olive
+2 Çınar | çınar ağacı = Platanus orientalis
+2 Bambu | bambular = Bamboo
+2 Mantar | sinek mantarı | zehirli mantar = Amanita muscaria
+2 Aloe vera | aloe = Aloe vera
+2 Meşe | meşe ağacı = Quercus robur
+2 Yonca | üç yapraklı yonca = Trifolium repens
+2 Isırgan otu | ısırgan = Urtica dioica
+2 Biberiye = Rosemary
+2 Kavak = Populus nigra
+2 Akçaağaç = Acer platanoides
+2 Ladin = Picea abies
+2 Huş | huş ağacı = Betula pendula
+2 Eğrelti otu | eğrelti = Fern
+2 Baobab = Adansonia digitata
+2 Yosun = Moss
+2 Buğday = Wheat
+2 Pamuk = Cotton
+2 Çay | çay bitkisi = Camellia sinensis
+2 Paşa kılıcı = Dracaena trifasciata
+2 Deve tabanı = Monstera deliciosa

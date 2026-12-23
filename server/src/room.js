@@ -295,7 +295,7 @@ export class Room {
       you,
       turn: this.turn,
       totalMs: this.game.timeMs,
-      topic: topic ? { id: topic.id, name: topic.name, prompt: topic.prompt, cover: topic.coverId } : null,
+      topic: topic ? { id: topic.id, name: topic.name, prompt: topic.prompt, cover: topic.coverId, numeric: Boolean(topic.numeric) } : null,
       preload: this.active ? this.upcoming.map((p) => p.id) : [],
       phaseLeftMs: this.phaseEndsAt ? Math.max(0, this.phaseEndsAt - Date.now()) : null,
       players: this.players.map((p, i) => ({

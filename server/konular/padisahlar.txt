@@ -1,0 +1,40 @@
+@ad Padişahlar
+@soru Bu padişah kim?
+@grup Kültür ve Tarih
+@kapak Kanuni Sultan Süleyman
+1 Osman Gazi | osman bey | osman | 1. osman | i. osman | birinci osman | osman 1 = Osman I # 1299–1324: Osmanlı Devleti’nin kurucusu
+1 Orhan Gazi | orhan | orhan bey = Orhan # 1324–1362: Bursa’yı aldı, Osman Gazi’nin oğlu
+2 I. Murad | murad hüdavendigar | hüdavendigar | 1. murat | i. murat | birinci murat | murat 1 | 1. murad | i. murad | birinci murad | murad 1 = Murad I # 1362–1389: Kosova’da şehit düştü
+1 Yıldırım Bayezid | yıldırım | yıldırım beyazıt | 1. bayezid | i. bayezid | birinci bayezid | bayezid 1 | 1. beyazıt | i. beyazıt | birinci beyazıt | beyazıt 1 | 1. beyazid | i. beyazid | birinci beyazid | beyazid 1 | 1. bayezit | i. bayezit | birinci bayezit | bayezit 1 | 1. beyazit | i. beyazit | birinci beyazit | beyazit 1 = Bayezid I # 1389–1402: Ankara Savaşı’nda Timur’a yenildi
+2 Çelebi Mehmed | çelebi mehmet | çelebi | 1. mehmet | i. mehmet | birinci mehmet | mehmet 1 | 1. mehmed | i. mehmed | birinci mehmed | mehmed 1 = Mehmed I # 1413–1421: Fetret Devri’ni bitirdi
+2 II. Murad | 2. murat | ii. murat | ikinci murat | murat 2 | 2. murad | ii. murad | ikinci murad | murad 2 = Murad II # 1421–1451: Fatih’in babası
+1 Fatih Sultan Mehmet | fatih | fatih sultan mehmed | 2. mehmet | ii. mehmet | ikinci mehmet | mehmet 2 | 2. mehmed | ii. mehmed | ikinci mehmed | mehmed 2 = Mehmed II # 1451–1481: İstanbul’u fethetti
+2 II. Bayezid | 2. bayezid | ii. bayezid | ikinci bayezid | bayezid 2 | 2. beyazıt | ii. beyazıt | ikinci beyazıt | beyazıt 2 | 2. beyazid | ii. beyazid | ikinci beyazid | beyazid 2 | 2. bayezit | ii. bayezit | ikinci bayezit | bayezit 2 | 2. beyazit | ii. beyazit | ikinci beyazit | beyazit 2 = Bayezid II # 1481–1512: Fatih’in oğlu, Yavuz’un babası
+1 Yavuz Sultan Selim | yavuz | yavuz selim | 1. selim | i. selim | birinci selim | selim 1 = Selim I # 1512–1520: Mısır’ı aldı
+1 Kanuni Sultan Süleyman | kanuni | muhteşem süleyman | süleyman | sultan süleyman | 1. süleyman | i. süleyman | birinci süleyman | süleyman 1 = Suleiman the Magnificent # 1520–1566: Tahtta en uzun kalan padişah
+2 II. Selim | sarı selim | 2. selim | ii. selim | ikinci selim | selim 2 = Selim II # 1566–1574: Kanuni ile Hürrem’in oğlu
+2 III. Murad | 3. murat | iii. murat | üçüncü murat | murat 3 | 3. murad | iii. murad | üçüncü murad | murad 3 = Murad III # 1574–1595: II. Selim’in oğlu
+2 III. Mehmed | 3. mehmet | iii. mehmet | üçüncü mehmet | mehmet 3 | 3. mehmed | iii. mehmed | üçüncü mehmed | mehmed 3 = Mehmed III # 1595–1603: Haçova Savaşı’nın padişahı
+1 I. Ahmed | sultan ahmet | sultan ahmed | 1. ahmet | i. ahmet | birinci ahmet | ahmet 1 | 1. ahmed | i. ahmed | birinci ahmed | ahmed 1 = Ahmed I # 1603–1617: Mavi Cami’yi yaptırdı
+2 I. Mustafa | 1. mustafa | i. mustafa | birinci mustafa | mustafa 1 = Mustafa I # 1617–1618: I. Ahmed’in kardeşi
+1 Genç Osman | 2. osman | ii. osman | ikinci osman | osman 2 = Osman II # 1618–1622: Yeniçeriler tarafından tahttan indirildi
+1 IV. Murad | 4. murat | iv. murat | dördüncü murat | murat 4 | 4. murad | iv. murad | dördüncü murad | murad 4 = Murad IV # 1623–1640: Bağdat’ı geri aldı, Kösem Sultan’ın oğlu
+2 Sultan İbrahim | ibrahim | deli ibrahim | 1. ibrahim | i. ibrahim | birinci ibrahim = Ibrahim of the Ottoman Empire # 1640–1648: IV. Murad’ın kardeşi
+2 IV. Mehmed | avcı mehmet | avcı mehmed | 4. mehmet | iv. mehmet | dördüncü mehmet | mehmet 4 | 4. mehmed | iv. mehmed | dördüncü mehmed | mehmed 4 = Mehmed IV # 1648–1687: Lakabı Avcı, II. Viyana Kuşatması
+3 II. Süleyman | 2. süleyman | ii. süleyman | ikinci süleyman | süleyman 2 = Suleiman II # 1687–1691: IV. Mehmed’in kardeşi
+3 II. Ahmed | 2. ahmet | ii. ahmet | ikinci ahmet | ahmet 2 | 2. ahmed | ii. ahmed | ikinci ahmed | ahmed 2 = Ahmed II # 1691–1695: II. Süleyman’ın kardeşi
+3 II. Mustafa | 2. mustafa | ii. mustafa | ikinci mustafa | mustafa 2 = Mustafa II # 1695–1703: Karlofça Antlaşması
+2 III. Ahmed | 3. ahmet | iii. ahmet | üçüncü ahmet | ahmet 3 | 3. ahmed | iii. ahmed | üçüncü ahmed | ahmed 3 = Ahmed III # 1703–1730: Lale Devri padişahı
+3 I. Mahmud | 1. mahmut | i. mahmut | birinci mahmut | mahmut 1 | 1. mahmud | i. mahmud | birinci mahmud | mahmud 1 = Mahmud I # 1730–1754: Patrona Halil İsyanı’yla tahta çıktı
+3 III. Osman | 3. osman | iii. osman | üçüncü osman | osman 3 = Osman III # 1754–1757: Nuruosmaniye Camii onun döneminde bitti
+3 III. Mustafa | 3. mustafa | iii. mustafa | üçüncü mustafa | mustafa 3 = Mustafa III # 1757–1774: III. Selim’in babası
+2 I. Abdülhamid | 1. abdülhamid | i. abdülhamid | birinci abdülhamid | abdülhamid 1 | 1. abdülhamit | i. abdülhamit | birinci abdülhamit | abdülhamit 1 = Abdul Hamid I # 1774–1789: Küçük Kaynarca Antlaşması
+2 III. Selim | 3. selim | iii. selim | üçüncü selim | selim 3 = Selim III # 1789–1807: Nizam-ı Cedid ordusunu kurdu
+3 IV. Mustafa | 4. mustafa | iv. mustafa | dördüncü mustafa | mustafa 4 = Mustafa IV # 1807–1808: III. Selim’den sonra tahta çıktı
+1 II. Mahmud | 2. mahmut | ii. mahmut | ikinci mahmut | mahmut 2 | 2. mahmud | ii. mahmud | ikinci mahmud | mahmud 2 = Mahmud II # 1808–1839: Yeniçeri Ocağı’nı kaldırdı
+1 Abdülmecid | abdülmecit | sultan abdülmecid | 1. abdülmecid | i. abdülmecid | birinci abdülmecid | 1. abdülmecit = Abdülmecid I # 1839–1861: Tanzimat Fermanı, Dolmabahçe Sarayı
+1 Abdülaziz | sultan abdülaziz | abdulaziz = Abdülaziz # 1861–1876: Avrupa gezisine çıkan ilk padişah
+2 V. Murad | 5. murat | v. murat | beşinci murat | murat 5 | 5. murad | v. murad | beşinci murad | murad 5 = Murad V # 1876: Tahtta yalnızca 93 gün kaldı
+1 II. Abdülhamid | abdülhamid | abdülhamit | sultan abdülhamid | sultan abdülhamit | ulu hakan | 2. abdülhamid | ii. abdülhamid | ikinci abdülhamid | abdülhamid 2 | 2. abdülhamit | ii. abdülhamit | ikinci abdülhamit | abdülhamit 2 = Abdul Hamid II # 1876–1909: Yıldız Sarayı’nda 33 yıl hüküm sürdü
+1 V. Mehmed Reşad | mehmed reşad | mehmet reşat | reşat | sultan reşat | reşad | sultan reşad | mehmet reşad | 5. mehmet | v. mehmet | beşinci mehmet | mehmet 5 | 5. mehmed | v. mehmed | beşinci mehmed | mehmed 5 = Mehmed V # 1909–1918: Çanakkale Savaşı’nda padişahtı
+1 Vahdettin | vahdeddin | vahideddin | sultan vahdettin | mehmed vahdettin | mehmet vahdettin | 6. mehmet | vi. mehmet | altıncı mehmet | mehmet 6 | 6. mehmed | vi. mehmed | altıncı mehmed | mehmed 6 = Mehmed VI # 1918–1922: Son padişah

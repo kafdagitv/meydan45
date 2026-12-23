@@ -12,6 +12,14 @@ const slug = (s) => normalize(s).replace(/ /g, '-');
 const idOf = (...parts) => createHash('sha1').update(parts.join('|')).digest('hex').slice(0, 12);
 const split = (s, sep) => s.split(sep).map((x) => x.trim()).filter(Boolean);
 
+/** Kaynak: "islem:7 × 8" ve "kitap:Kar" kart olarak çizilir, diğerleri Wikipedia maddesidir ("Madde # alt yazı"). */
+function source(text) {
+  const card = text.match(/^(islem|kitap):(.+)$/);
+  if (card) return { card: { kind: card[1], text: card[2].trim() } };
+  const [wiki, caption] = split(text, ' # ');
+  return caption ? { wiki, caption } : { wiki };
+}
+
 export function readTopics(root = ROOT) {
   const topics = [];
   const items = []; // { id, topicId, difficulty, answer, accepts, wiki? , path? }
@@ -27,13 +35,14 @@ export function readTopics(root = ROOT) {
       if (line.startsWith('@ad ')) return void (topic.name = line.slice(4).trim());
       if (line.startsWith('@soru ')) return void (topic.prompt = line.slice(6).trim());
       if (line.startsWith('@grup ')) return void (topic.group = line.slice(6).trim());
+      if (line === '@klavye sayi') return void (topic.numeric = true);
       if (line.startsWith('@kapak ')) return void (topic.cover = line.slice(7).trim());
       const m = line.match(/^([123]) (.+?) = (.+)$/);
       if (!m) return errors.push(`${file}:${i + 1}: satır anlaşılamadı: ${line}`);
       const [answer, ...accepts] = split(m[2], '|');
       if (seen.has(m[3])) return errors.push(`${file}:${i + 1}: aynı fotoğraf iki kez: ${m[3]}`);
       seen.add(m[3]);
-      items.push({ id: idOf(topic.id, m[3], ...(CROP[topic.id] ?? [])), topicId: topic.id, difficulty: Number(m[1]), answer, accepts, wiki: m[3] });
+      items.push({ id: idOf(topic.id, m[3], ...(CROP[topic.id] ?? [])), topicId: topic.id, difficulty: Number(m[1]), answer, accepts, ...source(m[3]) });
     });
   }
 

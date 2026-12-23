@@ -1,0 +1,46 @@
+@ad Mobilyalar
+@soru Bu mobilya ne?
+@grup Günlük Hayat
+@kapak Koltuk
+1 Sandalye = Chair
+1 Masa = Table (furniture)
+1 Yatak = Bed
+1 Ayna = Mirror
+2 Sallanan sandalye | sandalye = Rocking chair
+2 Beşik = Bassinet
+2 Avize = Chandelier
+1 Koltuk | tekli koltuk = Club chair
+1 Kanepe | koltuk | çekyat | divan = Couch
+1 Dolap | gardırop | elbise dolabı | giysi dolabı = Wardrobe
+1 Kitaplık | kütüphane | kitap rafı | raf = Bookcase
+1 Sehpa | orta sehpa | kahve sehpası = Coffee table
+1 Ranza = Bunk bed
+1 Halı = Carpet
+2 Komodin = Nightstand
+2 Şifonyer | çekmece | çekmeceli dolap | komodin = Chest of drawers
+2 Çalışma masası | masa = Desk
+2 Ofis koltuğu | ofis sandalyesi | tekerlekli koltuk | bilgisayar sandalyesi | sandalye = Office chair
+2 Tabure = Stool
+2 Bar taburesi | tabure | bar sandalyesi = Bar stool
+2 Bank | oturma bankı = Bench (furniture)
+2 Mama sandalyesi | bebek sandalyesi = High chair
+2 Sandık | çeyiz sandığı = Chest (furniture)
+2 Vitrin | camlı dolap | büfe = Display cabinet
+2 Puf = File:Pouf.jpg
+2 Lamba | abajur | masa lambası = Light fixture
+2 Yemek masası | masa | mutfak masası = File:Table_and_chairs.jpg
+2 Tuvalet masası | makyaj masası | makyaj aynası = Lowboy
+2 Askılık | portmanto | elbise askılığı = Coat rack
+2 Şezlong = Chaise longue
+2 Armut koltuk | puf | fasulye koltuk = Bean bag chair
+2 Perde = Curtain
+2 Salıncak koltuk | salıncak = Porch swing
+2 Katlanır sandalye | sandalye = Folding chair
+2 Büfe | konsol = Sideboard
+2 Paravan = Folding screen
+2 Ayakkabılık = File:Shoe_rack.jpg
+2 Yatak başlığı | karyola | yatak = Bed frame
+2 Çocuk yatağı | beşik | bebek yatağı | park yatak = Infant bed
+2 Berjer | koltuk = Wing chair
+2 Futon | yer yatağı = Futon
+2 Taht = Throne

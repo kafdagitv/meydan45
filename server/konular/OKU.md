@@ -23,3 +23,9 @@ Klasör adı konu, dosya adı cevap olur: `fotograflar/Türk Filmleri/Vizontele.
 - Aynı cevaptan ikinci fotoğraf: `Vizontele (2).jpg`
 - Bir konu en az 10 fotoğrafı olunca oyunda görünür.
 - Yalnızca kullanma hakkın olan fotoğrafları ekle.
+
+## Kart soruları ve ipuçları
+
+- `1 56 = islem:7 × 8` işlem kartı, `1 Orhan Pamuk = kitap:Kar` kitap kartı çizer.
+- `1 Orhan Gazi = Orhan # 1324–1362: ipucu` fotoğrafın altına yazı koyar.
+- `@klavye sayi` telefonda sayı klavyesini açar.
