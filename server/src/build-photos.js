@@ -115,7 +115,7 @@ async function worker() {
       if (item.path) input = readFileSync(item.path);
       else if (item.card) {
         input = drawCard(item.card);
-        if (item.card.kind === 'cizim') credit = { author: 'Twemoji', license: 'CC BY 4.0', page: 'https://github.com/jdecked/twemoji' };
+        if (item.card.kind === 'cizim' && !item.card.text.startsWith('ozel-')) credit = { author: 'Twemoji', license: 'CC BY 4.0', page: 'https://github.com/jdecked/twemoji' };
       }
       else if (FAKE) {
         const hue = parseInt(item.id.slice(0, 4), 16) % 360;

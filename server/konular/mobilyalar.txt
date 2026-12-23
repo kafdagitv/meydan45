@@ -31,10 +31,9 @@
 2 Paravan = Folding screen
 2 Çocuk yatağı | beşik | bebek yatağı | park yatak = Infant bed
 2 Berjer | koltuk = Wing chair
-1 Dolap | gardırop | elbise dolabı | giysi dolabı = Armoire
+1 Dolap | gardırop | elbise dolabı | giysi dolabı = cizim:ozel-dolap
 2 Puf | tabure | ayak taburesi = Ottoman (furniture)
 2 Tabure | ayak taburesi = Footstool
-2 Dosya dolabı | evrak dolabı | çekmece | çelik dolap = Filing cabinet
 2 Çekmece = Drawer (furniture)
 2 Yatar koltuk | dinlenme koltuğu | koltuk | tekli koltuk = Recliner
 2 Plaj sandalyesi | şezlong | sandalye = Deckchair
@@ -44,6 +43,3 @@
 2 Cibinlikli yatak | yatak | karyola = Four-poster bed
 2 Bahçe mobilyası | bahçe masası | bahçe takımı = Garden furniture
 2 İkili koltuk | kanepe | koltuk = Loveseat
-2 Televizyon sehpası | tv ünitesi | televizyon ünitesi = Entertainment center
-2 Lambader | ayaklı lamba | lamba | abajur = Torchère
-2 Merdiven tabure | basamaklı tabure | merdiven | tabure = Step stool

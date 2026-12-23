@@ -87,7 +87,6 @@
 1 sugar = Sugar
 2 butter = Butter
 1 teapot = Teapot
-1 rice = Rice
 1 tie | necktie = Necktie
 1 t-shirt | tshirt | shirt = T-shirt
 1 shirt = Dress shirt
