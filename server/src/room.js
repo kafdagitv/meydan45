@@ -7,8 +7,8 @@ import { isCorrect } from './answers.js';
  * Aşamalar: lobby → countdown → playing ⇄ reveal → over   (kopmada: paused → countdown)
  */
 export class Room {
-  constructor({ code, mode, bank, game, onChange, onFx, onOver }) {
-    Object.assign(this, { code, mode, bank, game, onChange, onFx, onOver });
+  constructor({ code, mode, bank, game, history, onChange, onFx, onOver }) {
+    Object.assign(this, { code, mode, bank, game, history, onChange, onFx, onOver });
     this.players = [];
     this.phase = 'lobby';
     this.turn = 0;
@@ -100,12 +100,19 @@ export class Room {
     this.turn = this.starter;
     this.result = null;
     this.question = null;
-    this.topicId = this.topicChoice ?? this.bank.randomTopic(this.pastTopics);
+    this.topicId = this.topicChoice ?? this.bank.randomTopic([...this.pastTopics, ...this.recentTopics()]);
     this.pastTopics = [...this.pastTopics, this.topicId].slice(-6);
     this.upcoming = [];
     this.fillUpcoming();
     this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
     this.enter('countdown', this.solo ? this.game.resumeMs : this.game.introMs, () => this.beginTurn(true));
+  }
+
+  /** Oyuncuların son oynadığı konular; rastgele seçimde atlanır. */
+  recentTopics() {
+    const seenAt = this.history.lookup(this.players.map((p) => p.token));
+    return [...this.bank.byTopic].map(([id, list]) => [id, Math.min(...list.map((p) => seenAt(p.id)))])
+      .filter(([, ago]) => ago < Infinity).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([id]) => id);
   }
 
   requestRematch(i) {
@@ -130,9 +137,11 @@ export class Room {
   }
 
   fillUpcoming() {
+    if (this.upcoming.length >= 3) return;
+    const seenAt = this.history.lookup(this.players.map((p) => p.token));
     while (this.upcoming.length < 3) {
       const round = this.players.reduce((n, p) => n + p.correct, 0) + this.upcoming.length;
-      const photo = this.bank.next(this.topicId, this.used, round, [...this.upcoming, this.question]);
+      const photo = this.bank.next(this.topicId, this.used, round, [...this.upcoming, this.question], seenAt);
       this.used.add(photo.id);
       this.upcoming.push(photo);
     }
@@ -141,6 +150,7 @@ export class Room {
   drawQuestion() {
     this.fillUpcoming();
     this.question = this.upcoming.shift();
+    this.players.forEach((p) => this.history.add(p.token, this.question.id));
     this.fillUpcoming();
   }
 

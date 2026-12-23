@@ -23,7 +23,7 @@ after(() => server.kill());
 class Player {
   constructor(name, token = randomBytes(16).toString('hex')) { Object.assign(this, { name, token, fx: [], state: null }); }
   async connect() {
-    this.s = io(`http://localhost:${PORT}`, { auth: { token: this.token }, forceNew: true, transports: ['websocket'], reconnection: false });
+    this.s = io(`http://localhost:${PORT}`, { auth: { token: this.token, seen: this.seen ?? '' }, forceNew: true, transports: ['websocket'], reconnection: false });
     this.s.on('state', (s) => (this.state = s));
     this.s.on('fx', (f) => this.fx.push(f));
     await new Promise((r) => this.s.once('welcome', r));
@@ -177,6 +177,34 @@ test('tek başına antrenman: sıra hep bende, süre bitince skor', async () => 
   assert.equal(back.state.topic.id, 'bayraklar');
   await back.do('room:leave');
   assert.equal((await back.do('game:pass', { questionId: 'x' })).ok, false);
+});
+
+test('üst üste oyunlarda aynı fotoğraflar gelmez, sunucu unutsa da tarayıcı hatırlatır', async () => {
+  const p = await new Player('').connect();
+  const seen = [];
+  const total = manifest.photos.filter((q) => q.topicId === 'bayraklar').length;
+  const play = async (player, n) => {
+    await player.do('solo:start', { topicId: 'bayraklar' });
+    for (let i = 0; i < n; i++) {
+      const prev = seen.at(-1);
+      await player.until((s) => s.phase === 'playing' && s.question.id !== prev);
+      seen.push(player.state.question.id);
+      await player.solve();
+    }
+    await player.do('room:leave');
+    player.state = null;
+    await wait(700); // hız sınırına takılmamak için
+  };
+  for (let g = 0; g < 6; g++) await play(p, 8);
+  assert.equal(new Set(seen).size, 48, 'altı oyunda 48 farklı bayrak');
+  const levels = new Set(seen.map((id) => manifest.photos.find((q) => q.id === id).difficulty));
+  assert.equal(levels.size, 3);
+  const other = new Player('');
+  other.seen = seen.map((id) => id.slice(0, 6)).join('');
+  await other.connect();
+  await play(other, 8);
+  assert.equal(new Set(seen).size, 56);
+  assert.ok(total > 180);
 });
 
 test('rastgele eşleşme', async () => {

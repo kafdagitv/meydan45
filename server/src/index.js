@@ -7,6 +7,7 @@ import express from 'express';
 import { Server } from 'socket.io';
 import { config } from './config.js';
 import { Database } from './db.js';
+import { History } from './history.js';
 import { PhotoBank } from './photo-bank.js';
 import { Room } from './room.js';
 
@@ -80,7 +81,9 @@ app.get('/kaynaklar', (_req, res) =>
 // Fotoğrafları gözle denetlemek için; yalnızca GALLERY_KEY tanımlıysa açılır.
 app.get('/galeri/:topic', (req, res) => {
   if (!process.env.GALLERY_KEY || req.query.k !== process.env.GALLERY_KEY) return res.sendStatus(404);
-  res.send(page(esc(req.params.topic), `<div class="g" aria-hidden="true">${(bank.byTopic.get(req.params.topic) ?? []).map((p) => `<figure><img src="/photo/${p.id}.webp"><figcaption>${esc(p.answer)}</figcaption></figure>`).join('')}</div>`));
+const last = Number(req.query.son) || Infinity; // ?son=20: konu dosyasının son 20 satırı. Virgülle birden çok konu verilebilir.
+  const photos = req.params.topic.split(',').flatMap((t) => manifest.photos.filter((p) => p.topicId === t).slice(-last));
+  res.send(page('Galeri', `<div class="g">${photos.map((p) => `<figure><img src="/photo/${p.id}.webp"><img style="height:20px" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="20"><text x="2" y="15" font-family="sans-serif" font-size="13" fill="#fff">${esc(p.answer)}</text></svg>`)}"></figure>`).join('')}</div>`));
 });
 // Arayüz ayrı bir statik sitede yayınlanır; aynı sunucudan sunulmak istenirse bu da çalışır.
 const dist = join(here, '..', '..', 'client', 'dist');
@@ -94,7 +97,7 @@ const io = new Server(server, {
   cors: { origin: allowOrigin },
   pingInterval: 10_000,
   pingTimeout: 8_000,
-  maxHttpBufferSize: 10_000,
+  maxHttpBufferSize: 20_000 /* bağlanırken görülen fotoğraf listesi gelir */,
 });
 
 // ---- odalar ----
@@ -105,8 +108,10 @@ let queue = []; // eşleşme bekleyen oyuncu anahtarları
 let closing = false;
 
 const send = (token, event, data) => sockets.get(token)?.emit(event, data);
+const history = new History();
 const deps = {
   bank,
+  history,
   game: config.game,
   onChange: (room) => room.players.forEach((p, i) => !p.left && send(p.token, 'state', room.view(i))),
   onFx: (room, fx) => room.players.forEach((p) => !p.left && send(p.token, 'fx', fx)),
@@ -169,6 +174,7 @@ async function recoverRoom(query) {
 
 setInterval(() => {
   const now = Date.now();
+  history.forget((t) => sockets.has(t) || roomOf.has(t));
   for (const room of rooms.values()) {
     const empty = !room.players.some((p) => p.connected);
     const idle = now - room.touchedAt;
@@ -202,6 +208,7 @@ io.use((socket, next) => {
   const token = socket.handshake.auth?.token;
   if (typeof token !== 'string' || !/^[a-f0-9]{32}$/.test(token)) return next(new Error('bad-token'));
   socket.data.token = token;
+  history.seed(token, socket.handshake.auth.seen);
   next();
 });
 

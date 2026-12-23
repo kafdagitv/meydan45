@@ -58,6 +58,14 @@ function preload(ids = []) {
   while (loaded.size > 12) loaded.delete(loaded.keys().next().value);
 }
 
+// Görülen son fotoğraflar (kimliklerin ilk 6 karakteri, eskiden yeniye). Sunucu bunları tekrar çıkarmaz.
+const seenPhotos = () => store.get('localStorage', 'm45:gorulen') || '';
+function markSeen(id) {
+  const s = id.slice(0, 6);
+  const list = (seenPhotos().match(/.{6}/g) ?? []).filter((x) => x !== s);
+  store.set('localStorage', 'm45:gorulen', [...list, s].slice(-1200).join(''));
+}
+
 export function useGame() {
   const socketRef = useRef(null);
   const [status, setStatus] = useState('connecting'); // connecting | online | replaced
@@ -72,7 +80,7 @@ export function useGame() {
     getToken().then((token) => {
       if (gone) return;
       socket = io(SERVER || undefined, {
-        auth: { token },
+        auth: (send) => send({ token, seen: seenPhotos() }),
         // Önce HTTP ile bağlanır, ağ izin veriyorsa WebSocket'e yükselir. WebSocket'i engelleyen ağlarda da oynanır.
         transports: ['polling', 'websocket'],
         reconnectionDelay: 500,
@@ -87,7 +95,8 @@ export function useGame() {
       });
       socket.on('disconnect', () => setStatus((s) => (s === 'replaced' ? s : 'connecting')));
       socket.on('replaced', () => { setStatus('replaced'); socket.io.opts.reconnection = false; });
-      socket.on('state', (s) => { preload(s.preload); setSearching(false); setState({ ...s, at: performance.now() }); });
+      let lastPhoto = null;
+      socket.on('state', (s) => { preload(s.preload); if (s.question && s.question.id !== lastPhoto) markSeen((lastPhoto = s.question.id)); setSearching(false); setState({ ...s, at: performance.now() }); });
       socket.on('tick', (times) =>
         setState((s) => s && { ...s, at: performance.now(), players: s.players.map((p, i) => ({ ...p, timeMs: times[i] })) }),
       );

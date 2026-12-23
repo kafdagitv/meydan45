@@ -42,10 +42,12 @@ export class PhotoBank {
   }
 
   /**
-   * Kullanılmamış bir fotoğraf seçer; oyun ilerledikçe zorluk artar.
-   * `pending`: sırada bekleyenler. Konu tükenip baştan başlansa da bunlar tekrar seçilmez.
+   * Bir fotoğraf seçer. Oyun ilerledikçe zorluk artar ama her aşamada üç zorluk da çıkabilir.
+   * Oyuncuların daha önce gördükleri, konuda görülmemiş fotoğraf varken büyük oranda atlanır.
+   * `used`: bu odada çıkanlar, `pending`: sırada bekleyenler,
+   * `seenAt`: fotoğraf -> kaç fotoğraf önce görüldü (küçük = yeni görüldü; hiç görülmediyse Infinity).
    */
-  next(topicId, used, round, pending = []) {
+  next(topicId, used, round, pending = [], seenAt = () => Infinity) {
     const list = this.byTopic.get(topicId) ?? [];
     const waiting = new Set(pending.map((p) => p?.id));
     const isFree = (p) => !used.has(p.id) && !waiting.has(p.id);
@@ -54,12 +56,17 @@ export class PhotoBank {
       for (const p of list) used.delete(p.id);
       free = list.filter(isFree);
     }
+    const share = round < 4 ? [0.55, 0.38, 0.07] : round < 10 ? [0.3, 0.5, 0.2] : [0.1, 0.45, 0.45];
     const r = Math.random();
-    const target = round < 6 ? (r < 0.8 ? 1 : 2) : round < 14 ? (r < 0.3 ? 1 : r < 0.9 ? 2 : 3) : r < 0.6 ? 2 : 3;
-    for (const d of [target, 2, 1, 3]) {
-      const c = free.filter((p) => p.difficulty === d);
+    const target = r < share[0] ? 1 : r < share[0] + share[1] ? 2 : 3;
+    const unseen = (l) => l.filter((p) => seenAt(p.id) === Infinity);
+    const near = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] }[target];
+    for (const d of near) {
+      const c = unseen(free.filter((p) => p.difficulty === d));
       if (c.length) return pick(c);
     }
-    return pick(free);
+    // Konudaki her şey görülmüş: en uzun süredir görülmeyen üçte birden seç.
+    const old = [...free].sort((x, y) => seenAt(y.id) - seenAt(x.id));
+    return pick(old.slice(0, Math.max(1, Math.ceil(old.length / 3))));
   }
 }
