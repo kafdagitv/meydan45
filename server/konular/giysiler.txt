@@ -29,7 +29,6 @@
 1 Cüzdan = Wallet
 2 Kimono = Kimono
 2 Yelek = Waistcoat
-2 Smokin | takım elbise = Tuxedo
 2 Deri ceket | ceket = Leather jacket
 2 Takunya | nalın = Clog
 2 Sandalet = Sandal
@@ -46,15 +45,8 @@
 2 Taç = Crown
 2 Çizme | lastik çizme | yağmur botu = Wellington boot
 2 Ayakkabı bağcığı | bağcık = Shoelaces
-2 Kilt | iskoç eteği | etek = Kilt
 2 Türban | sarık = Turban
 2 Yağmurluk = Raincoat
-3 Panço | ponço = Poncho
-3 Sari = Sari
-3 Mokasen | loafer = Moccasin
-3 Tek gözlük | monokl = Monocle
-3 Melon şapka | şapka = Bowler hat
-3 Sombrero | meksika şapkası | şapka = Sombrero
-3 Espadril = Espadrille
-3 Ressam şapkası | bere | fransız beresi = Beret
-3 Köstekli saat | cep saati | saat = Pocket watch
+2 Sombrero | meksika şapkası | şapka = Sombrero
+2 Ressam şapkası | bere | fransız beresi = Beret
+2 Köstekli saat | cep saati | saat = Pocket watch

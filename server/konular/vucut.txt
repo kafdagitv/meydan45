@@ -17,7 +17,7 @@
 1 Parmak izi = Fingerprint
 1 Mide = Stomach
 1 Böbrek | böbrekler = Kidney
-3 Karaciğer | ciğer = Liver
+2 Karaciğer | ciğer = Liver
 2 Diz | diz kapağı = Knee
 2 Dirsek = Elbow
 2 Kaş = Eyebrow
@@ -33,11 +33,3 @@
 2 Göbek deliği | göbek = Navel
 2 Kaburga | göğüs kafesi | kaburgalar = Rib cage
 2 Topuk = Heel
-3 Nöron | sinir hücresi = Neuron
-3 Leğen kemiği | kalça kemiği | pelvis = Pelvis
-3 Uyluk kemiği | femur | kemik = Femur
-3 Pankreas = Pancreas
-3 Dalak = Spleen
-3 Tiroit | tiroid | tiroit bezi = Thyroid
-3 Kürek kemiği = Scapula
-3 Akyuvar | beyaz kan hücresi | lökosit = White blood cell

@@ -56,7 +56,7 @@ export class PhotoBank {
       for (const p of list) used.delete(p.id);
       free = list.filter(isFree);
     }
-    const share = round < 4 ? [0.55, 0.38, 0.07] : round < 10 ? [0.3, 0.5, 0.2] : [0.1, 0.45, 0.45];
+    const share = round < 4 ? [0.65, 0.33, 0.02] : round < 10 ? [0.45, 0.5, 0.05] : [0.3, 0.6, 0.1];
     const r = Math.random();
     const target = r < share[0] ? 1 : r < share[0] + share[1] ? 2 : 3;
     const unseen = (l) => l.filter((p) => seenAt(p.id) === Infinity);
