@@ -147,6 +147,38 @@ test('dönmeyen oyuncu kaybeder, ayrılan hemen kaybeder', async () => {
   assert.deepEqual([y.cur.state.result.winner, y.cur.state.result.reason], [y.cur.state.you, 'quit']);
 });
 
+test('tek başına antrenman: sıra hep bende, süre bitince skor', async () => {
+  const p = await new Player('').connect();
+  assert.ok((await p.do('solo:start', { topicId: 'bayraklar' })).ok);
+  await p.until((s) => s.phase === 'playing');
+  const { code } = p.state;
+  assert.equal(p.state.players.length, 1);
+  assert.equal(topicOf.get(p.state.question.id), 'bayraklar');
+  const c = await new Player('Can').connect();
+  assert.equal((await c.do('room:join', { code })).ok, false, 'antrenmana başkası giremez');
+  for (let i = 1; i <= 3; i++) {
+    const q = p.state.question.id;
+    assert.equal((await p.solve()).correct, true);
+    await p.until((s) => s.phase === 'playing' && s.question.id !== q && s.turn === 0);
+    assert.equal(p.state.players[0].correct, i);
+  }
+  await p.do('game:pass', { questionId: p.state.question.id }); await wait(20);
+  assert.equal(p.state.players[0].passes, 1);
+  const photo = p.state.question.id;
+  p.s.disconnect(); await wait(200);
+  const back = await new Player('', p.token).connect();
+  await back.until((s) => s.phase === 'playing');
+  assert.equal(back.state.question.id, photo, 'yenileyince aynı fotoğraf');
+  await back.until((s) => s.phase === 'over', 5000);
+  assert.deepEqual([back.state.result.winner, back.state.result.reason, back.state.players[0].correct], [null, 'time', 3]);
+  await back.do('room:rematch');
+  await back.until((s) => s.phase === 'playing');
+  assert.equal(back.state.players[0].correct, 0);
+  assert.equal(back.state.topic.id, 'bayraklar');
+  await back.do('room:leave');
+  assert.equal((await back.do('game:pass', { questionId: 'x' })).ok, false);
+});
+
 test('rastgele eşleşme', async () => {
   const [a, b] = [await new Player('Ece').connect(), await new Player('Ali').connect()];
   assert.equal((await a.do('queue:join')).waiting, true);

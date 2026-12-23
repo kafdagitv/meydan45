@@ -114,7 +114,10 @@ export function useGame() {
     }
   }, []);
 
-  const leave = useCallback(() => {
+  // Ana sayfa hangi bölümle açılsın: null | 'solo'
+  const homeMode = useRef(null);
+  const leave = useCallback((next) => {
+    homeMode.current = next === 'solo' ? 'solo' : null;
     socketRef.current?.emit('room:leave', {});
     setState(null);
     setFx(null);
@@ -127,7 +130,7 @@ export function useGame() {
   }, [request]);
   const stopSearch = useCallback(() => { socketRef.current?.emit('queue:leave', {}); setSearching(false); }, []);
 
-  return { status, state, searching, fx, error, setError, request, leave, search, stopSearch };
+  return { status, state, searching, fx, error, setError, request, leave, homeMode, search, stopSearch };
 }
 
 /** Sunucudan gelen son süreyi ekranda akıcı biçimde işletir. Karar her zaman sunucunundur. */

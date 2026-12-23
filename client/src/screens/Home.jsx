@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { SERVER } from '../connection.js';
-import { ErrorLine, Lamps, Logo, MuteButton } from '../ui.jsx';
+import { best } from '../record.js';
+import { ErrorLine, Lamps, Logo, MuteButton, TopicPicker } from '../ui.jsx';
 
 const saved = () => { try { return localStorage.getItem('m45:name') || ''; } catch { return ''; } };
 const inviteCode = () => (new URLSearchParams(location.search).get('oda') || '').toUpperCase().slice(0, 5);
 
 export default function Home({ game }) {
   const [name, setName] = useState(saved);
-  const [mode, setMode] = useState(inviteCode() ? 'join' : null); // null | friend | join
+  const [mode, setMode] = useState(inviteCode() ? 'join' : game.homeMode.current); // null | friend | join | solo
   const [code, setCode] = useState(inviteCode);
   const [info, setInfo] = useState(null);
   const [slow, setSlow] = useState(false);
@@ -38,7 +39,8 @@ export default function Home({ game }) {
   const join = go((n) => game.request('room:join', { name: n, code }));
   const search = go((n) => game.search(n));
 
-  if (game.searching) return <Searching game={game} />;
+  if (game.searching) return <Searching game={game} onSolo={() => { game.stopSearch(); setMode('solo'); }} />;
+  if (mode === 'solo') return <Solo game={game} topics={info?.topics ?? []} name={name.trim()} slow={slow} onBack={() => { game.homeMode.current = null; game.setError(''); setMode(null); }} />;
 
   return (
     <main className="mx-auto max-w-5xl px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-16">
@@ -63,6 +65,7 @@ export default function Home({ game }) {
             <>
               <button className="btn btn-me w-full" disabled={!online} onClick={() => setMode('friend')}>Arkadaşınla oyna</button>
               <button className="btn btn-line w-full" disabled={!online} onClick={search}>Rastgele rakip bul</button>
+              <button className="btn btn-line w-full" onClick={() => { game.setError(''); setMode('solo'); }}>Tek başına antrenman</button>
             </>
           )}
           {mode === 'friend' && (
@@ -119,7 +122,33 @@ export default function Home({ game }) {
   );
 }
 
-function Searching({ game }) {
+function Solo({ game, topics, name, slow, onBack }) {
+  const online = game.status === 'online';
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const start = async (topicId) => {
+    setBusy(true);
+    const res = await game.request('solo:start', { name, topicId });
+    if (!res.ok) setBusy(false);
+  };
+  return (
+    <main className="mx-auto max-w-2xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-16">
+      <div className="flex items-center justify-between">
+        <Logo small />
+        <button className="min-h-11 px-3 text-mute hover:text-ink" onClick={onBack}>Geri</button>
+      </div>
+      <h1 className="mt-8 font-display text-5xl font-black leading-none">Antrenman</h1>
+      <p className="mt-3 text-lg leading-snug text-mute">45 saniyede kaç fotoğraf bilebilirsin? 2 pas hakkın var. Konuya dokununca oyun başlar.</p>
+      <ErrorLine>{game.error}</ErrorLine>
+      {topics.length > 0
+        ? <TopicPicker topics={topics} onPick={start} note={best} disabled={!online || busy} />
+        : <p role="status" className="mt-5 text-mute">{slow && !online ? 'Sunucu uyanıyor. Bu bir dakikayı bulabilir, sayfayı kapatma.' : 'Konular yükleniyor…'}</p>}
+      {topics.some((t) => best(t.id)) && <p className="mt-4 text-mute">Sarı sayılar o konudaki rekorun.</p>}
+    </main>
+  );
+}
+
+function Searching({ game, onSolo }) {
   const [sec, setSec] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setSec((s) => s + 1), 1000);
@@ -133,6 +162,7 @@ function Searching({ game }) {
         {sec < 20 ? 'Biri meydana çıktığı anda oyun başlar.' : 'Şu an bekleyen kimse yok. Beklemeye devam edebilir ya da oda açıp bir arkadaşını çağırabilirsin.'}
       </p>
       <button className="btn btn-line" onClick={game.stopSearch}>Aramayı bırak</button>
+      {sec >= 20 && <button className="btn btn-line" onClick={onSolo}>Tek başına antrenman yap</button>}
     </main>
   );
 }

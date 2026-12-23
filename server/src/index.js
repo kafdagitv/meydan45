@@ -111,6 +111,7 @@ const deps = {
   onChange: (room) => room.players.forEach((p, i) => !p.left && send(p.token, 'state', room.view(i))),
   onFx: (room, fx) => room.players.forEach((p) => !p.left && send(p.token, 'fx', fx)),
   onOver: (room) => {
+    if (room.solo) return;
     const { winner, reason } = room.result;
     const [w, l] = [room.players[winner], room.players[1 - winner]];
     dbTry((d) =>
@@ -259,6 +260,14 @@ io.on('connection', async (socket) => {
     if (room.full || room.phase !== 'lobby') return { ok: false, error: 'Bu oda dolu.' };
     seat(room, token, enterFresh(name));
     return { ok: true, code: c };
+  });
+
+  on('solo:start', ({ name, topicId }) => {
+    const room = createRoom('solo');
+    seat(room, token, enterFresh(name) ?? enterFresh('Oyuncu'));
+    room.topicChoice = bank.topics.has(topicId) ? topicId : null;
+    room.start();
+    return { ok: true };
   });
 
   on('queue:join', ({ name }) => {

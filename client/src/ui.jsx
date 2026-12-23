@@ -37,3 +37,21 @@ export function MuteButton() {
 export function ErrorLine({ children }) {
   return children ? <p role="alert" className="text-bad font-medium">{children}</p> : null;
 }
+
+/** Konu düğmeleri. `selected` verilmezse seçili durum gösterilmez; `note` düğmenin yanına sayı yazar. */
+export function TopicPicker({ topics, selected, onPick, note, disabled }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Konu seç">
+      {[{ id: null, name: 'Rastgele' }, ...topics].map((t) => {
+        const on = selected === t.id;
+        const extra = t.id && note?.(t.id);
+        return (
+          <button key={t.id ?? '-'} type="button" aria-pressed={selected === undefined ? undefined : on} disabled={disabled} onClick={() => onPick(t.id)}
+            className={`min-h-11 rounded-md border-2 px-3 font-medium disabled:opacity-45 ${on ? 'border-me bg-me text-stage' : 'border-edge hover:border-mute'}`}>
+            {t.name}{extra ? <b className="ml-2 text-me tabular-nums"><span className="sr-only">, rekorun </span>{extra}</b> : null}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

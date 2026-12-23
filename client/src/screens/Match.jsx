@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { photoUrl, useClock } from '../connection.js';
+import { best } from '../record.js';
 import { play } from '../sound.js';
 import { ErrorLine, Lamps, MuteButton } from '../ui.jsx';
 import { useViewport } from '../viewport.js';
@@ -8,7 +9,7 @@ export default function Match({ game }) {
   const { state } = game;
   const { times, phaseLeft } = useClock(state);
   if (state.phase === 'countdown' && !state.players.some((p) => p.correct || p.timeMs < state.totalMs)) {
-    return <Versus state={state} left={phaseLeft} />;
+    return state.mode === 'solo' ? <SoloIntro state={state} left={phaseLeft} /> : <Versus state={state} left={phaseLeft} />;
   }
   return <Board game={game} times={times} phaseLeft={phaseLeft} />;
 }
@@ -17,6 +18,19 @@ function useSecondSound(ms, name, enabled) {
   const sec = Math.ceil((ms ?? 0) / 1000);
   useEffect(() => { if (enabled && sec > 0) play(name); }, [sec, name, enabled]);
   return sec;
+}
+
+function SoloIntro({ state, left }) {
+  const sec = useSecondSound(left, 'count', left <= 3000);
+  const record = best(state.topic?.id);
+  return (
+    <main className="fit flex flex-col items-center justify-center bg-me px-6 text-center text-stage">
+      <p className="text-lg font-medium">Konu</p>
+      <h1 className="font-display text-6xl font-black leading-[0.95] text-balance md:text-8xl">{state.topic?.name}</h1>
+      <p className="mt-5 text-lg font-medium">{record ? `Rekorun ${record} doğru` : 'Bu konuda ilk denemen'}</p>
+      <p className="font-display text-8xl font-black tabular-nums" aria-live="polite">{sec || 1}</p>
+    </main>
+  );
 }
 
 function Versus({ state, left }) {
@@ -41,6 +55,7 @@ function Versus({ state, left }) {
 function Board({ game, times, phaseLeft }) {
   const { state, fx } = game;
   const { you, turn, phase } = state;
+  const solo = state.mode === 'solo';
   const height = useViewport();
   const compact = height < 560;
   const myTurn = turn === you && phase === 'playing';
@@ -84,8 +99,8 @@ function Board({ game, times, phaseLeft }) {
 
   return (
     <main className="fit flex flex-col overflow-hidden pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-2 p-2 sm:gap-4 sm:p-4">
-        {[you, 1 - you].map((i) => (
+      <div className={`mx-auto grid w-full max-w-5xl gap-2 p-2 sm:gap-4 sm:p-4 ${solo ? '' : 'grid-cols-2'}`}>
+        {(solo ? [you] : [you, 1 - you]).map((i) => (
           <Player key={i} player={state.players[i]} mine={i === you} ms={times[i]} active={i === turn && phase !== 'paused'} running={i === turn && phase === 'playing'} compact={compact} />
         ))}
       </div>
@@ -130,7 +145,7 @@ function Board({ game, times, phaseLeft }) {
               </button>
             )}
             <input ref={input} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} aria-label="Cevabın"
-              className={`field min-w-0 flex-1 ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' ? 'Rakip cevaplıyor' : ''}
+              className={`field min-w-0 flex-1 ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' && !solo ? 'Rakip cevaplıyor' : ''}
               autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" enterKeyHint="send" />
             <button className={`btn btn-me shrink-0 ${compact ? '!px-4' : ''}`} disabled={!myTurn || !text.trim()} onPointerDown={keepKeyboard}>Cevapla</button>
           </div>
@@ -140,7 +155,7 @@ function Board({ game, times, phaseLeft }) {
             </button>
             <MuteButton />
             {confirmLeave
-              ? <button type="button" className="min-h-11 rounded-md px-3 text-sm font-semibold text-bad" onClick={game.leave}>Çık ve kaybet</button>
+              ? <button type="button" className="min-h-11 rounded-md px-3 text-sm font-semibold text-bad" onClick={() => game.leave(solo ? 'solo' : null)}>{solo ? 'Antrenmanı bitir' : 'Çık ve kaybet'}</button>
               : <button type="button" className="min-h-11 rounded-md px-3 text-sm font-medium text-mute hover:text-ink" onClick={() => { setConfirmLeave(true); setTimeout(() => setConfirmLeave(false), 4000); }}>Oyundan çık</button>}
           </div>}
         </div>
@@ -182,7 +197,7 @@ function Player({ player, mine, ms, active, running, compact }) {
 }
 
 function Paused({ state, left }) {
-  const away = state.players[1 - state.you];
+  const away = state.players[1 - state.you] ?? { connected: true };
   return (
     <div role="status">
       <p className="font-display text-5xl font-black">Oyun durdu</p>

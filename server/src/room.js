@@ -53,6 +53,15 @@ export class Room {
     return this.players.length === 2;
   }
 
+  /** Tek başına antrenman: aynı kurallar, sıra hep aynı oyuncuda; kazanan yoktur. */
+  get solo() {
+    return this.mode === 'solo';
+  }
+
+  other(i) {
+    return this.solo ? i : 1 - i;
+  }
+
   get active() {
     return ['countdown', 'playing', 'reveal', 'paused'].includes(this.phase);
   }
@@ -80,14 +89,14 @@ export class Room {
     } else {
       p.left = true; // önce işaretle ki ayrılana artık durum gönderilmesin
       p.connected = false;
-      if (this.active) this.finish(1 - i, 'quit');
+      if (this.active) this.finish(this.other(i), 'quit');
     }
     this.changed();
   }
 
   // ---- akış ----
   start() {
-    this.starter = this.starter === null ? Math.round(Math.random()) : 1 - this.starter;
+    this.starter = this.solo ? 0 : this.starter === null ? Math.round(Math.random()) : 1 - this.starter;
     this.turn = this.starter;
     this.result = null;
     this.question = null;
@@ -96,7 +105,7 @@ export class Room {
     this.upcoming = [];
     this.fillUpcoming();
     this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
-    this.enter('countdown', this.game.introMs, () => this.beginTurn(true));
+    this.enter('countdown', this.solo ? this.game.resumeMs : this.game.introMs, () => this.beginTurn(true));
   }
 
   requestRematch(i) {
@@ -122,7 +131,7 @@ export class Room {
 
   fillUpcoming() {
     while (this.upcoming.length < 3) {
-      const round = this.players[0].correct + this.players[1].correct + this.upcoming.length;
+      const round = this.players.reduce((n, p) => n + p.correct, 0) + this.upcoming.length;
       const photo = this.bank.next(this.topicId, this.used, round, [...this.upcoming, this.question]);
       this.used.add(photo.id);
       this.upcoming.push(photo);
@@ -160,7 +169,7 @@ export class Room {
   timeUp() {
     if (this.phase !== 'playing') return;
     this.players[this.turn].timeMs = 0;
-    this.finish(1 - this.turn, 'time');
+    this.finish(this.other(this.turn), 'time');
   }
 
   canAct(i, questionId) {
@@ -182,7 +191,7 @@ export class Room {
     this.players[i].correct += 1;
     this.onFx(this, { type: 'correct', by: i, answer: this.question.answer });
     this.enter('reveal', this.game.revealMs, () => {
-      this.turn = 1 - this.turn;
+      this.turn = this.other(this.turn);
       this.beginTurn(true);
     });
     return { ok: true, correct: true };
@@ -200,7 +209,7 @@ export class Room {
   finish(winner, reason) {
     this.freezeClock();
     const q = this.question;
-    this.result = { winner, reason, photoId: q?.id ?? null, answer: q?.answer ?? null };
+    this.result = { winner: this.solo ? null : winner, reason, photoId: q?.id ?? null, answer: q?.answer ?? null };
     this.enter('over');
     this.onOver(this);
   }
@@ -225,7 +234,7 @@ export class Room {
   pause(i) {
     const wasReveal = this.phase === 'reveal';
     this.freezeClock();
-    if (wasReveal) this.turn = 1 - this.turn;
+    if (wasReveal) this.turn = this.other(this.turn);
     // Aynı fotoğrafla devam edilir; yoksa sayfayı yenilemek bedava pas olurdu.
     if (wasReveal) this.refreshQuestion = true;
     this.phase = 'paused';
@@ -239,7 +248,7 @@ export class Room {
     const loser = away.indexOf(this.phaseEndsAt);
     this.timer = setTimeout(() => {
       this.players[loser].awayMs = 0;
-      this.finish(1 - loser, 'left');
+      this.finish(this.other(loser), 'left');
     }, Math.max(0, this.phaseEndsAt - Date.now()));
   }
 
@@ -325,7 +334,7 @@ export class Room {
     room.question = room.bank.byId.get(data.questionId) ?? null;
     room.players = data.players.map((p) => ({ ...p, connected: false, awaySince: now }));
     if (room.active) {
-      if (data.phase === 'reveal') room.turn = 1 - room.turn;
+      if (data.phase === 'reveal') room.turn = room.other(room.turn);
       room.refreshQuestion = data.phase === 'reveal' || data.refreshQuestion;
       room.phase = 'paused';
       room.players.forEach((p) => (p.awayMs = Math.max(p.awayMs, room.game.restartAwayMs)));
