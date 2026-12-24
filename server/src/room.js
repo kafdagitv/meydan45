@@ -46,7 +46,7 @@ export class Room {
   }
 
   freshScore() {
-    return { timeMs: this.game.timeMs, passes: this.game.passes, correct: 0, awayMs: this.game.awayMs, pauses: 0, awaySince: null };
+    return { timeMs: this.game.timeMs, passes: 0, correct: 0, awayMs: this.game.awayMs, pauses: 0, awaySince: null };
   }
 
   indexOf(token) {
@@ -232,11 +232,14 @@ export class Room {
   }
 
   pass(i, questionId) {
-    if (!this.canAct(i, questionId) || this.players[i].passes < 1) return { ok: false };
-    this.players[i].passes -= 1;
+    if (!this.canAct(i, questionId)) return { ok: false };
+    const p = this.players[i];
+    p.passes += 1;
     this.onFx(this, { type: 'pass', by: i, answer: this.question.answer });
     this.freezeClock();
-    this.beginTurn(true);
+    p.timeMs = Math.max(0, p.timeMs - this.game.passCostMs);
+    if (p.timeMs === 0) this.finish(this.other(i), 'time');
+    else this.beginTurn(true);
     return { ok: true };
   }
 

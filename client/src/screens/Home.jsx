@@ -104,7 +104,7 @@ export default function Home({ game }) {
             <li><b className="text-me">Fotoğrafa bak, cevabı yaz.</b> Matematikte işlemin sonucunu, Edebiyatta eserin yazarını, İngilizcede gördüğünün İngilizcesini yaz.</li>
             <li><b className="text-me">45 saniyen var.</b> Saatin sıra sendeyken işler, doğru cevapta durur ve sıra rakibe geçer.</li>
             <li><b className="text-me">Yanlışın cezası zaman.</b> Doğruyu bulana kadar dilediğin kadar deneyebilirsin.</li>
-            <li><b className="text-me">2 pas hakkın var.</b> Pas geçince yeni fotoğraf gelir ama sıra sende kalır.</li>
+            <li><b className="text-me">Pas sınırsız, bedeli 3 saniye.</b> Pas geçince sürenden 3 saniye düşer, yeni fotoğraf gelir ve sıra sende kalır.</li>
             <li><b className="text-me">Süresi biten kaybeder.</b> Küçük yazım hataları ve Türkçe karakterler sorun olmaz.</li>
           </ul>
         </div>
@@ -138,7 +138,7 @@ function Solo({ game, topics, name, slow, onBack }) {
         <button className="min-h-11 px-3 text-mute hover:text-ink" onClick={onBack}>Geri</button>
       </div>
       <h1 className="mt-8 font-display text-5xl font-black leading-none">Antrenman</h1>
-      <p className="mt-3 text-lg leading-snug text-mute">45 saniyede kaç fotoğraf bilebilirsin? 2 pas hakkın var. Konuya dokununca oyun başlar.</p>
+      <p className="mt-3 text-lg leading-snug text-mute">45 saniyede kaç fotoğraf bilebilirsin? Her pas 3 saniye götürür. Konuya dokununca oyun başlar.</p>
       <ErrorLine>{game.error}</ErrorLine>
       {topics.length > 0
         ? <TopicPicker topics={topics} onPick={start} note={best} disabled={!online || busy} />

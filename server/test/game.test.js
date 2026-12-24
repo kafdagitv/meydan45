@@ -12,7 +12,7 @@ const key = new Map(manifest.photos.map((q) => [q.id, q.answer]));
 const topicOf = new Map(manifest.photos.map((q) => [q.id, q.topicId]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let server;
-const env = { ...process.env, PORT, GAME_TIME_MS: 3000, GAME_INTRO_MS: 150, GAME_REVEAL_MS: 80, GAME_RESUME_MS: 150, GAME_AWAY_MS: 1500 };
+const env = { ...process.env, PORT, GAME_TIME_MS: 3000, GAME_PASS_COST_MS: 300, GAME_INTRO_MS: 150, GAME_REVEAL_MS: 80, GAME_RESUME_MS: 150, GAME_AWAY_MS: 1500 };
 function boot() {
   server = spawn('node', ['src/index.js'], { env, stdio: 'inherit' });
   return (async () => { for (;;) { try { const r = await (await fetch(`http://localhost:${PORT}/healthz`)).json(); if (!env.DATABASE_URL || r.db) return; } catch { /* açılıyor */ } await wait(100); } })();
@@ -86,13 +86,17 @@ test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
   assert.equal(other.state.question.credit, null, 'fotoğrafçı adı ipucu vermez');
   assert.equal((await cur.do('game:answer', { questionId: q1, text: 'kesinlikle yanlış' })).correct, false);
   assert.equal(cur.state.question.id, q1, 'yanlışta soru değişmez');
+  const before = cur.state.players[cur.state.you].timeMs;
   assert.ok((await cur.do('game:pass', { questionId: q1 })).ok);
+  assert.equal((await cur.do('game:pass', { questionId: q1 })).ok, false, 'çift dokunuş iki kez düşürmez');
   await wait(20);
   assert.equal(cur.state.players[cur.state.you].passes, 1);
+  assert.ok(before - cur.state.players[cur.state.you].timeMs >= 300, 'pas süreden düşer');
+  assert.equal(other.state.players[other.state.you].timeMs, 3000, 'rakibin süresi değişmez');
   assert.notEqual(cur.state.question.id, q1);
   assert.equal(cur.state.turn, cur.state.you, 'pastan sonra sıra aynı oyuncuda');
   await cur.do('game:pass', { questionId: cur.state.question.id }); await wait(20);
-  assert.equal((await cur.do('game:pass', { questionId: cur.state.question.id })).ok, false, 'üçüncü pas yok');
+  assert.ok((await cur.do('game:pass', { questionId: cur.state.question.id })).ok, 'pas sınırsız'); await wait(20);
   assert.equal((await cur.solve()).correct, true);
   await other.until((s) => s.phase === 'playing' && s.turn === s.you);
   const frozen = other.state.players[cur.state.you].timeMs;
@@ -106,7 +110,7 @@ test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
   await cur.do('room:rematch'); assert.equal(cur.state.phase, 'over');
   await other.do('room:rematch');
   await cur.until((s) => s.phase === 'playing');
-  assert.equal(cur.state.players[0].passes, 2);
+  assert.equal(cur.state.players[0].passes, 0);
   assert.equal(cur.state.players[cur.state.you].timeMs > 2500, true);
 });
 
@@ -264,4 +268,11 @@ test('pes eden sıra kimde olursa olsun kaybeder, odada yeniden oynanabilir; ant
   await cur.do('room:rematch'); await other.do('room:rematch'); await cur.until((s) => s.phase === 'playing');
   const p = await new Player('Tek').connect(); await p.do('solo:start', { topicId: 'kuslar' });
   assert.equal((await p.do('game:resign')).ok, false);
+});
+
+test('süresi yetmeyen pas geçince kaybeder', async () => {
+  const { cur, other } = await started();
+  for (let i = 0; i < 12 && cur.state.phase === 'playing'; i++) { await cur.do('game:pass', { questionId: cur.state.question.id }); await wait(15); }
+  assert.deepEqual([cur.state.phase, cur.state.result.winner, cur.state.result.reason], ['over', other.state.you, 'time']);
+  assert.equal(cur.state.players[cur.state.you].timeMs, 0);
 });

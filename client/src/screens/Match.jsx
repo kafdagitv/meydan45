@@ -74,7 +74,7 @@ function Board({ game, times, phaseLeft }) {
     if (!fx) return;
     if (fx.type === 'wrong') setMisses((m) => [...m, fx.text].slice(-3));
     // Pas yazısı 2 saniye durur; bu arada cevap verilirse hemen kalkar.
-    setNotice(fx.type === 'pass' ? { text: `${fx.by === you ? 'Pas geçtin' : 'Rakip pas geçti'}. Cevap: ${fx.answer}` } : null);
+    setNotice(fx.type === 'pass' ? { text: `${fx.by === you ? 'Pas: −3 sn' : 'Rakip pas geçti: −3 sn'}. Cevap: ${fx.answer}` } : null);
   }, [fx, you]);
   useEffect(() => {
     if (!notice) return;
@@ -157,8 +157,8 @@ function Board({ game, times, phaseLeft }) {
           <ErrorLine>{game.error}</ErrorLine>
           <div className="flex gap-2">
             {compact && (
-              <button type="button" className="btn btn-line shrink-0 !border-mute/60 !px-2 text-base" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
-                Pas ({state.players[you].passes})
+              <button type="button" className="btn btn-line shrink-0 !border-mute/60 !px-2 text-base" aria-label="Pas geç, 3 saniye düşer" disabled={!myTurn} onPointerDown={keepKeyboard} onClick={pass}>
+                Pas −3
               </button>
             )}
             {compact && flag}
@@ -170,8 +170,8 @@ function Board({ game, times, phaseLeft }) {
             </button>
           </div>
           {!compact && <div className="mt-2 flex items-center justify-between gap-2">
-            <button type="button" className="btn btn-line flex-1 whitespace-nowrap !border-mute/60 !px-2" aria-label={`Pas geç (${state.players[you].passes} hak)`} disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
-              {solo ? `Pas geç (${state.players[you].passes} hak)` : `Pas (${state.players[you].passes})`}
+            <button type="button" className="btn btn-line flex-1 whitespace-nowrap !border-mute/60 !px-2" aria-label="Pas geç, 3 saniye düşer" disabled={!myTurn} onPointerDown={keepKeyboard} onClick={pass}>
+              {solo ? 'Pas geç (−3 sn)' : 'Pas (−3 sn)'}
             </button>
             {flag}
             <MuteButton />
@@ -206,7 +206,7 @@ function Player({ player, mine, ms, active, running, compact }) {
     <article className={`min-w-0 rounded-lg transition-colors ${compact ? 'px-3 py-2' : 'p-3 sm:px-5 sm:py-4'} ${skin}`} data-testid={mine ? 'me' : 'rival'} data-active={active}>
       <div className="flex items-baseline justify-between gap-2 font-semibold">
         <span className="truncate">{player.name}</span>
-        <span className="shrink-0 text-sm">{player.connected ? `${player.passes} pas` : 'Koptu'}</span>
+        <span className="shrink-0 text-sm">{!player.connected ? 'Koptu' : player.passes > 0 && `${player.passes} pas`}</span>
       </div>
       <div className="flex items-end justify-between gap-2">
         <p className={`font-display font-black leading-none tabular-nums ${compact ? 'text-4xl' : 'text-6xl sm:text-7xl'}`} data-testid="clock">{secs}</p>

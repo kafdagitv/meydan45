@@ -1,6 +1,6 @@
 # Meydan 45
 
-İki kişilik, gerçek zamanlı fotoğraf düellosu. İki oyuncu aynı konuda sırayla ekrandaki fotoğrafı bilmeye çalışır. Her oyuncunun 45 saniyesi ve 2 pas hakkı vardır; süresi önce biten kaybeder.
+İki kişilik, gerçek zamanlı fotoğraf düellosu. İki oyuncu aynı konuda sırayla ekrandaki fotoğrafı bilmeye çalışır. Her oyuncunun 45 saniyesi vardır, pas sınırsızdır ama her pas 3 saniye düşürür; süresi önce biten kaybeder.
 
 - `client/`: React + Vite + Tailwind CSS arayüzü (Render Static Site)
 - `server/`: Node.js + Express + Socket.IO oyun sunucusu (Render Web Service)

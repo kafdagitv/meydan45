@@ -7,7 +7,7 @@ export const config = {
   clientOrigins: (process.env.CLIENT_ORIGIN || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean),
   game: {
     timeMs: num('GAME_TIME_MS', 45_000),
-    passes: num('GAME_PASSES', 2),
+    passCostMs: num('GAME_PASS_COST_MS', 3000), // pas sınırsızdır, her pas süreden düşer
     introMs: num('GAME_INTRO_MS', 6_000), // eşleşme ekranı
     revealMs: num('GAME_REVEAL_MS', 1_100), // doğru cevaptan sonra sıra geçişi
     resumeMs: num('GAME_RESUME_MS', 3_000), // geri dönüş sayacı
