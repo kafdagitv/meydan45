@@ -6,7 +6,8 @@ export default function Lobby({ game }) {
   const { state } = game;
   const me = state.players[state.you];
   const rival = state.players[1 - state.you];
-  const host = state.you === 0;
+  const picked = state.topics ?? [];
+  const max = state.maxTopics ?? 5;
   const [topics, setTopics] = useState([]);
   useEffect(() => { fetch(`${SERVER}/api/info`).then((r) => r.json()).then((i) => setTopics(i.topics)).catch(() => {}); }, []);
   const [copied, setCopied] = useState(false);
@@ -41,10 +42,11 @@ export default function Lobby({ game }) {
       </section>
 
       <section>
-        <h2 className="font-display text-3xl font-extrabold">Konu: <span className="text-me" data-testid="topic">{state.topic?.name ?? 'Rastgele'}</span></h2>
-        {host ? (
-          <TopicPicker topics={topics} selected={state.topic?.id ?? null} onPick={(topicId) => game.request('room:topic', { topicId })} />
-        ) : <p className="mt-1 text-mute">Konuyu odayı kuran seçiyor.</p>}
+        <h2 className="font-display text-3xl font-extrabold">Konular <span className="text-me tabular-nums" data-testid="count">{picked.length}/{max}</span></h2>
+        <p className="mt-1 text-mute">
+          {picked.length ? <>Her oyunda bunlardan biri rastgele gelir: <b className="font-semibold text-ink" data-testid="topic">{picked.map((t) => t.name).join(', ')}</b></> : `İkiniz de konu ekleyebilirsiniz, en fazla ${max}. Seçmezseniz bütün konulardan rastgele gelir.`}
+        </p>
+        <TopicPicker topics={topics} selected={picked.map((t) => t.id)} max={max} anyLabel="Bütün konular" onPick={(topicId) => game.request('room:topic', { topicId })} />
       </section>
 
       <div className="sticky bottom-0 -mx-5 mt-auto bg-stage px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">

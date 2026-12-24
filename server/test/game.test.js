@@ -50,18 +50,24 @@ async function started() {
   return { cur, other: cur === a ? b : a, code };
 }
 
-test('oda: hatalı kod, dolu oda, konuyu yalnızca kuran seçer', async () => {
+test('oda: hatalı kod, dolu oda, konu listesi ortak ve en fazla 5', async () => {
   const [a, b, code] = await friends();
   const c = await new Player('Can').connect();
   assert.equal((await c.do('room:join', { code: 'ZZZZZ' })).ok, false);
   assert.match((await c.do('room:join', { code })).error, /dolu/);
-  assert.equal(b.state.topic, null);
+  const picked = () => a.state.topics.map((t) => t.id);
+  assert.deepEqual(picked(), []);
   await b.do('room:ready', { ready: true });
   await a.do('room:topic', { topicId: 'hayvanlar' }); await wait(30);
-  assert.equal(b.state.topic.id, 'hayvanlar');
+  assert.deepEqual(b.state.topics, [{ id: 'hayvanlar', name: 'Hayvanlar' }]);
   assert.equal(b.state.players[1].ready, false, 'konu değişince hazır onayı düşer');
   await b.do('room:topic', { topicId: 'bayraklar' }); await wait(30);
-  assert.equal(b.state.topic.id, 'hayvanlar');
+  assert.deepEqual(picked(), ['hayvanlar', 'bayraklar'], 'iki oyuncu da ekleyebilir');
+  for (const topicId of ['kuslar', 'uydurma', 'icecekler', 'nalbur', 'tatlilar']) await a.do('room:topic', { topicId });
+  await wait(30); assert.deepEqual(picked(), ['hayvanlar', 'bayraklar', 'kuslar', 'icecekler', 'nalbur'], 'altıncı eklenmez');
+  await b.do('room:topic', { topicId: 'kuslar' }); await wait(30); assert.equal(picked().length, 4);
+  await b.do('room:topic', { topicId: null }); await wait(30); assert.deepEqual(picked(), []);
+  await a.do('room:topic', { topicId: 'hayvanlar' });
   await a.do('room:ready', { ready: true }); await b.do('room:ready', { ready: true });
   await a.until((s) => s.phase === 'playing');
   assert.equal(topicOf.get(a.state.question.id), 'hayvanlar');
@@ -99,8 +105,6 @@ test('sıra, yanlış cevap, pas ve süre kuralları', async () => {
   assert.equal(cur.state.players[cur.state.you].timeMs, 0);
   await cur.do('room:rematch'); assert.equal(cur.state.phase, 'over');
   await other.do('room:rematch');
-  await cur.until((s) => s.phase === 'lobby'); // arkadaş odası: yeni konu seçilebilir
-  await cur.do('room:ready', { ready: true }); await other.do('room:ready', { ready: true });
   await cur.until((s) => s.phase === 'playing');
   assert.equal(cur.state.players[0].passes, 2);
   assert.equal(cur.state.players[cur.state.you].timeMs > 2500, true);
@@ -230,4 +234,22 @@ test('sunucu yeniden başlarsa maç sürer', { skip: !env.DATABASE_URL }, async 
   assert.equal(b.state.code, code);
   assert.equal(b.state.turn, b.state.you);
   assert.equal(a.state.players[a.state.you].correct, 1);
+});
+
+test('seçilen konular sırayla, yinelenmeden rastgele gelir; oyun bitince konular değiştirilebilir', async () => {
+  const [a, b] = await friends();
+  const pool = ['kuslar', 'nalbur', 'tatlilar'];
+  for (const topicId of pool) await a.do('room:topic', { topicId });
+  await a.do('room:ready', { ready: true }); await b.do('room:ready', { ready: true });
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    await a.until((s) => s.phase === 'playing');
+    seen.push(a.state.topic.id); assert.equal(topicOf.get(a.state.question.id), a.state.topic.id);
+    await a.until((s) => s.phase === 'over', 9000); await b.until((s) => s.phase === 'over');
+    if (i < 5) { await a.do('room:rematch'); await b.do('room:rematch'); await a.until((s) => s.phase !== 'over'); }
+  }
+  assert.deepEqual(seen.slice(0, 3).sort(), pool); assert.deepEqual(seen.slice(3).sort(), pool);
+  assert.notEqual(seen[2], seen[3]);
+  await b.do('room:lobby'); await a.until((s) => s.phase === 'lobby');
+  assert.equal(a.state.topics.length, 3); assert.equal(a.state.players[0].ready, false);
 });

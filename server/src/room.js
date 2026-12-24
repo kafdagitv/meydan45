@@ -1,5 +1,8 @@
 import { isCorrect } from './answers.js';
 
+/** Bir odada en çok kaç konu seçilebilir. */
+export const MAX_TOPICS = 5;
+
 /**
  * Bir maçın tüm kuralları. Süre yalnızca burada, sunucu saatine göre hesaplanır;
  * istemciden gelen hiçbir süre bilgisi kullanılmaz.
@@ -13,7 +16,8 @@ export class Room {
     this.phase = 'lobby';
     this.turn = 0;
     this.starter = null;
-    this.topicChoice = null; // null: rastgele konu
+    this.topicPool = []; // seçilen konular; boşsa bütün konulardan rastgele
+    this.playedPool = []; // seçilenlerden bu turda oynananlar
     this.topicId = null;
     this.pastTopics = [];
     this.upcoming = []; // sıradaki fotoğraflar; istemciler önceden yükler
@@ -73,10 +77,13 @@ export class Room {
     else this.changed();
   }
 
-  /** Konuyu odayı kuran seçer. Konu değişince hazır onayları sıfırlanır. */
-  setTopic(i, topicId) {
-    if (this.phase !== 'lobby' || i !== 0) return;
-    this.topicChoice = this.bank.topics.has(topicId) ? topicId : null;
+  /** İki oyuncu da ortak listeye konu ekler ya da çıkarır; null listeyi boşaltır. Liste değişince hazır onayları sıfırlanır. */
+  toggleTopic(topicId) {
+    if (this.phase !== 'lobby') return;
+    if (topicId === null) this.topicPool = [];
+    else if (this.topicPool.includes(topicId)) this.topicPool = this.topicPool.filter((t) => t !== topicId);
+    else if (this.bank.topics.has(topicId) && this.topicPool.length < MAX_TOPICS) this.topicPool = [...this.topicPool, topicId];
+    else return;
     this.players.forEach((p) => (p.ready = false));
     this.changed();
   }
@@ -100,12 +107,26 @@ export class Room {
     this.turn = this.starter;
     this.result = null;
     this.question = null;
-    this.topicId = this.topicChoice ?? this.bank.randomTopic([...this.pastTopics, ...this.recentTopics()]);
+    this.topicId = this.pickFromPool() ?? this.bank.randomTopic([...this.pastTopics, ...this.recentTopics()]);
     this.pastTopics = [...this.pastTopics, this.topicId].slice(-6);
     this.upcoming = [];
     this.fillUpcoming();
     this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
     this.enter('countdown', this.solo ? this.game.resumeMs : this.game.introMs, () => this.beginTurn(true));
+  }
+
+  /** Seçilen konulardan rastgele biri; hepsi oynanmadan aynı konu yinelenmez. */
+  pickFromPool() {
+    if (!this.topicPool.length) return null;
+    let left = this.topicPool.filter((t) => !this.playedPool.includes(t));
+    if (!left.length) {
+      const last = this.playedPool.at(-1);
+      this.playedPool = [];
+      left = this.topicPool.length > 1 ? this.topicPool.filter((t) => t !== last) : this.topicPool;
+    }
+    const pick = left[Math.floor(Math.random() * left.length)];
+    this.playedPool.push(pick);
+    return pick;
   }
 
   /** Oyuncuların son oynadığı konular; rastgele seçimde atlanır. */
@@ -119,13 +140,16 @@ export class Room {
     if (this.phase !== 'over' || this.players.some((p) => p.left)) return;
     this.players[i].rematch = true;
     if (this.players.every((p) => p.rematch && p.connected)) {
-      if (this.mode === 'friend') {
-        // Arkadaş odasında lobiye dönülür ki yeni konu seçilebilsin.
-        this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
-        this.question = null;
-        this.enter('lobby');
-      } else this.start();
+      this.start();
     } else this.changed();
+  }
+
+  /** Arkadaş odasında oyun bitince konuları değiştirmek için lobiye dönülür. */
+  backToLobby() {
+    if (this.mode !== 'friend' || this.phase !== 'over' || this.players.some((p) => p.left || !p.connected)) return;
+    this.players.forEach((p) => Object.assign(p, this.freshScore(), { ready: false, rematch: false }));
+    this.question = null;
+    this.enter('lobby');
   }
 
   enter(phase, ms, then) {
@@ -286,7 +310,7 @@ export class Room {
   }
 
   view(you) {
-    const topic = this.bank.topics.get(this.phase === 'lobby' ? this.topicChoice : this.topicId);
+    const topic = this.bank.topics.get(this.phase === 'lobby' ? null : this.topicId);
     const showQuestion = this.question && ['playing', 'reveal'].includes(this.phase);
     return {
       code: this.code,
@@ -296,6 +320,8 @@ export class Room {
       turn: this.turn,
       totalMs: this.game.timeMs,
       topic: topic ? { id: topic.id, name: topic.name, prompt: topic.prompt, cover: topic.coverId, numeric: Boolean(topic.numeric) } : null,
+      topics: this.solo ? [] : this.topicPool.map((id) => ({ id, name: this.bank.topics.get(id).name })),
+      maxTopics: MAX_TOPICS,
       preload: this.active ? this.upcoming.map((p) => p.id) : [],
       phaseLeftMs: this.phaseEndsAt ? Math.max(0, this.phaseEndsAt - Date.now()) : null,
       players: this.players.map((p, i) => ({
@@ -323,7 +349,8 @@ export class Room {
       code: this.code,
       mode: this.mode,
       phase: this.phase,
-      topicChoice: this.topicChoice,
+      topicPool: this.topicPool,
+      playedPool: this.playedPool,
       topicId: this.topicId,
       pastTopics: this.pastTopics,
       turn: this.turn,
@@ -340,7 +367,7 @@ export class Room {
   static restore(data, deps) {
     const room = new Room({ ...deps, code: data.code, mode: data.mode });
     const now = Date.now();
-    Object.assign(room, { topicChoice: data.topicChoice, topicId: data.topicId, pastTopics: data.pastTopics, turn: data.turn, starter: data.starter, result: data.result, used: new Set(data.used), phase: data.phase });
+    Object.assign(room, { topicPool: (data.topicPool ?? [data.topicChoice]).filter((t) => deps.bank.topics.has(t)), playedPool: data.playedPool ?? [], topicId: data.topicId, pastTopics: data.pastTopics, turn: data.turn, starter: data.starter, result: data.result, used: new Set(data.used), phase: data.phase });
     room.question = room.bank.byId.get(data.questionId) ?? null;
     room.players = data.players.map((p) => ({ ...p, connected: false, awaySince: now }));
     if (room.active) {

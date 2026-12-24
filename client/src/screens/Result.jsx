@@ -90,11 +90,15 @@ function MatchResult({ game }) {
         </table>
 
         <div className="space-y-3">
+          {state.topics?.length > 1 && <p>Seçili konular: {state.topics.map((t) => t.name).join(', ')}.</p>}
           <p role="status" className="min-h-7 font-medium">
-            {rival.left ? 'Rakibin ayrıldı.' : !rival.connected ? 'Rakibin bağlantısı yok. Dönmezse ana menüden yeni maç açabilirsin.' : rival.rematch && !me.rematch ? 'Rakibin yeniden oynamak istiyor.' : me.rematch ? 'Rakibin onayı bekleniyor.' : ''}
+            {rival.left ? 'Rakibin ayrıldı.' : !rival.connected ? 'Rakibin bağlantısı yok. Dönmezse ana menüden yeni maç açabilirsin.' : rival.rematch && !me.rematch ? 'Rakibin sıradaki oyuna hazır.' : me.rematch ? 'Rakibin onayı bekleniyor.' : ''}
           </p>
           <ErrorLine>{game.error}</ErrorLine>
-          <button className={`btn w-full ${won ? 'bg-stage text-ink' : 'btn-me'}`} disabled={rival.left || me.rematch} onClick={() => game.request('room:rematch')}>Yeniden oyna</button>
+          <button className={`btn w-full ${won ? 'bg-stage text-ink' : 'btn-me'}`} disabled={rival.left || me.rematch} onClick={() => game.request('room:rematch')}>{state.mode === 'friend' ? 'Sıradaki oyun' : 'Yeniden oyna'}</button>
+          {state.mode === 'friend' && (
+            <button className={`btn w-full border-2 ${won ? 'border-stage/50' : 'border-edge'}`} disabled={rival.left || !rival.connected} onClick={() => game.request('room:lobby')}>Konuları değiştir</button>
+          )}
           <button className={`btn w-full border-2 ${won ? 'border-stage/50' : 'border-edge'}`} onClick={game.leave}>Ana menüye dön</button>
         </div>
       </div>

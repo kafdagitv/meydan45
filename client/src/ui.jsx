@@ -39,14 +39,15 @@ export function ErrorLine({ children }) {
 }
 
 /** Konu düğmeleri. `selected` verilmezse seçili durum gösterilmez; `note` düğmenin yanına sayı yazar. */
-export function TopicPicker({ topics, selected, onPick, note, disabled }) {
+export function TopicPicker({ topics, selected, max, onPick, note, disabled, anyLabel = 'Rastgele' }) {
   return (
     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Konu seç">
-      {[{ id: null, name: 'Rastgele' }, ...topics].map((t) => {
-        const on = selected === t.id;
+      {[{ id: null, name: anyLabel }, ...topics].map((t) => {
+        const on = t.id ? Boolean(selected?.includes(t.id)) : selected?.length === 0;
+        const full = t.id && !on && max && selected.length >= max;
         const extra = t.id && note?.(t.id);
         return (
-          <button key={t.id ?? '-'} type="button" aria-pressed={selected === undefined ? undefined : on} disabled={disabled} onClick={() => onPick(t.id)}
+          <button key={t.id ?? '-'} type="button" aria-pressed={selected === undefined ? undefined : on} disabled={disabled || Boolean(full)} onClick={() => onPick(t.id)}
             className={`min-h-11 rounded-md border-2 px-3 font-medium disabled:opacity-45 ${on ? 'border-me bg-me text-stage' : 'border-edge hover:border-mute'}`}>
             {t.name}{extra ? <b className="ml-2 text-me tabular-nums"><span className="sr-only">, rekorun </span>{extra}</b> : null}
           </button>

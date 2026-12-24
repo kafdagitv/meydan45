@@ -279,7 +279,7 @@ io.on('connection', async (socket) => {
   on('solo:start', ({ name, topicId }) => {
     const room = createRoom('solo');
     seat(room, token, enterFresh(name) ?? enterFresh('Oyuncu'));
-    room.topicChoice = bank.topics.has(topicId) ? topicId : null;
+    room.topicPool = bank.topics.has(topicId) ? [topicId] : [];
     room.start();
     return { ok: true };
   });
@@ -301,7 +301,8 @@ io.on('connection', async (socket) => {
   });
 
   on('room:ready', withRoom((room, i, { ready }) => room.setReady(i, Boolean(ready))));
-  on('room:topic', withRoom((room, i, { topicId }) => room.setTopic(i, topicId)));
+  on('room:topic', withRoom((room, _i, { topicId }) => room.toggleTopic(topicId ?? null)));
+  on('room:lobby', withRoom((room) => room.backToLobby()));
   on('room:rematch', withRoom((room, i) => room.requestRematch(i)));
   on('room:leave', () => leaveRoom(token));
   on('game:answer', withRoom((room, i, { questionId, text }) => room.answer(i, questionId, String(text ?? '').slice(0, 60))));
