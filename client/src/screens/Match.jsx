@@ -62,6 +62,7 @@ function Board({ game, times, phaseLeft }) {
   const [text, setText] = useState('');
   const [misses, setMisses] = useState([]);
   const [notice, setNotice] = useState(null);
+  const [confirmResign, setConfirmResign] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const input = useRef(null);
   const low = phase === 'playing' && times[turn] <= 10_000;
@@ -93,11 +94,25 @@ function Board({ game, times, phaseLeft }) {
     game.request('game:pass', { questionId: state.question.id });
     input.current?.focus();
   };
+  const resign = () => {
+    if (confirmResign) return game.request('game:resign');
+    setConfirmResign(true); // yanlışlıkla dokunulursa oyun bitmesin
+    setTimeout(() => setConfirmResign(false), 4000);
+  };
   const keepKeyboard = (e) => e.preventDefault(); // düğmeye basınca mobil klavye kapanmasın
 
   const active = state.players[turn];
   const right = phase === 'reveal';
   const wrongNow = fx?.type === 'wrong' && misses.length > 0;
+
+  const flag = !solo && (
+    <button type="button" className={`btn shrink-0 ${confirmResign ? 'bg-bad text-stage !px-3' : `btn-line !border-mute/60 ${compact ? '!px-2' : '!px-3'}`}`} disabled={phase === 'paused'}
+      aria-label={confirmResign ? 'Pes etmeyi onayla' : 'Pes et'} onPointerDown={keepKeyboard} onClick={resign}>
+      {confirmResign ? 'Pes et?' : (
+        <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true"><path d="M5 3v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><path d="M6.500 4c3-1.500 5.500 1.500 8.500.6 1.500-.4 3-.9 4.500-.6v9.500c-1.500-.3-3 .2-4.500.6-3 .9-5.500-2.100-8.500-.6z" fill="#fff" /></svg>
+      )}
+    </button>
+  );
 
   return (
     <main className="fit flex flex-col overflow-hidden pt-[env(safe-area-inset-top)]">
@@ -142,19 +157,23 @@ function Board({ game, times, phaseLeft }) {
           <ErrorLine>{game.error}</ErrorLine>
           <div className="flex gap-2">
             {compact && (
-              <button type="button" className="btn btn-line shrink-0 !border-mute/60 !px-3" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
+              <button type="button" className="btn btn-line shrink-0 !border-mute/60 !px-2 text-base" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
                 Pas ({state.players[you].passes})
               </button>
             )}
+            {compact && flag}
             <input ref={input} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} aria-label="Cevabın"
-              className={`field min-w-0 flex-1 ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' && !solo ? 'Rakip cevaplıyor' : ''}
+              className={`field min-w-0 flex-1 ${compact ? '!px-3' : ''} ${myTurn ? '!border-me' : ''}`} placeholder={myTurn ? 'Cevabını yaz' : phase === 'playing' && !solo ? 'Rakip cevaplıyor' : ''}
               autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" enterKeyHint="send" inputMode={state.topic.numeric ? 'numeric' : 'text'} />
-            <button className={`btn btn-me shrink-0 ${compact ? '!px-4' : ''}`} disabled={!myTurn || !text.trim()} onPointerDown={keepKeyboard}>Cevapla</button>
+            <button className={`btn btn-me shrink-0 ${compact ? (solo ? '!px-4' : '!px-3') : ''}`} disabled={!myTurn || !text.trim()} onPointerDown={keepKeyboard} aria-label="Cevapla">
+              {compact && !solo ? <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" /></svg> : 'Cevapla'}
+            </button>
           </div>
           {!compact && <div className="mt-2 flex items-center justify-between gap-2">
-            <button type="button" className="btn btn-line flex-1 !border-mute/60" disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
-              Pas geç ({state.players[you].passes} hak)
+            <button type="button" className="btn btn-line flex-1 whitespace-nowrap !border-mute/60 !px-2" aria-label={`Pas geç (${state.players[you].passes} hak)`} disabled={!myTurn || state.players[you].passes < 1} onPointerDown={keepKeyboard} onClick={pass}>
+              {solo ? `Pas geç (${state.players[you].passes} hak)` : `Pas (${state.players[you].passes})`}
             </button>
+            {flag}
             <MuteButton />
             {confirmLeave
               ? <button type="button" className="min-h-11 rounded-md px-3 text-sm font-semibold text-bad" onClick={() => game.leave(solo ? 'solo' : null)}>{solo ? 'Antrenmanı bitir' : 'Çık ve kaybet'}</button>

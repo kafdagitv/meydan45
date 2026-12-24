@@ -306,6 +306,7 @@ io.on('connection', async (socket) => {
   on('room:rematch', withRoom((room, i) => room.requestRematch(i)));
   on('room:leave', () => leaveRoom(token));
   on('game:answer', withRoom((room, i, { questionId, text }) => room.answer(i, questionId, String(text ?? '').slice(0, 60))));
+  on('game:resign', withRoom((room, i) => room.resign(i)));
   on('game:pass', withRoom((room, i, { questionId }) => room.pass(i, questionId)));
 
   socket.on('disconnect', () => {

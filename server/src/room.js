@@ -240,6 +240,13 @@ export class Room {
     return { ok: true };
   }
 
+  /** Beyaz bayrak: sıra kimde olursa olsun oyuncu çekilir, rakibi kazanır. Odada kalınır. */
+  resign(i) {
+    if (this.solo || !this.active) return { ok: false };
+    this.finish(this.other(i), 'resign');
+    return { ok: true };
+  }
+
   finish(winner, reason) {
     this.freezeClock();
     const q = this.question;

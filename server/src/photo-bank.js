@@ -56,10 +56,17 @@ export class PhotoBank {
       for (const p of list) used.delete(p.id);
       free = list.filter(isFree);
     }
+    // Aynı cevap (ör. iki ayrı elma fotoğrafı) aynı odada mecbur kalmadıkça yinelenmez.
+    const shown = new Set(list.filter((p) => !isFree(p)).map((p) => p.answer));
+    const distinct = free.filter((p) => !shown.has(p.answer));
+    if (distinct.length) free = distinct;
     const share = round < 4 ? [0.65, 0.33, 0.02] : round < 10 ? [0.45, 0.5, 0.05] : [0.3, 0.6, 0.1];
     const r = Math.random();
     const target = r < share[0] ? 1 : r < share[0] + share[1] ? 2 : 3;
     const unseen = (l) => l.filter((p) => seenAt(p.id) === Infinity);
+    // Zor fotoğraflar, bilinenler görülüp bitti diye üst üste gelmesin: yalnızca kendi payı kadar çıkar.
+    const easier = free.filter((p) => p.difficulty < 3);
+    if (target < 3 && easier.length) free = easier;
     const near = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] }[target];
     for (const d of near) {
       const c = unseen(free.filter((p) => p.difficulty === d));

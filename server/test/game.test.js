@@ -253,3 +253,15 @@ test('seçilen konular sırayla, yinelenmeden rastgele gelir; oyun bitince konul
   await b.do('room:lobby'); await a.until((s) => s.phase === 'lobby');
   assert.equal(a.state.topics.length, 3); assert.equal(a.state.players[0].ready, false);
 });
+
+test('pes eden sıra kimde olursa olsun kaybeder, odada yeniden oynanabilir; antrenmanda pes yoktur', async () => {
+  const { cur, other } = await started();
+  assert.ok((await other.do('game:resign')).ok); // sıra rakipteyken
+  await cur.until((s) => s.phase === 'over');
+  assert.deepEqual([cur.state.result.winner, cur.state.result.reason], [cur.state.you, 'resign']);
+  assert.ok(other.state.players[other.state.you].timeMs > 0);
+  assert.equal((await cur.do('game:resign')).ok, false);
+  await cur.do('room:rematch'); await other.do('room:rematch'); await cur.until((s) => s.phase === 'playing');
+  const p = await new Player('Tek').connect(); await p.do('solo:start', { topicId: 'kuslar' });
+  assert.equal((await p.do('game:resign')).ok, false);
+});

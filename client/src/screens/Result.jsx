@@ -56,6 +56,7 @@ function MatchResult({ game }) {
 
   const why = {
     time: won ? `${rival.name} oyuncusunun süresi bitti.` : 'Süren bitti.',
+    resign: won ? `${rival.name} pes etti.` : 'Pes ettin.',
     quit: won ? `${rival.name} oyundan ayrıldı.` : 'Oyundan ayrıldın.',
     left: won ? `${rival.name} geri dönmedi.` : 'Bağlantın zamanında geri gelmedi.',
   }[reason];
@@ -69,7 +70,7 @@ function MatchResult({ game }) {
         </header>
         <Lamps lit={Math.ceil(state.players[winner].timeMs / 1000)} className={won ? '' : 'text-rival'} />
 
-        {photoId && reason === 'time' && (
+        {photoId && ['time', 'resign'].includes(reason) && (
           <figure className="flex items-center gap-4">
             <img src={photoUrl(photoId)} alt="" className="h-28 max-w-[45%] rounded-md object-contain" />
             <figcaption className="text-lg leading-snug">Son fotoğraf<br /><b className="text-2xl">{answer}</b></figcaption>
